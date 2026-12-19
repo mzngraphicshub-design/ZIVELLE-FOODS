@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#3b080b"><meta name="description" content="Shop premium dates and natural food favourites at Zivelle Foods.">
+<title>Zivelle Foods — Premium Dates & More</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="nav wrap"><a class="logo" href="index.html">ZIVELLE<span> FOODS</span></a><nav><a href="#categories">Categories</a><a href="#products">Shop</a><a href="#about">About</a><a href="#track">Track Order</a></nav><button class="cartBtn" id="openCart">Cart <b id="cartCount">0</b></button><button class="hamb" id="hamb">☰</button></div></header>
+<main>
+<section class="hero"><div class="wrap heroGrid"><div><p class="eyebrow">A little goodness in every bite</p><h1>Nature’s finest,<br><em>beautifully selected.</em></h1><p class="lead">Discover premium dates, dry fruits and natural treats, thoughtfully selected for your everyday moments and special occasions.</p><a class="btn" href="#products">Shop collection</a></div><div class="heroVisual"><div class="heroCircle"><span>🌴</span></div><div class="seal">PREMIUM<br><strong>QUALITY</strong></div></div></div></section>
+<section class="trust"><div class="wrap trustRow"><span>✦ Carefully selected</span><span>✦ Quality focused</span><span>✦ Secure order records</span><span>✦ Customer care</span></div></section>
+<section class="section wrap" id="categories"><div class="sectionHead"><p class="eyebrow">Explore our range</p><h2>Shop by category</h2></div><div class="catGrid"><button class="cat" data-filter="Dates"><span>🌴</span><b>Premium Dates</b></button><button class="cat" data-filter="Dry Fruits"><span>🥜</span><b>Dry Fruits & Nuts</b></button><button class="cat" data-filter="Natural Foods"><span>🍯</span><b>Natural Foods</b></button><button class="cat" data-filter="All"><span>✦</span><b>All Products</b></button></div></section>
+<section class="section productsSection" id="products"><div class="wrap"><div class="sectionHead rowHead"><div><p class="eyebrow">Our collection</p><h2>Customer favourites</h2></div><button class="textBtn" id="showAll">View all →</button></div><div id="productGrid" class="productGrid"></div></div></section>
+<section class="banner"><div class="wrap bannerInner"><p class="eyebrow">The Zivelle promise</p><h2>Good food brings<br>people closer.</h2><p>Thoughtful selections for gifting, sharing and everyday enjoyment.</p><a class="btn btnLight" href="#about">Discover our story</a></div></section>
+<section class="section wrap about" id="about"><p class="eyebrow">About Zivelle</p><h2>Premium Dates & More</h2><p>Zivelle Foods is built around a simple idea: good products, thoughtful selection and a pleasant shopping experience. Browse our collection and contact us whenever you need help.</p></section>
+<section class="section trackSection" id="track"><div class="wrap trackBox"><div><p class="eyebrow">Order updates</p><h2>Track your order</h2><p>Enter your order number and phone number to check the latest status.</p></div><form id="trackForm"><input id="trackId" placeholder="Order number (e.g. ZV-...)" required><input id="trackPhone" placeholder="Phone number" required><button class="btn">Track order</button><p id="trackResult" class="result"></p></form></div></section>
+</main>
+<footer><div class="wrap foot"><a class="logo" href="#">ZIVELLE<span> FOODS</span></a><p>Premium Dates & More</p><a href="admin.html">Admin login</a><small>© <span id="year"></span> Zivelle Foods. All rights reserved.</small></div></footer>
+<aside class="cartPanel" id="cartPanel"><div class="cartHead"><h3>Your cart</h3><button id="closeCart">✕</button></div><div id="cartItems"></div><div class="cartTotal"><span>Total</span><b id="cartTotal">৳0</b></div><button class="btn full" id="checkoutBtn">Proceed to checkout</button></aside><div class="shade" id="shade"></div>
+<div class="modal" id="checkoutModal"><div class="modalCard"><button class="modalClose" id="closeCheckout">✕</button><p class="eyebrow">Almost there</p><h2>Delivery details</h2><form id="checkoutForm"><label>Full name<input name="name" required placeholder="Your name"></label><label>Phone number<input name="phone" required type="tel" placeholder="01XXXXXXXXX"></label><label>Delivery address<textarea name="address" required rows="3" placeholder="House, road, area, district"></textarea></label><label>Order note (optional)<textarea name="note" rows="2"></textarea></label><div class="payChoice"><b>Payment method</b><label><input type="radio" name="payment" value="Cash on Delivery" checked> Cash on Delivery</label></div><p class="result" id="checkoutResult"></p><button class="btn full">Place order</button></form></div></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script><script src="app.js"></script>
+</body></html>
