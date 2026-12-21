@@ -15,7 +15,6 @@
         }
         body { background: var(--bg-page); color: var(--text-dark); overflow-x: hidden; }
 
-        /* HEADER */
         header {
             background: var(--white); padding: 10px 4%;
             display: flex; align-items: center; justify-content: space-between;
@@ -41,7 +40,7 @@
         }
         .container { max-width: 1100px; margin: 0 auto; padding: 12px 4%; }
 
-        /* ===== SLIDER BANNER 16:9 ===== */
+        /* SLIDER */
         .hero-wrapper {
             max-width: 850px; margin: 0 auto 18px;
             position: relative; overflow: hidden; border-radius: 12px;
@@ -55,11 +54,11 @@
         .slider-dots {
             position: absolute; bottom: 10px; left: 14px;
             display: flex; gap: 6px; z-index: 5;
-            background: rgba(0,0,0,0.28); padding: 5px 8px; border-radius: 20px;
+            background: rgba(0,0,0,0.35); padding: 5px 8px; border-radius: 20px;
         }
         .slider-dots span {
             width: 8px; height: 8px; border-radius: 50%;
-            background: rgba(255,255,255,0.55); cursor: pointer; transition: 0.3s;
+            background: rgba(255,255,255,0.6); cursor: pointer; transition: 0.3s;
         }
         .slider-dots span.active { background: var(--primary-orange); width: 20px; border-radius: 5px; }
 
@@ -68,8 +67,7 @@
         /* CATEGORIES */
         .categories-wrapper {
             display: flex; align-items: center; gap: 14px;
-            overflow-x: auto; padding: 8px 4px 14px; margin-bottom: 15px;
-            scrollbar-width: none;
+            overflow-x: auto; padding: 8px 4px 14px; margin-bottom: 15px; scrollbar-width: none;
         }
         .categories-wrapper::-webkit-scrollbar { display: none; }
         .cat-item {
@@ -83,12 +81,18 @@
             width: 58px; height: 58px; margin: 0 auto 6px;
             border-radius: 50%; background: #FFF6EC;
             display: flex; align-items: center; justify-content: center;
-            font-size: 2rem;
-            box-shadow: inset 0 0 0 3px #fff, 0 2px 6px rgba(0,0,0,0.06);
+            font-size: 2rem; box-shadow: inset 0 0 0 3px #fff, 0 2px 6px rgba(0,0,0,0.06);
         }
         .cat-name { font-size: 0.88rem; font-weight: bold; color: #333; }
 
-        .section-title { text-align: center; font-size: 1.35rem; font-weight: bold; margin: 22px 0 14px; }
+        /* SECTION BARS */
+        .section-bar { display: flex; justify-content: space-between; align-items: center; margin: 22px 0 12px; }
+        .section-bar h3 { font-size: 1.15rem; position: relative; padding-bottom: 6px; }
+        .section-bar h3::after {
+            content: ''; position: absolute; bottom: 0; left: 0;
+            width: 45px; height: 3px; background: var(--primary-orange); border-radius: 2px;
+        }
+        .see-all { color: var(--primary-orange); text-decoration: none; font-size: 0.82rem; font-weight: bold; }
 
         /* TOP SELLING */
         .top-selling-list { display: flex; flex-direction: column; gap: 16px; margin-bottom: 25px; }
@@ -99,10 +103,8 @@
             border: 1px solid var(--border-light);
         }
         .best-selling-tag {
-            position: absolute; top: 0; right: 0;
-            background: #E03A1E; color: white;
-            font-size: 0.7rem; padding: 3px 10px;
-            border-bottom-left-radius: 8px; font-weight: bold;
+            position: absolute; top: 0; right: 0; background: #E03A1E; color: white;
+            font-size: 0.7rem; padding: 3px 10px; border-bottom-left-radius: 8px; font-weight: bold;
         }
         .top-card-img {
             width: 125px; height: 125px; background: #FAFAFA; border-radius: 10px;
@@ -111,15 +113,12 @@
         }
         .top-card-img img { width: 100%; height: 100%; object-fit: cover; }
         .discount-circle {
-            position: absolute; top: -4px; right: -4px;
-            background: var(--badge-red); color: white;
+            position: absolute; top: -4px; right: -4px; background: var(--badge-red); color: white;
             width: 48px; height: 48px; border-radius: 50%;
             display: flex; flex-direction: column; align-items: center; justify-content: center;
             font-size: 0.62rem; font-weight: bold; line-height: 1.05; text-align: center;
-            box-shadow: 0 3px 8px rgba(217,38,0,0.35);
         }
         .discount-circle strong { font-size: 0.88rem; }
-
         .top-card-info { flex: 1; }
         .top-card-info h3 { font-size: 1.08rem; margin-bottom: 5px; }
         .price-line { display: flex; align-items: center; gap: 10px; margin-bottom: 5px; }
@@ -135,14 +134,13 @@
             border: 1px solid var(--primary-orange); padding: 6px 12px;
             border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 0.85rem;
         }
-        .btn-outline:hover { background: var(--primary-orange); color: var(--white); }
         .btn-solid {
             background: var(--primary-orange); color: var(--white);
             border: 1px solid var(--primary-orange); padding: 6px 14px;
             border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 0.85rem;
         }
 
-        /* PRODUCT GRID */
+        /* GRIDS */
         .product-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 22px; }
         .grid-card {
             background: var(--white); border-radius: 10px; padding: 10px;
@@ -164,7 +162,39 @@
             border: 1px solid var(--primary-orange); padding: 6px; border-radius: 5px;
             font-weight: bold; cursor: pointer; font-size: 0.85rem;
         }
-        .full-add-btn:hover { background: var(--primary-orange); color: var(--white); }
+
+        /* COMBO SECTION */
+        .combo-section { background: #FCF6EF; padding: 20px 16px; border-radius: 12px; margin-bottom: 28px; }
+        .combo-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+        .combo-title-box { display: flex; align-items: center; gap: 10px; }
+        .gift-icon {
+            background: var(--primary-orange); color: white; width: 30px; height: 30px;
+            border-radius: 6px; display: flex; align-items: center; justify-content: center;
+        }
+
+        /* BRANDS */
+        .brands-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-bottom: 25px; }
+        .brand-box {
+            background: var(--white); padding: 18px; border-radius: 8px;
+            text-align: center; font-size: 1.15rem; font-weight: bold;
+            border: 1px solid var(--border-light);
+        }
+
+        /* REVIEWS */
+        .reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 25px 0 35px; }
+        .review-card {
+            background: var(--white); padding: 18px; border-radius: 10px;
+            border: 1px solid var(--border-light);
+        }
+        .review-text { font-size: 0.92rem; color: #444; margin-bottom: 10px; line-height: 1.5; }
+        .stars { color: #F5B014; font-size: 0.9rem; margin-bottom: 10px; }
+        .reviewer { display: flex; align-items: center; gap: 10px; }
+        .reviewer-avatar {
+            width: 36px; height: 36px; border-radius: 50%; background: #E2E8F0;
+            display: flex; align-items: center; justify-content: center; font-weight: bold;
+        }
+        .reviewer-info h5 { font-size: 0.9rem; }
+        .reviewer-info span { font-size: 0.76rem; color: var(--text-gray); }
 
         /* FLOATING CART */
         .floating-cart {
@@ -179,7 +209,7 @@
             font-size: 0.78rem; padding: 2px 5px; border-radius: 4px; margin-top: 4px; display: block;
         }
 
-        /* CART MODAL (with + / - / remove) */
+        /* MODALS */
         .modal-overlay {
             position: fixed; inset: 0; background: rgba(0,0,0,0.5);
             z-index: 300; display: none; align-items: center; justify-content: center; padding: 15px;
@@ -190,7 +220,6 @@
             border-radius: 12px; padding: 20px; max-height: 85vh; overflow-y: auto; position: relative;
         }
         .modal-close { position: absolute; top: 10px; right: 14px; background: none; border: none; font-size: 1.4rem; cursor: pointer; }
-
         .cart-line {
             display: flex; align-items: center; justify-content: space-between;
             padding: 10px 0; border-bottom: 1px dashed #ddd; gap: 8px;
@@ -204,12 +233,7 @@
             width: 24px; height: 24px; border-radius: 50%; border: none;
             background: var(--primary-orange); color: white; font-weight: bold; cursor: pointer;
         }
-        .cart-qty-box span { min-width: 20px; text-align: center; font-weight: bold; }
-        .remove-btn {
-            background: #ffe5e5; color: #d90429; border: none; border-radius: 6px;
-            padding: 4px 7px; cursor: pointer;
-        }
-
+        .remove-btn { background: #ffe5e5; color: #d90429; border: none; border-radius: 6px; padding: 4px 7px; cursor: pointer; }
         .form-input {
             width: 100%; padding: 9px 12px; margin-bottom: 9px;
             border: 1px solid #ddd; border-radius: 6px; font-family: 'Bornomala', sans-serif; font-size: 0.95rem;
@@ -218,8 +242,6 @@
             width: 100%; background: var(--primary-orange); color: white;
             border: none; padding: 11px; border-radius: 8px; font-weight: bold; cursor: pointer; margin-top: 10px;
         }
-
-        /* CUSTOMER LOGIN MODAL */
         .auth-tab { display: flex; gap: 8px; margin-bottom: 12px; }
         .auth-tab button {
             flex: 1; padding: 8px; border: 1px solid #ddd; background: #f9f9f9;
@@ -227,9 +249,29 @@
         }
         .auth-tab button.active { background: var(--primary-orange); color: white; border-color: var(--primary-orange); }
 
+        /* FOOTER */
         footer { background: var(--white); border-top: 1px solid var(--border-light); padding: 35px 4% 20px; }
         .footer-inner { max-width: 1100px; margin: 0 auto; }
         .footer-brand-desc { color: var(--text-gray); font-size: 0.92rem; margin: 10px 0 14px; }
+        .footer-contact-list p { color: var(--text-gray); margin-bottom: 6px; font-size: 0.9rem; }
+        .social-icons { display: flex; gap: 10px; margin: 14px 0; }
+        .social-icons span {
+            width: 30px; height: 30px; border-radius: 50%; background: #FCF3E8;
+            color: var(--primary-orange); display: flex; align-items: center; justify-content: center;
+        }
+        .footer-links-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin: 22px 0; }
+        .footer-col h4 { font-size: 0.96rem; margin-bottom: 8px; }
+        .footer-col ul { list-style: none; }
+        .footer-col ul li { color: var(--text-gray); font-size: 0.86rem; margin-bottom: 5px; }
+        .pay-with-row {
+            display: flex; align-items: center; flex-wrap: wrap; gap: 8px;
+            padding: 12px 0; border-top: 1px solid var(--border-light);
+            border-bottom: 1px solid var(--border-light); font-size: 0.85rem;
+        }
+        .pay-badge {
+            background: #F4F4F4; border: 1px solid #E0E0E0;
+            padding: 3px 8px; border-radius: 4px; font-weight: bold; font-size: 0.72rem;
+        }
         .copyright { text-align: center; padding-top: 14px; font-size: 0.82rem; color: var(--text-gray); }
 
         @media (max-width: 768px) {
@@ -237,12 +279,13 @@
             .top-card { padding: 12px; gap: 12px; }
             .top-card-img { width: 100px; height: 100px; }
             .product-grid-3 { grid-template-columns: repeat(2, 1fr); }
+            .reviews-grid { grid-template-columns: 1fr; }
+            .footer-links-grid { grid-template-columns: repeat(2, 1fr); }
         }
     </style>
 </head>
 <body>
 
-    <!-- HEADER -->
     <header>
         <div class="menu-icon"><i class="fa-solid fa-bars"></i></div>
         <a href="index.html" class="brand-logo">
@@ -263,13 +306,13 @@
     </header>
 
     <div class="container">
-        <!-- BANNER SLIDER -->
+        <!-- SLIDER -->
         <div class="hero-wrapper" id="heroSlider">
             <div class="slider-track" id="sliderTrack"></div>
             <div class="slider-dots" id="sliderDots"></div>
         </div>
 
-        <!-- FEATURED CATEGORIES -->
+        <!-- CATEGORIES -->
         <h2 class="section-title-center">ফিচার্ড ক্যাটাগরি</h2>
         <div class="categories-wrapper">
             <div class="cat-item" onclick="filterCat('খেজুর')"><div class="cat-icon-wrap">🌴</div><div class="cat-name">খেজুর</div></div>
@@ -281,13 +324,86 @@
         </div>
 
         <!-- TOP SELLING -->
-        <h2 class="section-title">জনপ্রিয় পণ্য</h2>
+        <h2 class="section-title-center">জনপ্রিয় পণ্য</h2>
         <div class="top-selling-list" id="topSellingList"></div>
 
         <!-- ALL PRODUCTS -->
-        <div class="section-title" style="margin-top:10px;">আমাদের সব পণ্য</div>
+        <div class="section-title-center">আমাদের সব পণ্য</div>
         <div class="product-grid-3" id="productContainer">
             <p style="grid-column:1/-1; text-align:center; color:#888; padding:30px;">লোড হচ্ছে...</p>
+        </div>
+
+        <!-- OUR BRANDS -->
+        <div class="section-bar">
+            <h3>আমাদের ব্র্যান্ডসমূহ</h3>
+            <a href="#" class="see-all">সব দেখুন →</a>
+        </div>
+        <div class="brands-grid">
+            <div class="brand-box">🌴 Zivelle Dates</div>
+            <div class="brand-box">🍯 Zivelle Honey</div>
+            <div class="brand-box">🌰 Zivelle Nuts</div>
+        </div>
+
+        <!-- COMBO DEALS -->
+        <div class="combo-section">
+            <div class="combo-header">
+                <div class="combo-title-box">
+                    <div class="gift-icon"><i class="fa-solid fa-gift"></i></div>
+                    <h3>এক্সক্লুসিভ কম্বো ডিল</h3>
+                </div>
+                <a href="#" class="see-all">সব কম্বো →</a>
+            </div>
+            <div class="product-grid-3">
+                <div class="grid-card">
+                    <div class="grid-img">🎁</div>
+                    <h4>খেজুর + মধু স্পেশাল কম্বো</h4>
+                    <div class="grid-price"><span class="now">৳১,৪৫০</span><span class="was">৳১,৬৫০</span></div>
+                    <button class="full-add-btn" onclick="alert('কম্বো প্যাক শীঘ্রই যোগ হবে!')">বিস্তারিত দেখুন</button>
+                </div>
+                <div class="grid-card">
+                    <div class="grid-img">🎁</div>
+                    <h4>আজওয়া খেজুর + মধু কম্বো</h4>
+                    <div class="grid-price"><span class="now">৳১,৪৩০</span><span class="was">৳১,৬৩০</span></div>
+                    <button class="full-add-btn" onclick="alert('কম্বো প্যাক শীঘ্রই যোগ হবে!')">বিস্তারিত দেখুন</button>
+                </div>
+                <div class="grid-card">
+                    <div class="grid-img">🎁</div>
+                    <h4>প্রিমিয়াম ড্রাই ফ্রুটস কম্বো</h4>
+                    <div class="grid-price"><span class="now">৳২,১০০</span><span class="was">৳২,৪৩০</span></div>
+                    <button class="full-add-btn" onclick="alert('কম্বো প্যাক শীঘ্রই যোগ হবে!')">বিস্তারিত দেখুন</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- REVIEWS -->
+        <div class="section-bar">
+            <h3>কাস্টমার রিভিউ</h3>
+        </div>
+        <div class="reviews-grid">
+            <div class="review-card">
+                <p class="review-text">"খেজুর ও মধুর কোয়ালিটি একদম সেরা! পরিবারের সবাই খুব পছন্দ করেছে।"</p>
+                <div class="stars">★★★★★</div>
+                <div class="reviewer">
+                    <div class="reviewer-avatar">স</div>
+                    <div class="reviewer-info"><h5>শাহরিয়ার খান</h5><span>Service Holder</span></div>
+                </div>
+            </div>
+            <div class="review-card">
+                <p class="review-text">"এই অরিজিনাল খেজুর পাওয়া সত্যিই দারুণ। ডেলিভারিও পেয়েছি খুব দ্রুত।"</p>
+                <div class="stars">★★★★★</div>
+                <div class="reviewer">
+                    <div class="reviewer-avatar">ফ</div>
+                    <div class="reviewer-info"><h5>ফারিহা আক্তার</h5><span>Entrepreneur</span></div>
+                </div>
+            </div>
+            <div class="review-card">
+                <p class="review-text">"২য় বার অর্ডার করলাম। আগের মতোই দারুণ কোয়ালিটি ও ফ্রেশ প্রোডাক্ট পেয়েছি।"</p>
+                <div class="stars">★★★★★</div>
+                <div class="reviewer">
+                    <div class="reviewer-avatar">আ</div>
+                    <div class="reviewer-info"><h5>আয়েশা খান</h5><span>Banker</span></div>
+                </div>
+            </div>
         </div>
     </div>
 
@@ -298,11 +414,10 @@
         <span class="f-total" id="floatTotal">৳0.00</span>
     </div>
 
-    <!-- CART & ORDER MODAL -->
+    <!-- CART MODAL -->
     <div class="modal-overlay" id="cartModal">
         <div class="modal-box">
             <button class="modal-close" onclick="closeCart()">&times;</button>
-
             <div id="cartView">
                 <h3 style="margin-bottom:10px; color:var(--primary-orange);">আপনার কার্ট</h3>
                 <div id="cartItemsList"></div>
@@ -311,20 +426,17 @@
                 </div>
                 <button class="checkout-btn" onclick="showOrderForm()">অর্ডার করতে এগিয়ে যান</button>
             </div>
-
             <div id="orderFormView" style="display:none;">
                 <h3 style="margin-bottom:10px; color:var(--primary-orange);">ডেলিভারি তথ্য দিন</h3>
                 <input type="text" id="custName" class="form-input" placeholder="আপনার নাম *">
                 <input type="tel" id="custPhone" class="form-input" placeholder="মোবাইল নম্বর *">
                 <textarea id="custAddress" class="form-input" rows="2" placeholder="সম্পূর্ণ ঠিকানা *"></textarea>
-
-                <label style="font-weight:bold; font-size:0.9rem;">ডেলিভারি এরিয়া নির্বাচন করুন *</label>
+                <label style="font-weight:bold; font-size:0.9rem;">ডেলিভারি এরিয়া *</label>
                 <select id="deliveryArea" class="form-input" onchange="updateOrderTotals()">
                     <option value="70">ঢাকার ভেতরে (৭০ টাকা)</option>
                     <option value="100">গাজীপুর / সাভার (১০০ টাকা)</option>
                     <option value="120">ঢাকার বাইরে (১২০ টাকা)</option>
                 </select>
-
                 <div style="background:#FFF6EC; padding:10px; border-radius:8px; margin:10px 0; font-size:0.95rem;">
                     <div style="display:flex; justify-content:space-between;"><span>সাব-টোটাল:</span><span id="orderSubTotal">৳০</span></div>
                     <div style="display:flex; justify-content:space-between;"><span>ডেলিভারি চার্জ:</span><span id="orderDelivery">৳৭০</span></div>
@@ -332,14 +444,13 @@
                         <span>সর্বমোট:</span><span id="orderGrandTotal">৳০</span>
                     </div>
                 </div>
-
                 <button class="checkout-btn" onclick="submitOrder()">অর্ডার কনফার্ম করুন</button>
                 <button style="width:100%; background:none; border:none; margin-top:8px; cursor:pointer; color:#777;" onclick="backToCart()">← কার্টে ফিরে যান</button>
             </div>
         </div>
     </div>
 
-    <!-- CUSTOMER AUTH MODAL -->
+    <!-- AUTH MODAL -->
     <div class="modal-overlay" id="authModal">
         <div class="modal-box">
             <button class="modal-close" onclick="closeAuthModal()">&times;</button>
@@ -348,14 +459,10 @@
                 <button id="btnLoginTab" class="active" onclick="switchAuthTab('login')">লগইন</button>
                 <button id="btnSignupTab" onclick="switchAuthTab('signup')">নতুন অ্যাকাউন্ট</button>
             </div>
-
-            <!-- LOGIN FORM -->
             <div id="loginForm">
                 <input type="text" id="loginPhone" class="form-input" placeholder="মোবাইল নম্বর / ইমেইল *">
                 <button class="checkout-btn" onclick="customerLogin()">লগইন করুন</button>
             </div>
-
-            <!-- SIGNUP FORM -->
             <div id="signupForm" style="display:none;">
                 <input type="text" id="signupName" class="form-input" placeholder="আপনার নাম *">
                 <input type="text" id="signupPhone" class="form-input" placeholder="মোবাইল নম্বর / ইমেইল *">
@@ -368,9 +475,34 @@
     <!-- FOOTER -->
     <footer>
         <div class="footer-inner">
-            <p class="footer-brand-desc">Zivelle Foods — প্রিমিয়াম অর্গানিক খেজুর, মধু ও ড্রাই ফ্রুটস।</p>
-            <p><i class="fa-solid fa-phone"></i> 01560015111</p>
-            <div class="copyright">Copyright © 2026 Zivelle Foods</div>
+            <div class="brand-logo">
+                <img src="logo.jpg" alt="Zivelle Foods" onerror="this.style.display='none'">
+                <div class="brand-logo-text">জিভেল ফুডস<span>ZIVELLE FOODS</span></div>
+            </div>
+            <p class="footer-brand-desc">Zivelle Foods is an e-commerce platform dedicated to providing safe and reliable organic dates, honey & dry fruits to every home.</p>
+            <div class="footer-contact-list">
+                <p><i class="fa-solid fa-location-dot"></i> ঢাকা, বাংলাদেশ</p>
+                <p><i class="fa-solid fa-phone"></i> 01560015111</p>
+                <p><i class="fa-solid fa-envelope"></i> contact@zivellefoods.com</p>
+            </div>
+            <div class="social-icons">
+                <span><i class="fa-brands fa-facebook-f"></i></span>
+                <span><i class="fa-brands fa-twitter"></i></span>
+                <span><i class="fa-brands fa-instagram"></i></span>
+            </div>
+            <div class="footer-links-grid">
+                <div class="footer-col"><h4>Information</h4><ul><li>About us</li><li>Contact us</li><li>Terms & Conditions</li><li>Privacy Policy</li></ul></div>
+                <div class="footer-col"><h4>Shop By</h4><ul><li>খেজুর</li><li>মধু</li><li>গুড়</li><li>বাদাম</li></ul></div>
+                <div class="footer-col"><h4>Support</h4><ul><li>Support Center</li><li>How to Order</li><li>Order Tracking</li><li>FAQ</li></ul></div>
+                <div class="footer-col"><h4>Consumer Policy</h4><ul><li>Happy Return</li><li>Refund Policy</li><li>Exchange</li><li>Cancellation</li></ul></div>
+            </div>
+            <div class="pay-with-row">
+                <strong>Pay With</strong>
+                <span class="pay-badge">VISA</span><span class="pay-badge">MasterCard</span>
+                <span class="pay-badge">bKash</span><span class="pay-badge">Nagad</span>
+                <span class="pay-badge">Rocket</span><span class="pay-badge">SSLCommerz</span>
+            </div>
+            <div class="copyright">Copyright © 2026 Zivelle Foods | Hotline: 01560015111</div>
         </div>
     </footer>
 
@@ -380,40 +512,79 @@
         const SUPABASE_ANON_KEY = 'sb_publishable_3OX-4BDlrRdG8w5a0JD9qA__8kAbCyt';
         const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-        /* NUMBER CONVERT */
         const bnDigits = ['০','১','২','৩','৪','৫','৬','৭','৮','৯'];
         function toBn(num) { return Math.round(num).toString().replace(/\d/g, d => bnDigits[d]); }
 
-        /* BANNERS */
-        let banners = [], currentSlide = 0, slideInterval;
+        /* ===== FIXED BANNER SLIDER ===== */
+        let banners = [];
+        let currentSlide = 0;
+        let slideInterval = null;
+
         async function loadBanners() {
             const { data, error } = await supabaseClient.from('banners').select('*').order('id', { ascending: true });
-            if (error || !data || data.length === 0) { renderFallbackBanner(); return; }
+            if (error || !data || data.length === 0) {
+                renderFallbackBanner();
+                return;
+            }
             banners = data.filter(b => b.image_url);
-            if (banners.length === 0) renderFallbackBanner(); else renderBanners();
+            if (banners.length === 0) renderFallbackBanner();
+            else renderBanners();
         }
+
         function renderFallbackBanner() {
-            document.getElementById('sliderTrack').innerHTML = `<div class="slide-item" style="width:100%;"><img src="https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=900&q=80"></div>`;
-            document.getElementById('sliderDots').innerHTML = '';
+            const track = document.getElementById('sliderTrack');
+            const dots = document.getElementById('sliderDots');
+            banners = [{ image_url: 'https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=900&q=80' }];
+            track.style.width = '100%';
+            track.innerHTML = `<div class="slide-item" style="width:100%;"><img src="${banners[0].image_url}"></div>`;
+            dots.innerHTML = `<span class="active"></span>`;
         }
+
         function renderBanners() {
             const track = document.getElementById('sliderTrack');
             const dots = document.getElementById('sliderDots');
             track.style.width = (banners.length * 100) + '%';
-            track.innerHTML = banners.map(b => `<div class="slide-item" style="width:${100 / banners.length}%;"><img src="${b.image_url}"></div>`).join('');
-            dots.innerHTML = banners.map((_, i) => `<span class="${i === 0 ? 'active' : ''}" onclick="goToSlide(${i})"></span>`).join('');
-            currentSlide = 0; updateSlider(); resetSliderTimer();
+            track.innerHTML = banners.map((b, idx) => `
+                <div class="slide-item" style="width:${100 / banners.length}%;">
+                    <img src="${b.image_url}">
+                </div>
+            `).join('');
+            dots.innerHTML = banners.map((_, idx) =>
+                `<span class="${idx === 0 ? 'active' : ''}" onclick="event.stopPropagation(); goToSlide(${idx})"></span>`
+            ).join('');
+            currentSlide = 0;
+            updateSlider();
+            resetSliderTimer();
         }
+
         function updateSlider() {
             if (banners.length === 0) return;
-            document.getElementById('sliderTrack').style.transform = `translateX(-${currentSlide * (100 / banners.length)}%)`;
-            document.querySelectorAll('#sliderDots span').forEach((dot, idx) => dot.classList.toggle('active', idx === currentSlide));
+            const track = document.getElementById('sliderTrack');
+            const shift = currentSlide * (100 / banners.length);
+            track.style.transform = `translateX(-${shift}%)`;
+            document.querySelectorAll('#sliderDots span').forEach((dot, idx) => {
+                dot.classList.toggle('active', idx === currentSlide);
+            });
         }
-        function nextSlide() { if (banners.length <= 1) return; currentSlide = (currentSlide + 1) % banners.length; updateSlider(); }
-        function goToSlide(i) { currentSlide = i; updateSlider(); resetSliderTimer(); }
-        function resetSliderTimer() { clearInterval(slideInterval); if (banners.length > 1) slideInterval = setInterval(nextSlide, 3000); }
 
-        /* PRODUCTS */
+        function goToSlide(index) {
+            currentSlide = index;
+            updateSlider();
+            resetSliderTimer();
+        }
+
+        function nextSlide() {
+            if (banners.length <= 1) return;
+            currentSlide = (currentSlide + 1) % banners.length;
+            updateSlider();
+        }
+
+        function resetSliderTimer() {
+            clearInterval(slideInterval);
+            if (banners.length > 1) slideInterval = setInterval(nextSlide, 3500);
+        }
+
+        /* PRODUCTS & CART */
         let products = [], currentCategory = 'all';
         let cart = JSON.parse(localStorage.getItem('zivelle_cart') || '[]');
         let loggedInCustomer = JSON.parse(localStorage.getItem('zivelle_customer') || 'null');
@@ -464,7 +635,6 @@
             }
             container.innerHTML = filtered.map(p => `
                 <div class="grid-card">
-                    ${p.badge ? `<span class="corner-badge">${p.badge}</span>` : ''}
                     <div class="grid-img">${p.image_url ? `<img src="${p.image_url}">` : (p.icon || '📦')}</div>
                     <h4>${p.name}</h4>
                     <div class="grid-price">
@@ -478,7 +648,6 @@
 
         function filterCat(cat) { currentCategory = cat; renderProducts(); }
 
-        /* CART LOGIC */
         function addToCart(id) {
             const p = products.find(x => x.id === id);
             if (!p) return;
@@ -568,22 +737,14 @@
             const deliveryCharge = Number(document.getElementById('deliveryArea').value);
             const subTotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
             const total = subTotal + deliveryCharge;
-
             if (!name || !phone || !address) { alert('সব তথ্য পূরণ করুন!'); return; }
 
             const { error } = await supabaseClient.from('orders').insert([{
-                customer_name: name,
-                phone: phone,
-                address: address,
-                items: cart,
-                subtotal: subTotal,
-                delivery_charge: deliveryCharge,
-                total: total,
-                status: 'Pending'
+                customer_name: name, phone, address, items: cart,
+                subtotal: subTotal, delivery_charge: deliveryCharge, total, status: 'Pending'
             }]);
-
             if (error) { alert('অর্ডার সেভ করতে সমস্যা: ' + error.message); return; }
-            alert(`🎉 অর্ডার সফল হয়েছে!\nধন্যবাদ ${name}।\nসর্বমোট: ৳${toBn(total)}\nযোগাযোগ: 01560015111`);
+            alert(`🎉 অর্ডার সফল হয়েছে!\nসর্বমোট: ৳${toBn(total)}`);
             cart = [];
             saveCart();
             updateCartUI();
@@ -599,7 +760,6 @@
             document.getElementById('loginForm').style.display = tab === 'login' ? 'block' : 'none';
             document.getElementById('signupForm').style.display = tab === 'signup' ? 'block' : 'none';
         }
-
         function customerSignup() {
             const name = document.getElementById('signupName').value.trim();
             const phone = document.getElementById('signupPhone').value.trim();
@@ -607,10 +767,9 @@
             if (!name || !phone) { alert('নাম ও মোবাইল নম্বর/ইমেইল দিন!'); return; }
             loggedInCustomer = { name, phone, address };
             localStorage.setItem('zivelle_customer', JSON.stringify(loggedInCustomer));
-            alert('✅ অ্যাকাউন্ট তৈরি হয়েছে! স্বাগতম, ' + name);
+            alert('✅ অ্যাকাউন্ট তৈরি হয়েছে!');
             closeAuthModal();
         }
-
         function customerLogin() {
             const phone = document.getElementById('loginPhone').value.trim();
             if (!phone) { alert('মোবাইল নম্বর / ইমেইল দিন!'); return; }
