@@ -11,7 +11,7 @@
         :root {
             --bg-page: #F9F8F6; --white: #FFFFFF; --primary-orange: #F58624;
             --dark-orange: #E06D10; --text-dark: #222222; --text-gray: #777777;
-            --border-light: #E8E6E1; --combo-bg: #FCF6EF;
+            --border-light: #E8E6E1;
         }
         body { background: var(--bg-page); color: var(--text-dark); overflow-x: hidden; }
 
@@ -35,24 +35,18 @@
         .search-bar button { background: transparent; border: none; padding: 0 14px; color: var(--text-gray); cursor: pointer; }
         .header-actions { display: flex; align-items: center; gap: 16px; font-size: 1.15rem; }
         .header-actions i { cursor: pointer; position: relative; }
-        .header-actions i:hover { color: var(--primary-orange); }
         .cart-badge-top {
             position: absolute; top: -6px; right: -8px; background: var(--primary-orange);
             color: white; font-size: 0.65rem; padding: 1px 5px; border-radius: 50%;
         }
-
         .container { max-width: 1100px; margin: 0 auto; padding: 12px 4%; }
 
-        /* HERO BANNER 16:9 RATIO (Minimized) */
-        .hero-wrapper {
-            max-width: 850px; margin: 0 auto 20px;
-        }
+        /* HERO BANNER 16:9 */
+        .hero-wrapper { max-width: 850px; margin: 0 auto 20px; }
         .hero-banner {
-            width: 100%;
-            aspect-ratio: 16 / 9;
+            width: 100%; aspect-ratio: 16 / 9;
             background: linear-gradient(135deg, #F8E3B5 0%, #E9B86A 50%, #D69A40 100%);
-            border-radius: 12px;
-            padding: 15px 25px;
+            border-radius: 12px; padding: 15px 25px;
             display: flex; align-items: center; justify-content: space-around;
             position: relative; overflow: hidden; color: #4A2511;
             box-shadow: 0 4px 15px rgba(0,0,0,0.06);
@@ -61,14 +55,12 @@
         .hero-text .small { font-size: 1.1rem; font-weight: bold; }
         .hero-text .big { font-size: 2.8rem; font-weight: 900; line-height: 1; color: #6B2706; }
         .hero-text .sub { font-size: 1rem; font-weight: bold; }
-        .hero-product { font-size: 4rem; z-index: 2; text-shadow: 0 8px 15px rgba(0,0,0,0.15); }
+        .hero-product { font-size: 4rem; z-index: 2; }
         .slider-dots { position: absolute; bottom: 8px; left: 16px; display: flex; gap: 6px; }
         .slider-dots span { width: 7px; height: 7px; border-radius: 50%; background: rgba(255,255,255,0.5); }
         .slider-dots span.active { background: var(--primary-orange); }
 
         .section-title-center { text-align: center; font-size: 1.25rem; font-weight: bold; margin: 15px 0; }
-
-        /* CATEGORIES */
         .categories-wrapper {
             display: flex; align-items: center; gap: 12px;
             overflow-x: auto; padding-bottom: 10px; margin-bottom: 20px; scrollbar-width: none;
@@ -84,10 +76,7 @@
         .cat-icon { font-size: 2.2rem; margin-bottom: 5px; }
         .cat-name { font-size: 0.9rem; font-weight: bold; }
 
-        /* SECTION BARS */
-        .section-bar {
-            display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;
-        }
+        .section-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
         .section-bar h3 { font-size: 1.15rem; position: relative; padding-bottom: 6px; }
         .section-bar h3::after {
             content: ''; position: absolute; bottom: 0; left: 0;
@@ -95,10 +84,7 @@
         }
         .see-all { color: var(--primary-orange); text-decoration: none; font-size: 0.85rem; font-weight: bold; }
 
-        /* 3-COLUMN PRODUCT GRID */
-        .product-grid-3 {
-            display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 22px;
-        }
+        .product-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 22px; }
         .grid-card {
             background: var(--white); border-radius: 8px; padding: 10px;
             border: 1px solid var(--border-light); position: relative;
@@ -128,16 +114,6 @@
         }
         .full-add-btn:hover { background: var(--primary-orange); color: var(--white); }
 
-        /* COMBO SECTION */
-        .combo-section { background: var(--combo-bg); padding: 20px 16px; border-radius: 12px; margin-bottom: 28px; }
-        .combo-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
-        .combo-title-box { display: flex; align-items: center; gap: 10px; }
-        .gift-icon {
-            background: var(--primary-orange); color: white; width: 30px; height: 30px;
-            border-radius: 6px; display: flex; align-items: center; justify-content: center;
-        }
-
-        /* FLOATING CART */
         .floating-cart {
             position: fixed; right: 0; top: 42%; background: var(--primary-orange);
             color: white; padding: 10px 10px; border-top-left-radius: 10px;
@@ -150,7 +126,6 @@
             font-size: 0.78rem; padding: 2px 5px; border-radius: 4px; margin-top: 4px; display: block;
         }
 
-        /* FOOTER */
         footer { background: var(--white); border-top: 1px solid var(--border-light); padding: 35px 4% 20px; }
         .footer-inner { max-width: 1100px; margin: 0 auto; }
         .footer-brand-desc { color: var(--text-gray); font-size: 0.92rem; margin: 10px 0 14px; }
@@ -161,9 +136,7 @@
             width: 30px; height: 30px; border-radius: 50%; background: #FCF3E8;
             color: var(--primary-orange); display: flex; align-items: center; justify-content: center;
         }
-        .footer-links-grid {
-            display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin: 22px 0;
-        }
+        .footer-links-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin: 22px 0; }
         .footer-col h4 { font-size: 0.98rem; margin-bottom: 8px; }
         .footer-col ul { list-style: none; }
         .footer-col ul li { color: var(--text-gray); font-size: 0.88rem; margin-bottom: 5px; }
@@ -178,7 +151,6 @@
         }
         .copyright { text-align: center; padding-top: 14px; font-size: 0.82rem; color: var(--text-gray); }
 
-        /* MODAL */
         .modal-overlay {
             position: fixed; inset: 0; background: rgba(0,0,0,0.5);
             z-index: 300; display: none; align-items: center; justify-content: center; padding: 15px;
@@ -190,13 +162,14 @@
         }
         .modal-close { position: absolute; top: 10px; right: 14px; background: none; border: none; font-size: 1.4rem; cursor: pointer; }
         .cart-line { display: flex; justify-content: space-between; padding: 9px 0; border-bottom: 1px dashed #ddd; font-size: 0.95rem; }
+        .form-input {
+            width: 100%; padding: 9px 12px; margin-bottom: 9px;
+            border: 1px solid #ddd; border-radius: 6px; font-family: 'Bornomala', sans-serif; font-size: 0.95rem;
+        }
         .checkout-btn {
             width: 100%; background: var(--primary-orange); color: white;
-            border: none; padding: 11px; border-radius: 8px; font-weight: bold; cursor: pointer; margin-top: 14px;
+            border: none; padding: 11px; border-radius: 8px; font-weight: bold; cursor: pointer; margin-top: 10px;
         }
-
-        .admin-link { color: var(--text-gray); font-size: 0.82rem; text-decoration: none; }
-        .admin-link:hover { color: var(--primary-orange); }
 
         @media (max-width: 768px) {
             .brand-logo-text { display: none; }
@@ -209,7 +182,6 @@
 </head>
 <body>
 
-    <!-- HEADER -->
     <header>
         <div class="menu-icon"><i class="fa-solid fa-bars"></i></div>
         <a href="index.html" class="brand-logo">
@@ -222,7 +194,6 @@
         </div>
         <div class="header-actions">
             <a href="admin.html" title="Admin Login" style="color:inherit;"><i class="fa-solid fa-user-shield"></i></a>
-            <i class="fa-regular fa-heart"></i>
             <i class="fa-solid fa-cart-shopping" onclick="openCart()">
                 <span class="cart-badge-top" id="topCartCount">০</span>
             </i>
@@ -230,7 +201,6 @@
     </header>
 
     <div class="container">
-        <!-- 16:9 HERO BANNER (Minimized) -->
         <div class="hero-wrapper">
             <div class="hero-banner">
                 <div class="hero-text">
@@ -248,7 +218,6 @@
             </div>
         </div>
 
-        <!-- CATEGORIES -->
         <h2 class="section-title-center">Featured Categories</h2>
         <div class="categories-wrapper">
             <div class="cat-item" onclick="filterCat('খেজুর')"><div class="cat-icon">🌴</div><div class="cat-name">খেজুর</div></div>
@@ -259,36 +228,47 @@
             <div class="cat-item" onclick="filterCat('all')"><div class="cat-icon">✨</div><div class="cat-name">সব পণ্য</div></div>
         </div>
 
-        <!-- DYNAMIC PRODUCTS FROM ADMIN -->
         <div class="section-bar">
             <h3 id="currentCatTitle">আমাদের সব পণ্য</h3>
             <a href="#" class="see-all" onclick="filterCat('all'); return false;">VIEW ALL →</a>
         </div>
 
-        <div class="product-grid-3" id="productContainer"></div>
+        <div class="product-grid-3" id="productContainer">
+            <p style="grid-column:1/-1; text-align:center; color:#888; padding:30px;">লোড হচ্ছে...</p>
+        </div>
     </div>
 
-    <!-- FLOATING CART -->
     <div class="floating-cart" onclick="openCart()">
         <i class="fa-solid fa-bag-shopping"></i>
         <span class="f-count" id="floatCount">0 Items</span>
         <span class="f-total" id="floatTotal">৳0.00</span>
     </div>
 
-    <!-- CART MODAL -->
+    <!-- CART & ORDER MODAL -->
     <div class="modal-overlay" id="cartModal">
         <div class="modal-box">
             <button class="modal-close" onclick="closeCart()">&times;</button>
-            <h3 style="margin-bottom:10px; color:var(--primary-orange);">আপনার কার্ট</h3>
-            <div id="cartItemsList"></div>
-            <div style="display:flex; justify-content:space-between; font-weight:bold; margin-top:12px; font-size:1.1rem;">
-                <span>মোট মূল্য:</span><span id="modalTotal">৳০</span>
+            <div id="cartView">
+                <h3 style="margin-bottom:10px; color:var(--primary-orange);">আপনার কার্ট</h3>
+                <div id="cartItemsList"></div>
+                <div style="display:flex; justify-content:space-between; font-weight:bold; margin-top:12px; font-size:1.1rem;">
+                    <span>মোট মূল্য:</span><span id="modalTotal">৳০</span>
+                </div>
+                <button class="checkout-btn" onclick="showOrderForm()">অর্ডার করতে এগিয়ে যান</button>
             </div>
-            <button class="checkout-btn" onclick="placeOrder()">অর্ডার কনফার্ম করুন</button>
+
+            <!-- ORDER FORM -->
+            <div id="orderFormView" style="display:none;">
+                <h3 style="margin-bottom:10px; color:var(--primary-orange);">ডেলিভারি তথ্য দিন</h3>
+                <input type="text" id="custName" class="form-input" placeholder="আপনার নাম *">
+                <input type="tel" id="custPhone" class="form-input" placeholder="মোবাইল নম্বর *">
+                <textarea id="custAddress" class="form-input" rows="2" placeholder="সম্পূর্ণ ঠিকানা *"></textarea>
+                <button class="checkout-btn" onclick="submitOrder()">অর্ডার কনফার্ম করুন</button>
+                <button style="width:100%; background:none; border:none; margin-top:8px; cursor:pointer; color:#777;" onclick="backToCart()">← কার্টে ফিরে যান</button>
+            </div>
         </div>
     </div>
 
-    <!-- FOOTER -->
     <footer>
         <div class="footer-inner">
             <div class="brand-logo">
@@ -322,47 +302,58 @@
         </div>
     </footer>
 
+    <!-- Supabase JS -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script>
+        /* ==== SUPABASE CONFIG (এখানে আপনার URL ও KEY বসান) ==== */
+        const SUPABASE_URL = 'https://YOUR-PROJECT-ID.supabase.co';
+        const SUPABASE_ANON_KEY = 'YOUR-ANON-PUBLIC-KEY';
+        const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
         const bnDigits = ['০','১','২','৩','৪','৫','৬','৭','৮','৯'];
         function toBn(num) { return num.toString().replace(/\d/g, d => bnDigits[d]); }
 
-        /* Load products from localStorage (added by admin) */
-        function getProducts() {
-            return JSON.parse(localStorage.getItem('zivelle_products') || '[]');
-        }
-
+        let products = [];
         let currentCategory = 'all';
         let cart = JSON.parse(localStorage.getItem('zivelle_cart') || '[]');
 
+        async function loadProducts() {
+            const { data, error } = await supabaseClient
+                .from('products')
+                .select('*')
+                .order('id', { ascending: false });
+
+            if (error) {
+                console.error(error);
+                document.getElementById('productContainer').innerHTML =
+                    `<p style="grid-column:1/-1; color:red; text-align:center;">Supabase থেকে ডেটা আনতে সমস্যা হয়েছে। Config ঠিক করুন।</p>`;
+                return;
+            }
+            products = data || [];
+            renderProducts();
+        }
+
         function renderProducts() {
             const container = document.getElementById('productContainer');
-            const products = getProducts();
+            let filtered = products.filter(p => currentCategory === 'all' || p.category === currentCategory);
 
-            if (products.length === 0) {
-                container.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:40px; color:var(--text-gray);">
-                    এখনো কোনো প্রোডাক্ট যোগ করা হয়নি।<br>
-                    <a href="admin.html" style="color:var(--primary-orange); font-weight:bold;">Admin Panel</a> থেকে প্রোডাক্ট যোগ করুন।
+            if (filtered.length === 0) {
+                container.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:35px; color:var(--text-gray);">
+                    এই ক্যাটাগরিতে কোনো প্রোডাক্ট নেই। <a href="admin.html" style="color:var(--primary-orange);">Admin Panel</a> থেকে যোগ করুন।
                 </div>`;
                 return;
             }
 
-            let filtered = products.filter(p => currentCategory === 'all' || p.category === currentCategory);
-
-            if (filtered.length === 0) {
-                container.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:30px; color:var(--text-gray);">এই ক্যাটাগরিতে কোনো পণ্য নেই।</div>`;
-                return;
-            }
-
-            container.innerHTML = filtered.map((p, idx) => `
+            container.innerHTML = filtered.map(p => `
                 <div class="grid-card">
-                    ${p.badge ? `<span class="corner-badge ${p.badgeType === 'green' ? 'green' : ''}">${p.badge}</span>` : ''}
+                    ${p.badge ? `<span class="corner-badge">${p.badge}</span>` : ''}
                     <div class="grid-img">
-                        ${p.image ? `<img src="${p.image}" alt="${p.name}" onerror="this.style.display='none'">` : (p.icon || '📦')}
+                        ${p.image_url ? `<img src="${p.image_url}" alt="${p.name}">` : (p.icon || '📦')}
                     </div>
                     <h4>${p.name}</h4>
                     <div class="grid-price">
                         <span class="now">৳${toBn(p.price)}</span>
-                        ${p.oldPrice ? `<span class="was">৳${toBn(p.oldPrice)}</span>` : ''}
+                        ${p.old_price ? `<span class="was">৳${toBn(p.old_price)}</span>` : ''}
                     </div>
                     <button class="full-add-btn" onclick="addToCart(${p.id})">
                         <i class="fa-solid fa-cart-shopping"></i> Add To Cart
@@ -378,51 +369,77 @@
         }
 
         function addToCart(id) {
-            const products = getProducts();
             const p = products.find(x => x.id === id);
             if (!p) return;
-
             const existing = cart.find(i => i.id === id);
             if (existing) existing.qty += 1;
-            else cart.push({ id, name: p.name, price: p.price, qty: 1, image: p.image, icon: p.icon });
-
+            else cart.push({ id: p.id, name: p.name, price: Number(p.price), qty: 1 });
             saveCart();
             updateCartUI();
         }
 
-        function saveCart() {
-            localStorage.setItem('zivelle_cart', JSON.stringify(cart));
-        }
+        function saveCart() { localStorage.setItem('zivelle_cart', JSON.stringify(cart)); }
 
         function updateCartUI() {
             const count = cart.reduce((s, i) => s + i.qty, 0);
             const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
-
             document.getElementById('topCartCount').innerText = toBn(count);
             document.getElementById('floatCount').innerText = count + ' Items';
-            document.getElementById('floatTotal').innerText = '৳' + total.toFixed(2);
+            document.getElementById('floatTotal').innerText = '৳' + total.toFixed(0);
 
             const list = document.getElementById('cartItemsList');
-            if (cart.length === 0) {
-                list.innerHTML = '<p style="color:#777; padding:12px 0;">কার্ট খালি আছে।</p>';
-            } else {
-                list.innerHTML = cart.map(item => `
+            list.innerHTML = cart.length === 0
+                ? '<p style="color:#777; padding:12px 0;">কার্ট খালি আছে।</p>'
+                : cart.map(item => `
                     <div class="cart-line">
                         <span>${item.name} × ${toBn(item.qty)}</span>
                         <strong>৳${toBn(item.price * item.qty)}</strong>
-                    </div>
-                `).join('');
-            }
+                    </div>`).join('');
             document.getElementById('modalTotal').innerText = '৳' + toBn(total);
         }
 
-        function openCart() { document.getElementById('cartModal').classList.add('active'); }
+        function openCart() {
+            document.getElementById('cartView').style.display = 'block';
+            document.getElementById('orderFormView').style.display = 'none';
+            document.getElementById('cartModal').classList.add('active');
+        }
         function closeCart() { document.getElementById('cartModal').classList.remove('active'); }
 
-        function placeOrder() {
+        function showOrderForm() {
             if (cart.length === 0) { alert('কার্ট খালি!'); return; }
-            const orderId = 'ZF' + Math.floor(10000 + Math.random() * 90000);
-            alert('🎉 অর্ডার সফল হয়েছে!\nঅর্ডার আইডি: ' + orderId + '\nযোগাযোগ: 01560015111');
+            document.getElementById('cartView').style.display = 'none';
+            document.getElementById('orderFormView').style.display = 'block';
+        }
+        function backToCart() {
+            document.getElementById('cartView').style.display = 'block';
+            document.getElementById('orderFormView').style.display = 'none';
+        }
+
+        async function submitOrder() {
+            const name = document.getElementById('custName').value.trim();
+            const phone = document.getElementById('custPhone').value.trim();
+            const address = document.getElementById('custAddress').value.trim();
+            const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+
+            if (!name || !phone || !address) {
+                alert('সব তথ্য পূরণ করুন!');
+                return;
+            }
+
+            const { error } = await supabaseClient.from('orders').insert([{
+                customer_name: name,
+                phone: phone,
+                address: address,
+                items: cart,
+                total: total
+            }]);
+
+            if (error) {
+                alert('অর্ডার সেভ করতে সমস্যা হয়েছে: ' + error.message);
+                return;
+            }
+
+            alert(`🎉 অর্ডার সফল হয়েছে!\nধন্যবাদ ${name}।\nশীঘ্রই আমরা 01560015111 থেকে যোগাযোগ করব।`);
             cart = [];
             saveCart();
             updateCartUI();
@@ -437,7 +454,7 @@
             });
         }
 
-        renderProducts();
+        loadProducts();
         updateCartUI();
     </script>
 </body>
