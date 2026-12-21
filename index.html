@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>জিভেল ফুডস | Zivelle Foods</title>
+    <title>Zivelle Foods | জিভেল ফুডস</title>
     <link href="https://fonts.maateen.me/bornomala/font.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
@@ -15,28 +15,42 @@
         }
         body { background: var(--bg-page); color: var(--text-dark); overflow-x: hidden; }
 
+        /* HEADER */
         header {
-            background: var(--white); padding: 10px 4%;
+            background: var(--white); padding: 8px 3%;
             display: flex; align-items: center; justify-content: space-between;
-            gap: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            gap: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.04);
             position: sticky; top: 0; z-index: 100;
         }
-        .menu-icon { font-size: 1.4rem; cursor: pointer; }
-        .brand-logo { display: flex; align-items: center; gap: 8px; text-decoration: none; }
-        .brand-logo img { height: 40px; border-radius: 6px; }
-        .brand-logo-text { display: flex; flex-direction: column; line-height: 1.1; color: var(--primary-orange); font-weight: bold; font-size: 1rem; }
-        .brand-logo-text span { font-size: 0.68rem; color: var(--text-gray); font-weight: normal; }
+        .menu-icon { font-size: 1.35rem; cursor: pointer; flex-shrink: 0; }
+        .brand-logo { display: flex; align-items: center; gap: 8px; text-decoration: none; flex-shrink: 0; }
+        .logo-circle {
+            width: 42px; height: 42px; border-radius: 50%;
+            border: 2px solid var(--primary-orange);
+            background: #fff; overflow: hidden;
+            display: flex; align-items: center; justify-content: center;
+            flex-shrink: 0;
+        }
+        .logo-circle img { width: 100%; height: 100%; object-fit: cover; }
+        .brand-logo-text {
+            display: flex; flex-direction: column; line-height: 1.05;
+            color: var(--primary-orange); font-weight: 900;
+            font-size: 1.05rem; letter-spacing: 0.3px; white-space: nowrap;
+        }
+        .brand-logo-text small {
+            font-size: 0.62rem; color: var(--text-gray); font-weight: normal; letter-spacing: 1px;
+        }
         .search-bar {
-            flex: 1; max-width: 380px; display: flex; background: #F4F4F4;
+            flex: 1; max-width: 320px; display: flex; background: #F4F4F4;
             border-radius: 8px; overflow: hidden; border: 1px solid #E2E2E2;
         }
-        .search-bar input { flex: 1; padding: 8px 12px; border: none; background: transparent; outline: none; font-size: 0.9rem; }
-        .search-bar button { background: transparent; border: none; padding: 0 12px; color: var(--text-gray); cursor: pointer; }
-        .header-actions { display: flex; align-items: center; gap: 14px; font-size: 1.1rem; }
+        .search-bar input { flex: 1; padding: 7px 10px; border: none; background: transparent; outline: none; font-size: 0.85rem; }
+        .search-bar button { background: transparent; border: none; padding: 0 10px; color: var(--text-gray); cursor: pointer; }
+        .header-actions { display: flex; align-items: center; gap: 12px; font-size: 1.05rem; flex-shrink: 0; }
         .header-actions i { cursor: pointer; position: relative; }
         .cart-badge-top {
             position: absolute; top: -6px; right: -8px; background: var(--primary-orange);
-            color: white; font-size: 0.65rem; padding: 1px 5px; border-radius: 50%;
+            color: white; font-size: 0.62rem; padding: 1px 5px; border-radius: 50%;
         }
         .container { max-width: 1100px; margin: 0 auto; padding: 12px 4%; }
 
@@ -54,13 +68,13 @@
         .slider-dots {
             position: absolute; bottom: 10px; left: 14px;
             display: flex; gap: 6px; z-index: 5;
-            background: rgba(0,0,0,0.35); padding: 5px 8px; border-radius: 20px;
+            background: rgba(0,0,0,0.35); padding: 5px 9px; border-radius: 20px;
         }
         .slider-dots span {
             width: 8px; height: 8px; border-radius: 50%;
             background: rgba(255,255,255,0.6); cursor: pointer; transition: 0.3s;
         }
-        .slider-dots span.active { background: var(--primary-orange); width: 20px; border-radius: 5px; }
+        .slider-dots span.active { background: var(--primary-orange); width: 22px; border-radius: 5px; }
 
         .section-title-center { text-align: center; font-size: 1.25rem; font-weight: bold; margin: 16px 0; }
 
@@ -113,14 +127,14 @@
         }
         .top-card-img img { width: 100%; height: 100%; object-fit: cover; }
         .discount-circle {
-            position: absolute; top: -4px; right: -4px; background: var(--badge-red); color: white;
+            position: absolute; top: 4px; right: 4px; background: var(--badge-red); color: white;
             width: 48px; height: 48px; border-radius: 50%;
             display: flex; flex-direction: column; align-items: center; justify-content: center;
             font-size: 0.62rem; font-weight: bold; line-height: 1.05; text-align: center;
         }
-        .discount-circle strong { font-size: 0.88rem; }
+        .discount-circle strong { font-size: 0.85rem; }
         .top-card-info { flex: 1; }
-        .top-card-info h3 { font-size: 1.08rem; margin-bottom: 5px; }
+        .top-card-info h3 { font-size: 1.05rem; margin-bottom: 5px; }
         .price-line { display: flex; align-items: center; gap: 10px; margin-bottom: 5px; }
         .current-price { color: #B86B11; font-weight: bold; font-size: 1.1rem; }
         .old-price { color: #999; text-decoration: line-through; font-size: 0.9rem; }
@@ -140,7 +154,7 @@
             border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 0.85rem;
         }
 
-        /* GRIDS */
+        /* PRODUCT GRID */
         .product-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 22px; }
         .grid-card {
             background: var(--white); border-radius: 10px; padding: 10px;
@@ -163,7 +177,7 @@
             font-weight: bold; cursor: pointer; font-size: 0.85rem;
         }
 
-        /* COMBO SECTION */
+        /* COMBO */
         .combo-section { background: #FCF6EF; padding: 20px 16px; border-radius: 12px; margin-bottom: 28px; }
         .combo-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
         .combo-title-box { display: flex; align-items: center; gap: 10px; }
@@ -181,7 +195,7 @@
         }
 
         /* REVIEWS */
-        .reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 25px 0 35px; }
+        .reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 20px 0 35px; }
         .review-card {
             background: var(--white); padding: 18px; border-radius: 10px;
             border: 1px solid var(--border-light);
@@ -207,6 +221,31 @@
         .floating-cart .f-total {
             background: var(--white); color: var(--primary-orange); font-weight: bold;
             font-size: 0.78rem; padding: 2px 5px; border-radius: 4px; margin-top: 4px; display: block;
+        }
+
+        /* DRAWER */
+        .drawer-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 400; display: none; }
+        .drawer-overlay.active { display: block; }
+        .side-drawer {
+            position: fixed; top: 0; left: -290px; width: 280px; height: 100vh;
+            background: #f8f8f8; z-index: 401; transition: 0.35s ease;
+            overflow-y: auto; box-shadow: 4px 0 20px rgba(0,0,0,0.15);
+        }
+        .side-drawer.active { left: 0; }
+        .drawer-user {
+            background: var(--primary-orange); color: white; padding: 18px 16px;
+            display: flex; align-items: center; gap: 12px;
+        }
+        .drawer-avatar {
+            width: 42px; height: 42px; border-radius: 50%; background: #fff;
+            display: flex; align-items: center; justify-content: center;
+            color: var(--primary-orange); font-size: 1.3rem;
+        }
+        .drawer-menu { padding: 10px 14px; }
+        .drawer-menu a {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 10px 8px; color: #333; text-decoration: none;
+            border-bottom: 1px solid #eee; font-size: 0.95rem;
         }
 
         /* MODALS */
@@ -249,11 +288,12 @@
         }
         .auth-tab button.active { background: var(--primary-orange); color: white; border-color: var(--primary-orange); }
 
-        /* FOOTER */
+        /* FULL FOOTER */
         footer { background: var(--white); border-top: 1px solid var(--border-light); padding: 35px 4% 20px; }
         .footer-inner { max-width: 1100px; margin: 0 auto; }
         .footer-brand-desc { color: var(--text-gray); font-size: 0.92rem; margin: 10px 0 14px; }
         .footer-contact-list p { color: var(--text-gray); margin-bottom: 6px; font-size: 0.9rem; }
+        .footer-contact-list i { color: var(--primary-orange); width: 20px; }
         .social-icons { display: flex; gap: 10px; margin: 14px 0; }
         .social-icons span {
             width: 30px; height: 30px; border-radius: 50%; background: #FCF3E8;
@@ -275,22 +315,46 @@
         .copyright { text-align: center; padding-top: 14px; font-size: 0.82rem; color: var(--text-gray); }
 
         @media (max-width: 768px) {
-            .brand-logo-text { display: none; }
+            .brand-logo-text { font-size: 0.92rem; }
+            .brand-logo-text small { display: none; }
             .top-card { padding: 12px; gap: 12px; }
             .top-card-img { width: 100px; height: 100px; }
             .product-grid-3 { grid-template-columns: repeat(2, 1fr); }
-            .reviews-grid { grid-template-columns: 1fr; }
+            .reviews-grid, .brands-grid { grid-template-columns: 1fr; }
             .footer-links-grid { grid-template-columns: repeat(2, 1fr); }
         }
     </style>
 </head>
 <body>
 
+    <!-- DRAWER -->
+    <div class="drawer-overlay" id="drawerOverlay" onclick="closeDrawer()"></div>
+    <aside class="side-drawer" id="sideDrawer">
+        <div class="drawer-user">
+            <div class="drawer-avatar"><i class="fa-solid fa-user"></i></div>
+            <div><h4>স্বাগতম!</h4><p>Zivelle Foods</p></div>
+        </div>
+        <div class="drawer-menu">
+            <a href="#" onclick="filterCat('all'); closeDrawer();">সব পণ্য <i class="fa-solid fa-chevron-right"></i></a>
+            <a href="#" onclick="filterCat('খেজুর'); closeDrawer();">খেজুর <i class="fa-solid fa-chevron-right"></i></a>
+            <a href="#" onclick="filterCat('মধু'); closeDrawer();">মধু <i class="fa-solid fa-chevron-right"></i></a>
+            <a href="#" onclick="filterCat('গুড়'); closeDrawer();">গুড় <i class="fa-solid fa-chevron-right"></i></a>
+            <a href="#" onclick="filterCat('বাদাম'); closeDrawer();">বাদাম ও বীজ <i class="fa-solid fa-chevron-right"></i></a>
+            <a href="admin.html">Admin Login <i class="fa-solid fa-chevron-right"></i></a>
+        </div>
+    </aside>
+
+    <!-- HEADER -->
     <header>
-        <div class="menu-icon"><i class="fa-solid fa-bars"></i></div>
+        <div class="menu-icon" onclick="openDrawer()"><i class="fa-solid fa-bars"></i></div>
         <a href="index.html" class="brand-logo">
-            <img src="logo.jpg" alt="Zivelle Foods" onerror="this.style.display='none'">
-            <div class="brand-logo-text">জিভেল ফুডস<span>ZIVELLE FOODS</span></div>
+            <div class="logo-circle">
+                <img src="logo.jpg" alt="Zivelle Foods" onerror="this.style.display='none'">
+            </div>
+            <div class="brand-logo-text">
+                ZIVELLE FOODS
+                <small>PREMIUM ORGANIC</small>
+            </div>
         </a>
         <div class="search-bar">
             <input type="text" id="searchInput" placeholder="Search in..." oninput="liveSearch()">
@@ -333,7 +397,7 @@
             <p style="grid-column:1/-1; text-align:center; color:#888; padding:30px;">লোড হচ্ছে...</p>
         </div>
 
-        <!-- OUR BRANDS -->
+        <!-- BRANDS -->
         <div class="section-bar">
             <h3>আমাদের ব্র্যান্ডসমূহ</h3>
             <a href="#" class="see-all">সব দেখুন →</a>
@@ -358,19 +422,19 @@
                     <div class="grid-img">🎁</div>
                     <h4>খেজুর + মধু স্পেশাল কম্বো</h4>
                     <div class="grid-price"><span class="now">৳১,৪৫০</span><span class="was">৳১,৬৫০</span></div>
-                    <button class="full-add-btn" onclick="alert('কম্বো প্যাক শীঘ্রই যোগ হবে!')">বিস্তারিত দেখুন</button>
+                    <button class="full-add-btn" onclick="alert('শীঘ্রই যোগ হবে!')">বিস্তারিত দেখুন</button>
                 </div>
                 <div class="grid-card">
                     <div class="grid-img">🎁</div>
                     <h4>আজওয়া খেজুর + মধু কম্বো</h4>
                     <div class="grid-price"><span class="now">৳১,৪৩০</span><span class="was">৳১,৬৩০</span></div>
-                    <button class="full-add-btn" onclick="alert('কম্বো প্যাক শীঘ্রই যোগ হবে!')">বিস্তারিত দেখুন</button>
+                    <button class="full-add-btn" onclick="alert('শীঘ্রই যোগ হবে!')">বিস্তারিত দেখুন</button>
                 </div>
                 <div class="grid-card">
                     <div class="grid-img">🎁</div>
                     <h4>প্রিমিয়াম ড্রাই ফ্রুটস কম্বো</h4>
                     <div class="grid-price"><span class="now">৳২,১০০</span><span class="was">৳২,৪৩০</span></div>
-                    <button class="full-add-btn" onclick="alert('কম্বো প্যাক শীঘ্রই যোগ হবে!')">বিস্তারিত দেখুন</button>
+                    <button class="full-add-btn" onclick="alert('শীঘ্রই যোগ হবে!')">বিস্তারিত দেখুন</button>
                 </div>
             </div>
         </div>
@@ -472,12 +536,12 @@
         </div>
     </div>
 
-    <!-- FOOTER -->
+    <!-- FULL FOOTER -->
     <footer>
         <div class="footer-inner">
             <div class="brand-logo">
-                <img src="logo.jpg" alt="Zivelle Foods" onerror="this.style.display='none'">
-                <div class="brand-logo-text">জিভেল ফুডস<span>ZIVELLE FOODS</span></div>
+                <div class="logo-circle"><img src="logo.jpg" onerror="this.style.display='none'"></div>
+                <div class="brand-logo-text">ZIVELLE FOODS</div>
             </div>
             <p class="footer-brand-desc">Zivelle Foods is an e-commerce platform dedicated to providing safe and reliable organic dates, honey & dry fruits to every home.</p>
             <div class="footer-contact-list">
@@ -515,42 +579,37 @@
         const bnDigits = ['০','১','২','৩','৪','৫','৬','৭','৮','৯'];
         function toBn(num) { return Math.round(num).toString().replace(/\d/g, d => bnDigits[d]); }
 
-        /* ===== FIXED BANNER SLIDER ===== */
-        let banners = [];
+        function openDrawer() {
+            document.getElementById('sideDrawer').classList.add('active');
+            document.getElementById('drawerOverlay').classList.add('active');
+        }
+        function closeDrawer() {
+            document.getElementById('sideDrawer').classList.remove('active');
+            document.getElementById('drawerOverlay').classList.remove('active');
+        }
+
+        /* ===== BANNER SLIDER ===== */
+        let banners = [{ image_url: 'https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=900&q=80' }];
         let currentSlide = 0;
         let slideInterval = null;
 
         async function loadBanners() {
             const { data, error } = await supabaseClient.from('banners').select('*').order('id', { ascending: true });
-            if (error || !data || data.length === 0) {
-                renderFallbackBanner();
-                return;
+            if (!error && data && data.filter(b => b.image_url).length > 0) {
+                banners = data.filter(b => b.image_url);
             }
-            banners = data.filter(b => b.image_url);
-            if (banners.length === 0) renderFallbackBanner();
-            else renderBanners();
-        }
-
-        function renderFallbackBanner() {
-            const track = document.getElementById('sliderTrack');
-            const dots = document.getElementById('sliderDots');
-            banners = [{ image_url: 'https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=900&q=80' }];
-            track.style.width = '100%';
-            track.innerHTML = `<div class="slide-item" style="width:100%;"><img src="${banners[0].image_url}"></div>`;
-            dots.innerHTML = `<span class="active"></span>`;
+            renderBanners();
         }
 
         function renderBanners() {
             const track = document.getElementById('sliderTrack');
             const dots = document.getElementById('sliderDots');
             track.style.width = (banners.length * 100) + '%';
-            track.innerHTML = banners.map((b, idx) => `
-                <div class="slide-item" style="width:${100 / banners.length}%;">
-                    <img src="${b.image_url}">
-                </div>
-            `).join('');
+            track.innerHTML = banners.map(b =>
+                `<div class="slide-item" style="width:${100 / banners.length}%;"><img src="${b.image_url}"></div>`
+            ).join('');
             dots.innerHTML = banners.map((_, idx) =>
-                `<span class="${idx === 0 ? 'active' : ''}" onclick="event.stopPropagation(); goToSlide(${idx})"></span>`
+                `<span class="${idx === 0 ? 'active' : ''}" onclick="goToSlide(${idx})"></span>`
             ).join('');
             currentSlide = 0;
             updateSlider();
@@ -558,10 +617,9 @@
         }
 
         function updateSlider() {
-            if (banners.length === 0) return;
+            if (!banners.length) return;
             const track = document.getElementById('sliderTrack');
-            const shift = currentSlide * (100 / banners.length);
-            track.style.transform = `translateX(-${shift}%)`;
+            track.style.transform = `translateX(-${currentSlide * (100 / banners.length)}%)`;
             document.querySelectorAll('#sliderDots span').forEach((dot, idx) => {
                 dot.classList.toggle('active', idx === currentSlide);
             });
@@ -572,16 +630,14 @@
             updateSlider();
             resetSliderTimer();
         }
-
         function nextSlide() {
             if (banners.length <= 1) return;
             currentSlide = (currentSlide + 1) % banners.length;
             updateSlider();
         }
-
         function resetSliderTimer() {
             clearInterval(slideInterval);
-            if (banners.length > 1) slideInterval = setInterval(nextSlide, 3500);
+            if (banners.length > 1) slideInterval = setInterval(nextSlide, 3000);
         }
 
         /* PRODUCTS & CART */
@@ -591,7 +647,7 @@
 
         async function loadProducts() {
             const { data, error } = await supabaseClient.from('products').select('*').order('id', { ascending: false });
-            if (error) { document.getElementById('productContainer').innerHTML = `<p style="color:red; text-align:center;">${error.message}</p>`; return; }
+            if (error) return;
             products = data || [];
             renderTopSelling();
             renderProducts();
@@ -600,7 +656,7 @@
         function renderTopSelling() {
             const list = document.getElementById('topSellingList');
             const topProducts = products.slice(0, 3);
-            if (topProducts.length === 0) { list.innerHTML = ''; return; }
+            if (!topProducts.length) { list.innerHTML = ''; return; }
             list.innerHTML = topProducts.map(p => {
                 const discount = p.old_price ? (p.old_price - p.price) : 0;
                 return `
@@ -629,7 +685,7 @@
         function renderProducts() {
             const container = document.getElementById('productContainer');
             let filtered = products.filter(p => currentCategory === 'all' || p.category === currentCategory);
-            if (filtered.length === 0) {
+            if (!filtered.length) {
                 container.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:30px; color:var(--text-gray);">এই ক্যাটাগরিতে কোনো পণ্য নেই।</div>`;
                 return;
             }
@@ -678,7 +734,6 @@
         function updateCartUI() {
             const count = cart.reduce((s, i) => s + i.qty, 0);
             const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
-
             document.getElementById('topCartCount').innerText = toBn(count);
             document.getElementById('floatCount').innerText = count + ' Items';
             document.getElementById('floatTotal').innerText = '৳' + toBn(total);
@@ -707,7 +762,7 @@
         }
         function closeCart() { document.getElementById('cartModal').classList.remove('active'); }
         function showOrderForm() {
-            if (cart.length === 0) { alert('কার্ট খালি!'); return; }
+            if (!cart.length) { alert('কার্ট খালি!'); return; }
             document.getElementById('cartView').style.display = 'none';
             document.getElementById('orderFormView').style.display = 'block';
             if (loggedInCustomer) {
