@@ -48,14 +48,14 @@
             aspect-ratio: 16 / 9;
         }
         .slider-track {
-            display: flex; width: 300%; height: 100%;
+            display: flex; height: 100%;
             transition: transform 0.6s ease-in-out;
         }
         .hero-banner {
-            width: 33.3333%; height: 100%;
-            padding: 10px 20px;
+            height: 100%; padding: 10px 20px;
             display: flex; align-items: center; justify-content: space-around;
             position: relative; color: #4A2511;
+            flex-shrink: 0;
         }
         .slide-1 { background: linear-gradient(135deg, #F8E3B5 0%, #E9B86A 50%, #D69A40 100%); }
         .slide-2 { background: linear-gradient(135deg, #D4F1E8 0%, #7BC9B3 50%, #4BA38A 100%); color: #0D3B1E; }
@@ -65,7 +65,8 @@
         .hero-text .small { font-size: 1rem; font-weight: bold; }
         .hero-text .big { font-size: 2.6rem; font-weight: 900; line-height: 1; margin: 2px 0; }
         .hero-text .sub { font-size: 0.95rem; font-weight: bold; }
-        .hero-product { font-size: 3.8rem; z-index: 2; }
+        .hero-product { font-size: 3.8rem; z-index: 2; display: flex; align-items: center; justify-content: center; }
+        .hero-product img { max-height: 120px; max-width: 160px; object-fit: contain; border-radius: 8px; }
 
         /* Dots */
         .slider-dots {
@@ -199,6 +200,7 @@
             .hero-text .big { font-size: 1.9rem; }
             .hero-text .sub { font-size: 0.8rem; }
             .hero-product { font-size: 2.4rem; }
+            .hero-product img { max-height: 80px; max-width: 110px; }
             .hero-banner { padding: 8px 10px; }
         }
     </style>
@@ -224,58 +226,10 @@
     </header>
 
     <div class="container">
-        <!-- ===== AUTO SLIDING 16:9 HERO BANNER ===== -->
+        <!-- ===== DYNAMIC 16:9 SLIDER ===== -->
         <div class="hero-wrapper" id="heroSlider">
-            <div class="slider-track" id="sliderTrack">
-                <!-- Slide 1 -->
-                <div class="hero-banner slide-1">
-                    <div class="hero-text">
-                        <div class="small">১ কেজি প্রিমিয়াম খেজুরে</div>
-                        <div class="big">৮০</div>
-                        <div class="sub">টাকা ছাড়</div>
-                    </div>
-                    <div class="hero-product">🌴</div>
-                    <div class="hero-text">
-                        <div class="small">২ কেজি অর্ডারে</div>
-                        <div class="big">১৫০</div>
-                        <div class="sub">টাকা ছাড়</div>
-                    </div>
-                </div>
-                <!-- Slide 2 -->
-                <div class="hero-banner slide-2">
-                    <div class="hero-text">
-                        <div class="small">খাঁটি প্রাকৃতিক মধু</div>
-                        <div class="big">১০%</div>
-                        <div class="sub">ডিসকাউন্ট</div>
-                    </div>
-                    <div class="hero-product">🍯</div>
-                    <div class="hero-text">
-                        <div class="small">সুন্দরবন ও লিচু ফুলের</div>
-                        <div class="big">ফ্রেশ</div>
-                        <div class="sub">সংগ্রহ</div>
-                    </div>
-                </div>
-                <!-- Slide 3 -->
-                <div class="hero-banner slide-3">
-                    <div class="hero-text">
-                        <div class="small">প্রিমিয়াম ড্রাই ফ্রুটস</div>
-                        <div class="big">ফ্রি</div>
-                        <div class="sub">ডেলিভারি</div>
-                    </div>
-                    <div class="hero-product">🥜</div>
-                    <div class="hero-text">
-                        <div class="small">১০০০ টাকার অর্ডারে</div>
-                        <div class="big">সারা দেশে</div>
-                        <div class="sub">হোম ডেলিভারি</div>
-                    </div>
-                </div>
-            </div>
-            <!-- Dots -->
-            <div class="slider-dots" id="sliderDots">
-                <span class="active" onclick="goToSlide(0)"></span>
-                <span onclick="goToSlide(1)"></span>
-                <span onclick="goToSlide(2)"></span>
-            </div>
+            <div class="slider-track" id="sliderTrack"></div>
+            <div class="slider-dots" id="sliderDots"></div>
         </div>
 
         <h2 class="section-title-center">Featured Categories</h2>
@@ -365,22 +319,90 @@
         const SUPABASE_ANON_KEY = 'sb_publishable_3OX-4BDlrRdG8w5a0JD9qA__8kAbCyt';
         const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-        /* ===== BANNER SLIDER LOGIC ===== */
+        /* ===== DYNAMIC BANNER SLIDER ===== */
+        let banners = [];
         let currentSlide = 0;
-        const totalSlides = 3;
         let slideInterval;
 
-        function updateSlider() {
-            const track = document.getElementById('sliderTrack');
-            track.style.transform = `translateX(-${currentSlide * 33.3333}%)`;
+        async function loadBanners() {
+            const { data, error } = await supabaseClient
+                .from('banners')
+                .select('*')
+                .order('id', { ascending: true });
 
+            if (error) {
+                console.error('Banner load error:', error);
+                renderFallbackBanners();
+                return;
+            }
+            banners = data || [];
+            if (banners.length === 0) renderFallbackBanners();
+            else renderBanners();
+        }
+
+        function renderFallbackBanners() {
+            const track = document.getElementById('sliderTrack');
+            const dots = document.getElementById('sliderDots');
+            track.style.width = '100%';
+            track.innerHTML = `
+                <div class="hero-banner slide-1" style="width:100%;">
+                    <div class="hero-text">
+                        <div class="small">১ কেজি প্রিমিয়াম খেজুরে</div>
+                        <div class="big">৮০</div>
+                        <div class="sub">টাকা ছাড়</div>
+                    </div>
+                    <div class="hero-product">🌴</div>
+                    <div class="hero-text">
+                        <div class="small">২ কেজি অর্ডারে</div>
+                        <div class="big">১৫০</div>
+                        <div class="sub">টাকা ছাড়</div>
+                    </div>
+                </div>
+            `;
+            dots.innerHTML = '';
+            clearInterval(slideInterval);
+        }
+
+        function renderBanners() {
+            const track = document.getElementById('sliderTrack');
+            const dots = document.getElementById('sliderDots');
+
+            track.style.width = (banners.length * 100) + '%';
+            track.innerHTML = banners.map((b, i) => `
+                <div class="hero-banner slide-${(i % 3) + 1}" style="width:${100 / banners.length}%;">
+                    <div class="hero-text">
+                        <div class="small">${b.subtitle || ''}</div>
+                        <div class="big">${b.title || ''}</div>
+                    </div>
+                    <div class="hero-product">
+                        ${b.image_url
+                            ? `<img src="${b.image_url}" alt="banner">`
+                            : (b.icon || '🌴')}
+                    </div>
+                </div>
+            `).join('');
+
+            dots.innerHTML = banners.map((_, i) =>
+                `<span class="${i === 0 ? 'active' : ''}" onclick="goToSlide(${i})"></span>`
+            ).join('');
+
+            currentSlide = 0;
+            updateSlider();
+            resetSliderTimer();
+        }
+
+        function updateSlider() {
+            if (banners.length === 0) return;
+            const track = document.getElementById('sliderTrack');
+            track.style.transform = `translateX(-${currentSlide * (100 / banners.length)}%)`;
             document.querySelectorAll('#sliderDots span').forEach((dot, idx) => {
                 dot.classList.toggle('active', idx === currentSlide);
             });
         }
 
         function nextSlide() {
-            currentSlide = (currentSlide + 1) % totalSlides;
+            if (banners.length <= 1) return;
+            currentSlide = (currentSlide + 1) % banners.length;
             updateSlider();
         }
 
@@ -392,24 +414,25 @@
 
         function resetSliderTimer() {
             clearInterval(slideInterval);
-            slideInterval = setInterval(nextSlide, 3000);
+            if (banners.length > 1) {
+                slideInterval = setInterval(nextSlide, 3000);
+            }
         }
 
-        // Swipe support for mobile
+        // Swipe support
         let touchStartX = 0;
         const sliderEl = document.getElementById('heroSlider');
         sliderEl.addEventListener('touchstart', e => {
             touchStartX = e.touches[0].clientX;
         });
         sliderEl.addEventListener('touchend', e => {
+            if (banners.length <= 1) return;
             const diff = touchStartX - e.changedTouches[0].clientX;
             if (Math.abs(diff) > 40) {
-                if (diff > 0) goToSlide((currentSlide + 1) % totalSlides);
-                else goToSlide((currentSlide - 1 + totalSlides) % totalSlides);
+                if (diff > 0) goToSlide((currentSlide + 1) % banners.length);
+                else goToSlide((currentSlide - 1 + banners.length) % banners.length);
             }
         });
-
-        resetSliderTimer();
 
         /* ===== BANGLA NUMBER ===== */
         const bnDigits = ['০','১','২','৩','৪','৫','৬','৭','৮','৯'];
@@ -546,6 +569,8 @@
             });
         }
 
+        /* ===== INIT ===== */
+        loadBanners();
         loadProducts();
         updateCartUI();
     </script>
