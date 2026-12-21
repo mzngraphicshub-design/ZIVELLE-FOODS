@@ -59,7 +59,7 @@
         .tabs { display: flex; gap: 8px; margin-bottom: 15px; flex-wrap: wrap; }
         .tab-btn {
             padding: 7px 14px; border: 1px solid #ddd; background: var(--white);
-            border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 0.9rem;
+            border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 0.88rem;
         }
         .tab-btn.active { background: var(--orange); color: white; border-color: var(--orange); }
 
@@ -68,7 +68,7 @@
             border: 1px solid #ddd; border-radius: 7px; font-family: 'Bornomala', sans-serif;
         }
 
-        .prod-list { display: flex; flex-direction: column; gap: 10px; max-height: 480px; overflow-y: auto; }
+        .prod-list { display: flex; flex-direction: column; gap: 10px; max-height: 520px; overflow-y: auto; }
         .prod-row { display: flex; align-items: center; gap: 10px; padding: 10px; border: 1px solid #eee; border-radius: 8px; }
         .prod-thumb {
             width: 52px; height: 52px; border-radius: 8px; background: #f7f7f7;
@@ -80,10 +80,35 @@
         .prod-details span { font-size: 0.82rem; color: #777; }
         .del-btn { background: #ffe5e5; color: #d90429; border: none; padding: 6px 10px; border-radius: 6px; cursor: pointer; }
 
-        .order-card { border: 1px solid #eee; border-radius: 8px; padding: 12px; margin-bottom: 10px; background: #fafafa; }
-        .order-card h4 { font-size: 0.95rem; color: var(--orange); }
+        /* ORDER CARD */
+        .order-card {
+            border: 1px solid #eee; border-radius: 10px; padding: 12px;
+            background: #fafafa;
+        }
+        .order-top {
+            display: flex; justify-content: space-between; align-items: center;
+            border-bottom: 1px solid #eee; padding-bottom: 6px; margin-bottom: 6px;
+        }
+        .order-top h4 { font-size: 0.95rem; color: var(--orange); }
+        .status-badge {
+            font-size: 0.72rem; padding: 2px 8px; border-radius: 12px;
+            font-weight: bold; background: #ffe9d6; color: #d96b00;
+        }
+        .status-badge.Delivered { background: #d8f5e3; color: #1b7f3b; }
+        .status-badge.Confirmed { background: #dbeafe; color: #1d4ed8; }
         .order-card p { font-size: 0.88rem; color: #555; margin: 3px 0; }
-        .order-items { font-size: 0.85rem; color: #333; background: #fff; padding: 6px 10px; border-radius: 6px; margin-top: 6px; }
+        .order-items {
+            font-size: 0.85rem; color: #333; background: #fff;
+            padding: 6px 10px; border-radius: 6px; margin: 6px 0;
+            border: 1px dashed #ddd;
+        }
+        .order-actions { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+        .order-actions button, .order-actions select {
+            font-family: 'Bornomala', sans-serif;
+            font-size: 0.82rem; padding: 4px 10px; border-radius: 5px;
+            cursor: pointer; border: 1px solid #ddd; background: #fff;
+        }
+        .order-actions .call-btn { background: #25D366; color: white; border: none; text-decoration: none; }
 
         .modal-overlay {
             position: fixed; inset: 0; background: rgba(0,0,0,0.5);
@@ -99,30 +124,32 @@
 </head>
 <body>
 
+    <!-- LOGIN -->
     <div class="login-wrap" id="loginScreen">
         <div class="login-box">
             <h2>🔐 Admin Login</h2>
             <p>Zivelle Foods ম্যানেজমেন্ট প্যানেল</p>
-            <input type="email" id="loginEmail" placeholder="ইমেইল (admin@zivellefoods.com)">
+            <input type="email" id="loginEmail" placeholder="ইমেইল">
             <input type="password" id="loginPassword" placeholder="পাসওয়ার্ড">
             <button class="login-btn" onclick="login()">লগইন করুন</button>
             <p class="error-msg" id="loginError"></p>
         </div>
     </div>
 
+    <!-- PANEL -->
     <div class="admin-panel" id="adminPanel">
         <div class="admin-header">
             <h2>📦 Zivelle Foods Admin</h2>
             <div class="header-btns">
-                <button class="pass-btn" onclick="openPasswordModal()"><i class="fa-solid fa-key"></i> পাসওয়ার্ড চেঞ্জ</button>
+                <button class="pass-btn" onclick="openPasswordModal()"><i class="fa-solid fa-key"></i> পাসওয়ার্ড</button>
                 <button class="logout-btn" onclick="logout()"><i class="fa-solid fa-right-from-bracket"></i> লগআউট</button>
             </div>
         </div>
 
         <div class="admin-grid">
-            <!-- ADD FORM CARD (TABS INSIDE) -->
+            <!-- FORM CARD -->
             <div class="card">
-                <div class="tabs" style="margin-bottom:14px;">
+                <div class="tabs">
                     <button class="tab-btn active" id="formProdBtn" onclick="switchForm('product')">➕ প্রোডাক্ট</button>
                     <button class="tab-btn" id="formBannerBtn" onclick="switchForm('banner')">🖼️ ব্যানার</button>
                 </div>
@@ -145,17 +172,14 @@
                     <div class="form-group"><label>আগের মূল্য (ঐচ্ছিক)</label><input type="number" id="prodOldPrice" placeholder="1500"></div>
                     <div class="form-group"><label>ব্যাজ (ঐচ্ছিক)</label><input type="text" id="prodBadge" placeholder="Best Seller"></div>
                     <div class="form-group"><label>ছবি আপলোড (ঐচ্ছিক)</label><input type="file" id="prodImageFile" accept="image/*"></div>
-                    <div class="form-group"><label>ইমোজি আইকন (ঐচ্ছিক)</label><input type="text" id="prodIcon" placeholder="🌴"></div>
                     <button class="add-prod-btn" onclick="addProduct()">প্রোডাক্ট যোগ করুন</button>
                 </div>
 
-                <!-- BANNER FORM -->
+                <!-- BANNER FORM (only image) -->
                 <div id="bannerForm" style="display:none;">
                     <h3>নতুন ব্যানার যোগ করুন</h3>
-                    <div class="form-group"><label>ব্যানারের মূল লেখা *</label><input type="text" id="banTitle" placeholder="যেমন: ৮০ টাকা ছাড়"></div>
-                    <div class="form-group"><label>উপ-লেখা (ঐচ্ছিক)</label><input type="text" id="banSub" placeholder="যেমন: ১ কেজি খেজুরে"></div>
-                    <div class="form-group"><label>ছবি আপলোড (ঐচ্ছিক)</label><input type="file" id="banImageFile" accept="image/*"></div>
-                    <div class="form-group"><label>ইমোজি আইকন (ঐচ্ছিক)</label><input type="text" id="banIcon" placeholder="🌴"></div>
+                    <p style="font-size:0.85rem; color:#777; margin-bottom:10px;">শুধু ব্যানারের ছবি আপলোড করুন (16:9 রেশিও হলে সবচেয়ে ভালো দেখাবে)।</p>
+                    <div class="form-group"><label>ব্যানার ছবি *</label><input type="file" id="banImageFile" accept="image/*"></div>
                     <button class="add-prod-btn" onclick="addBanner()">ব্যানার যোগ করুন</button>
                 </div>
             </div>
@@ -163,9 +187,9 @@
             <!-- LIST CARD -->
             <div class="card">
                 <div class="tabs">
-                    <button class="tab-btn active" id="tabProdBtn" onclick="switchTab('products')">📋 প্রোডাক্ট列表</button>
-                    <button class="tab-btn" id="tabBannerBtn" onclick="switchTab('banners')">🖼️ ব্যানার列表</button>
-                    <button class="tab-btn" id="tabOrderBtn" onclick="switchTab('orders')">🛒 অর্ডার</button>
+                    <button class="tab-btn active" id="tabProdBtn" onclick="switchTab('products')">📋 প্রোডাক্ট</button>
+                    <button class="tab-btn" id="tabBannerBtn" onclick="switchTab('banners')">🖼️ ব্যানার</button>
+                    <button class="tab-btn" id="tabOrderBtn" onclick="switchTab('orders')">🛒 অর্ডার ও কাস্টমার</button>
                 </div>
 
                 <div id="productsTab">
@@ -191,12 +215,13 @@
         </div>
     </div>
 
+    <!-- PASSWORD MODAL -->
     <div class="modal-overlay" id="passwordModal">
         <div class="modal-box">
             <button class="modal-close" onclick="closePasswordModal()">&times;</button>
             <h3>🔑 পাসওয়ার্ড পরিবর্তন</h3>
             <div class="form-group"><label>নতুন পাসওয়ার্ড *</label><input type="password" id="newPassword" placeholder="কমপক্ষে ৬ অক্ষর"></div>
-            <div class="form-group"><label>নতুন পাসওয়ার্ড আবার লিখুন *</label><input type="password" id="confirmPassword" placeholder="পাসওয়ার্ড নিশ্চিত করুন"></div>
+            <div class="form-group"><label>নতুন পাসওয়ার্ড আবার লিখুন *</label><input type="password" id="confirmPassword" placeholder="নিশ্চিত করুন"></div>
             <button class="add-prod-btn" onclick="changePassword()">পাসওয়ার্ড আপডেট করুন</button>
         </div>
     </div>
@@ -230,7 +255,7 @@
             loadProducts();
         }
 
-        /* FORM TAB SWITCH */
+        /* FORM SWITCH */
         function switchForm(type) {
             document.getElementById('formProdBtn').classList.toggle('active', type === 'product');
             document.getElementById('formBannerBtn').classList.toggle('active', type === 'banner');
@@ -250,7 +275,7 @@
             if (tab === 'orders') loadOrders();
         }
 
-        /* PASSWORD CHANGE */
+        /* PASSWORD */
         function openPasswordModal() { document.getElementById('passwordModal').classList.add('active'); }
         function closePasswordModal() { document.getElementById('passwordModal').classList.remove('active'); }
 
@@ -294,7 +319,6 @@
             const price = Number(document.getElementById('prodPrice').value);
             const oldPrice = Number(document.getElementById('prodOldPrice').value) || null;
             const badge = document.getElementById('prodBadge').value.trim() || null;
-            const icon = document.getElementById('prodIcon').value.trim() || '📦';
             const fileInput = document.getElementById('prodImageFile');
 
             if (!name || !price) { alert('নাম এবং মূল্য দিন!'); return; }
@@ -309,7 +333,7 @@
                 image_url = urlData.publicUrl;
             }
 
-            const { error } = await supabaseClient.from('products').insert([{ name, category, price, old_price: oldPrice, badge, icon, image_url }]);
+            const { error } = await supabaseClient.from('products').insert([{ name, category, price, old_price: oldPrice, badge, icon: '📦', image_url }]);
             if (error) { alert('প্রোডাক্ট সেভে সমস্যা: ' + error.message); return; }
 
             alert('✅ প্রোডাক্ট যোগ হয়েছে!');
@@ -317,7 +341,6 @@
             document.getElementById('prodPrice').value = '';
             document.getElementById('prodOldPrice').value = '';
             document.getElementById('prodBadge').value = '';
-            document.getElementById('prodIcon').value = '';
             fileInput.value = '';
             loadProducts();
         }
@@ -328,7 +351,7 @@
             if (error) alert(error.message); else loadProducts();
         }
 
-        /* BANNERS */
+        /* BANNERS (image only) */
         async function loadBanners() {
             const { data, error } = await supabaseClient.from('banners').select('*').order('id', { ascending: false });
             if (error) { alert(error.message); return; }
@@ -339,38 +362,29 @@
             }
             container.innerHTML = data.map(b => `
                 <div class="prod-row">
-                    <div class="prod-thumb">${b.image_url ? `<img src="${b.image_url}">` : (b.icon || '🖼️')}</div>
-                    <div class="prod-details"><h4>${b.title || 'ব্যানার'}</h4><span>${b.subtitle || ''}</span></div>
+                    <div class="prod-thumb">${b.image_url ? `<img src="${b.image_url}">` : '🖼️'}</div>
+                    <div class="prod-details"><h4>ব্যানার #${b.id}</h4></div>
                     <button class="del-btn" onclick="deleteBanner(${b.id})"><i class="fa-solid fa-trash"></i></button>
                 </div>
             `).join('');
         }
 
         async function addBanner() {
-            const title = document.getElementById('banTitle').value.trim();
-            const subtitle = document.getElementById('banSub').value.trim();
-            const icon = document.getElementById('banIcon').value.trim() || '🌴';
             const fileInput = document.getElementById('banImageFile');
+            if (fileInput.files.length === 0) { alert('ব্যানারের ছবি সিলেক্ট করুন!'); return; }
 
-            if (!title) { alert('ব্যানারের লেখা দিন!'); return; }
+            const file = fileInput.files[0];
+            const fileName = `ban_${Date.now()}_${file.name}`;
+            const { error: uploadError } = await supabaseClient.storage.from('products-image').upload(fileName, file);
+            if (uploadError) { alert('ছবি আপলোডে সমস্যা: ' + uploadError.message); return; }
 
-            let image_url = null;
-            if (fileInput.files.length > 0) {
-                const file = fileInput.files[0];
-                const fileName = `ban_${Date.now()}_${file.name}`;
-                const { error: uploadError } = await supabaseClient.storage.from('products-image').upload(fileName, file);
-                if (uploadError) { alert('ছবি আপলোডে সমস্যা: ' + uploadError.message); return; }
-                const { data: urlData } = supabaseClient.storage.from('products-image').getPublicUrl(fileName);
-                image_url = urlData.publicUrl;
-            }
+            const { data: urlData } = supabaseClient.storage.from('products-image').getPublicUrl(fileName);
+            const image_url = urlData.publicUrl;
 
-            const { error } = await supabaseClient.from('banners').insert([{ title, subtitle, icon, image_url }]);
+            const { error } = await supabaseClient.from('banners').insert([{ image_url }]);
             if (error) { alert('ব্যানার সেভে সমস্যা: ' + error.message); return; }
 
             alert('✅ ব্যানার যোগ হয়েছে!');
-            document.getElementById('banTitle').value = '';
-            document.getElementById('banSub').value = '';
-            document.getElementById('banIcon').value = '';
             fileInput.value = '';
             loadBanners();
         }
@@ -381,23 +395,58 @@
             if (error) alert(error.message); else loadBanners();
         }
 
-        /* ORDERS */
+        /* ORDERS & CUSTOMERS */
+        let ordersCache = [];
+
         async function loadOrders() {
             const { data, error } = await supabaseClient.from('orders').select('*').order('id', { ascending: false });
             if (error) { alert(error.message); return; }
+            ordersCache = data || [];
+            renderOrders();
+        }
+
+        function renderOrders() {
             const container = document.getElementById('orderList');
-            if (!data || data.length === 0) {
+            if (ordersCache.length === 0) {
                 container.innerHTML = '<p style="color:#888; text-align:center;">এখনো কোনো অর্ডার নেই।</p>';
                 return;
             }
-            container.innerHTML = data.map(o => `
+            container.innerHTML = ordersCache.map(o => `
                 <div class="order-card">
-                    <h4>#${o.id} - ${o.customer_name}</h4>
-                    <p>📞 ${o.phone} | 📍 ${o.address}</p>
+                    <div class="order-top">
+                        <h4>#${o.id} - ${o.customer_name}</h4>
+                        <span class="status-badge ${o.status || 'Pending'}">${o.status || 'Pending'}</span>
+                    </div>
+                    <p>📞 <a href="tel:${o.phone}">${o.phone}</a> | 📍 ${o.address}</p>
                     <p><strong>মোট: ৳${o.total}</strong></p>
-                    <div class="order-items">${Array.isArray(o.items) ? o.items.map(i => `${i.name} × ${i.qty}`).join(', ') : ''}</div>
+                    <div class="order-items">
+                        ${Array.isArray(o.items) ? o.items.map(i => `${i.name} × ${i.qty}`).join(', ') : ''}
+                    </div>
+                    <div class="order-actions">
+                        <select onchange="updateOrderStatus(${o.id}, this.value)">
+                            <option value="Pending" ${o.status === 'Pending' || !o.status ? 'selected' : ''}>Pending</option>
+                            <option value="Confirmed" ${o.status === 'Confirmed' ? 'selected' : ''}>Confirmed</option>
+                            <option value="Delivered" ${o.status === 'Delivered' ? 'selected' : ''}>Delivered</option>
+                        </select>
+                        <a class="call-btn" style="padding:4px 10px; border-radius:5px; text-decoration:none;" href="tel:${o.phone}">
+                            <i class="fa-solid fa-phone"></i> কল
+                        </a>
+                        <button onclick="deleteOrder(${o.id})" style="color:#d90429;">মুছুন</button>
+                    </div>
                 </div>
             `).join('');
+        }
+
+        async function updateOrderStatus(id, status) {
+            const { error } = await supabaseClient.from('orders').update({ status }).eq('id', id);
+            if (error) { alert(error.message); return; }
+            loadOrders();
+        }
+
+        async function deleteOrder(id) {
+            if (!confirm('অর্ডারটি মুছে ফেলবেন?')) return;
+            const { error } = await supabaseClient.from('orders').delete().eq('id', id);
+            if (error) alert(error.message); else loadOrders();
         }
     </script>
 </body>
