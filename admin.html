@@ -15,6 +15,7 @@
         }
         body { background: var(--bg); color: var(--text); }
 
+        /* LOGIN */
         .login-wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
         .login-box {
             background: var(--white); padding: 32px; border-radius: 16px;
@@ -32,6 +33,7 @@
         }
         .error-msg { color: var(--red); font-size: 0.88rem; margin-top: 8px; }
 
+        /* APP */
         .app { display: none; min-height: 100vh; }
         .sidebar {
             width: 235px; background: var(--white); border-right: 1px solid var(--border);
@@ -64,15 +66,12 @@
         }
         .topbar h2 { font-size: 1.1rem; display: flex; align-items: center; gap: 10px; }
         .top-right { display: flex; align-items: center; gap: 10px; font-size: 0.85rem; flex-wrap: wrap; }
-
         .lang-switch { display: flex; background: #F1F5F9; border-radius: 20px; padding: 3px; }
         .lang-switch button {
             border: none; background: transparent; padding: 4px 10px; border-radius: 16px;
             cursor: pointer; font-size: 0.78rem; font-weight: bold; color: var(--gray);
         }
         .lang-switch button.active { background: var(--orange); color: white; }
-
-        .auto-status { color: var(--green); font-weight: bold; display: flex; align-items: center; gap: 5px; }
         .admin-user { display: flex; align-items: center; gap: 8px; background: #F1F5F9; padding: 4px 10px; border-radius: 20px; }
         .admin-user span { width: 24px; height: 24px; background: var(--orange); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 0.8rem; }
 
@@ -80,6 +79,7 @@
         .view { display: none; }
         .view.active { display: block; }
 
+        /* CARDS */
         .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 12px; margin-bottom: 16px; }
         .stat-card {
             background: var(--white); border: 1px solid var(--border); border-radius: 12px; padding: 14px;
@@ -123,9 +123,7 @@
         }
         label { font-size: 0.84rem; font-weight: bold; display: block; margin-bottom: 3px; }
 
-        .order-item-card {
-            border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin-bottom: 10px; background: #FAFAFA;
-        }
+        .order-item-card { border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin-bottom: 10px; background: #FAFAFA; }
         .order-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; flex-wrap: wrap; gap: 6px; }
         .order-head select { width: auto; margin: 0; padding: 4px 10px; font-size: 0.82rem; border-radius: 6px; }
 
@@ -143,7 +141,7 @@
         .gauge-box { text-align: center; padding: 15px; }
         .gauge-circle {
             width: 145px; height: 145px; border-radius: 50%; margin: 0 auto 12px;
-            background: conic-gradient(var(--green) 96%, #E2E8F0 0);
+            background: conic-gradient(var(--green) 0%, #E2E8F0 0);
             display: flex; align-items: center; justify-content: center;
         }
         .gauge-inner { width: 112px; height: 112px; background: white; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; }
@@ -153,24 +151,14 @@
             display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px;
             background: #F8FAFC; padding: 12px; border-radius: 10px; border: 1px solid var(--border); margin-bottom: 12px;
         }
-        .perm-item {
-            display: flex; align-items: center; gap: 6px; font-size: 0.86rem;
-            background: #fff; padding: 6px 8px; border-radius: 6px; border: 1px solid #eee;
-        }
+        .perm-item { display: flex; align-items: center; gap: 6px; font-size: 0.86rem; background: #fff; padding: 6px 8px; border-radius: 6px; border: 1px solid #eee; }
         .perm-item input[type=checkbox] { margin: 0; width: auto; }
         .mod-card { border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin-bottom: 10px; background: #FAFAFA; }
         .mod-card code { background: #F1F5F9; padding: 2px 6px; border-radius: 4px; font-size: 0.78rem; }
 
-        /* CUSTOMER HISTORY MODAL */
-        .modal-overlay {
-            position: fixed; inset: 0; background: rgba(0,0,0,0.5);
-            z-index: 500; display: none; align-items: center; justify-content: center; padding: 15px;
-        }
+        .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 500; display: none; align-items: center; justify-content: center; padding: 15px; }
         .modal-overlay.active { display: flex; }
-        .modal-box {
-            background: white; width: 100%; max-width: 520px; border-radius: 14px;
-            padding: 20px; max-height: 85vh; overflow-y: auto; position: relative;
-        }
+        .modal-box { background: white; width: 100%; max-width: 520px; border-radius: 14px; padding: 20px; max-height: 85vh; overflow-y: auto; position: relative; }
         .modal-close { position: absolute; top: 12px; right: 16px; background: none; border: none; font-size: 1.4rem; cursor: pointer; }
 
         @media (max-width: 900px) {
@@ -184,7 +172,7 @@
 </head>
 <body>
 
-    <!-- LOGIN SCREEN -->
+    <!-- LOGIN -->
     <div class="login-wrap" id="loginScreen">
         <div class="login-box">
             <h2>🔐 Login</h2>
@@ -196,7 +184,7 @@
         </div>
     </div>
 
-    <!-- DASHBOARD APP -->
+    <!-- APP -->
     <div class="app" id="appPanel">
         <aside class="sidebar" id="sidebar">
             <div class="logo-area">
@@ -341,7 +329,7 @@
                     </div>
                 </div>
 
-                <!-- AI CALLING AGENT -->
+                <!-- AI CALLING -->
                 <div class="view" id="view-aiCalling">
                     <div class="panel">
                         <h3>AI Calling Agent — Live Queue</h3>
@@ -352,7 +340,7 @@
                                         <th data-i18n="thOrder">ORDER</th>
                                         <th data-i18n="thCustomer">CUSTOMER</th>
                                         <th data-i18n="thStatus">STATUS</th>
-                                        <th data-i18n="thResult">ITEMS</th>
+                                        <th>ITEMS</th>
                                         <th>ACTION</th>
                                     </tr>
                                 </thead>
@@ -362,17 +350,17 @@
                     </div>
                 </div>
 
-                <!-- FRAUD CHECKER -->
+                <!-- FRAUD CHECKER (REAL DYNAMIC) -->
                 <div class="view" id="view-fraud">
                     <div style="margin-bottom:12px;">
                         <button class="btn btn-sm" data-i18n="courierRisk">Courier Risk Check</button>
                         <button class="btn btn-outline btn-sm" data-i18n="userBehavior">User Behavior Check</button>
                     </div>
                     <div class="stats-grid">
-                        <div class="stat-card"><div class="stat-info"><span data-i18n="avgDelivered">Avg. delivered rate</span><strong>85%</strong></div></div>
-                        <div class="stat-card"><div class="stat-info"><span data-i18n="avgParcels">Avg. total parcels</span><strong>14</strong></div></div>
-                        <div class="stat-card"><div class="stat-info"><span data-i18n="avgSuccess">Avg. success / cancel</span><strong>13 / 2</strong></div></div>
-                        <div class="stat-card"><div class="stat-info"><span data-i18n="dailyChecks">Daily checks</span><strong>15/50</strong></div></div>
+                        <div class="stat-card"><div class="stat-info"><span data-i18n="avgDelivered">Avg. delivered rate</span><strong id="fraudAvgRate">০%</strong></div></div>
+                        <div class="stat-card"><div class="stat-info"><span data-i18n="avgParcels">Avg. total parcels</span><strong id="fraudTotal">০</strong></div></div>
+                        <div class="stat-card"><div class="stat-info"><span data-i18n="avgSuccess">Avg. success / cancel</span><strong id="fraudSuccess">০ / ০</strong></div></div>
+                        <div class="stat-card"><div class="stat-info"><span data-i18n="dailyChecks">Daily checks</span><strong id="fraudDaily">০/৫০</strong></div></div>
                     </div>
                     <div style="display:flex; gap:10px; margin-bottom:14px;">
                         <input type="text" id="fraudPhone" placeholder="01XXXXXXXXX" style="margin-bottom:0;">
@@ -381,43 +369,34 @@
                     <div class="two-col">
                         <div class="table-wrap">
                             <table>
-                                <thead><tr><th>COURIER</th><th>TOTAL</th><th>SUCCESS</th><th>CANCEL</th><th>RATE</th></tr></thead>
-                                <tbody>
-                                    <tr><td>Pathao</td><td>18</td><td style="color:green; font-weight:bold;">16</td><td style="color:red;">2</td><td><strong>89%</strong></td></tr>
-                                    <tr><td>Steadfast</td><td>0</td><td>0</td><td>0</td><td>100%</td></tr>
-                                    <tr><td>REDX</td><td>0</td><td>0</td><td>0</td><td>0%</td></tr>
-                                    <tr><td>Paperfly</td><td>1</td><td>1</td><td>0</td><td>100%</td></tr>
-                                    <tr><td><strong>Total</strong></td><td><strong>19</strong></td><td style="color:green;">17</td><td style="color:red;">2</td><td><strong>96%</strong></td></tr>
-                                </tbody>
+                                <thead><tr><th>COURIER / STATUS</th><th>TOTAL</th><th>SUCCESS</th><th>CANCEL</th><th>RATE</th></tr></thead>
+                                <tbody id="fraudTableBody"></tbody>
                             </table>
                         </div>
                         <div class="panel gauge-box">
-                            <div class="gauge-circle"><div class="gauge-inner"><strong>96%</strong><span style="font-size:0.75rem;">Delivered</span></div></div>
-                            <p style="color:green; font-weight:bold;">96% Delivered</p>
-                            <p style="color:red; font-weight:bold;">4% Cancelled</p>
+                            <div class="gauge-circle" id="fraudGauge"><div class="gauge-inner"><strong id="gaugePercent">০%</strong><span style="font-size:0.75rem;">Delivered</span></div></div>
+                            <p style="color:green; font-weight:bold;" id="gaugeDeliveredText">০% Delivered</p>
+                            <p style="color:red; font-weight:bold;" id="gaugeCancelText">০% Cancelled</p>
+                            <p style="font-size:0.78rem; color:gray;" id="gaugeSubText">০ orders</p>
                         </div>
                     </div>
+                    <div id="fraudUserResult" style="margin-top:10px;"></div>
                 </div>
 
-                <!-- LANDING PAGE BUILDER -->
+                <!-- LANDING PAGE BUILDER (REAL FROM PRODUCTS) -->
                 <div class="view" id="view-landing">
-                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
-                        <div><h3 data-i18n="landingTitle">Landing pages</h3><span style="font-size:0.82rem; color:gray;">2 published · 0 draft</span></div>
-                        <button class="btn">+ <span data-i18n="newLanding">New landing page</span></button>
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:8px;">
+                        <div><h3 data-i18n="landingTitle">Landing pages</h3><span style="font-size:0.82rem; color:gray;" id="landingSub">Live from products</span></div>
                     </div>
                     <div class="stats-grid">
-                        <div class="stat-card"><div class="stat-info"><span>LANDING PAGES</span><strong>2</strong></div></div>
-                        <div class="stat-card"><div class="stat-info"><span>VIEWS</span><strong>38</strong></div></div>
-                        <div class="stat-card"><div class="stat-info"><span>ORDERS</span><strong>1</strong></div></div>
+                        <div class="stat-card"><div class="stat-info"><span>LANDING PAGES</span><strong id="landingCount">০</strong></div></div>
+                        <div class="stat-card"><div class="stat-info"><span>ORDERS</span><strong id="landingOrders">০</strong></div></div>
                         <div class="stat-card"><div class="stat-info"><span>CONVERSION</span><strong>2.6%</strong></div></div>
                     </div>
                     <div class="table-wrap">
                         <table>
                             <thead><tr><th>ID</th><th>PRODUCT</th><th>TITLE</th><th>SLUG / URL</th><th>STATUS</th><th>PERFORMANCE</th></tr></thead>
-                            <tbody>
-                                <tr><td>#2</td><td>Sundarban Honey 1kg</td><td>Sundarban Honey 1kg</td><td style="color:orange;">/offer/combo-offer</td><td><span class="badge badge-green">Published</span></td><td>20 views · 0 orders</td></tr>
-                                <tr><td>#1</td><td>African Organic Wild Honey 1kg</td><td>African Organic Wild Honey 1kg</td><td style="color:orange;">/offer/african-organic-wild-honey-1kg</td><td><span class="badge badge-green">Published</span></td><td>18 views · 1 orders · 5.6%</td></tr>
-                            </tbody>
+                            <tbody id="landingTableBody"></tbody>
                         </table>
                     </div>
                 </div>
@@ -486,11 +465,10 @@
                     </div>
                 </div>
 
-                <!-- CUSTOMERS (WITH HISTORY CLICK) -->
+                <!-- CUSTOMERS -->
                 <div class="view" id="view-customers">
                     <div class="panel">
                         <h3 data-i18n="custListTitle">👥 কাস্টমার লিস্ট</h3>
-                        <p style="font-size:0.82rem; color:var(--gray); margin-bottom:10px;">কাস্টমারের নাম বা নম্বরে ক্লিক করলে তার আগের সব অর্ডারের হিস্ট্রি দেখতে পাবেন।</p>
                         <div class="table-wrap">
                             <table>
                                 <thead>
@@ -543,7 +521,7 @@
         </div>
     </div>
 
-    <!-- CUSTOMER ORDER HISTORY MODAL -->
+    <!-- HISTORY MODAL -->
     <div class="modal-overlay" id="historyModal">
         <div class="modal-box">
             <button class="modal-close" onclick="closeHistoryModal()">&times;</button>
@@ -626,9 +604,7 @@
                 if (currentUserRole === 'moderator') {
                     const p = currentPermissions[permKey];
                     item.style.display = (!p || !p.view) ? 'none' : 'flex';
-                } else {
-                    item.style.display = 'flex';
-                }
+                } else item.style.display = 'flex';
             });
         }
 
@@ -649,9 +625,7 @@
                 const p = currentPermissions[viewId];
                 if (!p || !p.view) { alert('❌ আপনার এই মডিউলে অ্যাক্সেস নেই!'); return; }
             }
-            if (viewId === 'moderators' && currentUserRole !== 'admin') {
-                alert('শুধু অ্যাডমিন এই পেজ দেখতে পারবেন!'); return;
-            }
+            if (viewId === 'moderators' && currentUserRole !== 'admin') { alert('শুধু অ্যাডমিন দেখতে পারবেন!'); return; }
             currentView = viewId;
             document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
             document.getElementById('view-' + viewId).classList.add('active');
@@ -661,7 +635,7 @@
             document.getElementById('sidebar').classList.remove('open');
 
             if (viewId === 'banners') loadBanners();
-            if (['orders', 'customers', 'dashboard', 'aiCalling', 'aiChat'].includes(viewId)) loadOrders();
+            if (['orders', 'customers', 'dashboard', 'aiCalling', 'aiChat', 'fraud', 'landing'].includes(viewId)) loadOrders();
         }
 
         function filterMenu() {
@@ -769,7 +743,7 @@
             const name = document.getElementById('modName').value.trim();
             const email = document.getElementById('modEmail').value.trim();
             const password = document.getElementById('modPassword').value;
-            if (!name || !email || password.length < 6) { alert('নাম, ইমেইল ও কমপক্ষে ৬ অক্ষরের পাসওয়ার্ড দিন!'); return; }
+            if (!name || !email || password.length < 6) { alert('নাম, ইমেইল ও ৬+ অক্ষরের পাসওয়ার্ড দিন!'); return; }
 
             const perms = {};
             MODULES.forEach(m => {
@@ -779,12 +753,12 @@
             });
 
             const { data: authData, error: authErr } = await supabaseClient.auth.signUp({ email, password });
-            if (authErr) { alert('Auth তৈরি করতে সমস্যা: ' + authErr.message); return; }
+            if (authErr) { alert('Auth সমস্যা: ' + authErr.message); return; }
 
             const { error: dbErr } = await supabaseClient.from('moderators').insert([{
                 name, email, auth_user_id: authData.user ? authData.user.id : null, permissions: perms
             }]);
-            if (dbErr) { alert('DB সেভে সমস্যা: ' + dbErr.message); return; }
+            if (dbErr) { alert('DB সমস্যা: ' + dbErr.message); return; }
             alert('✅ Moderator তৈরি হয়েছে!');
             document.getElementById('modName').value = '';
             document.getElementById('modEmail').value = '';
@@ -802,7 +776,7 @@
                 return `
                 <div class="mod-card">
                     <strong>${m.name}</strong> <code>${m.email}</code><br>
-                    <span style="font-size:0.8rem; color:#475569;">Permissions: ${permStr || 'কোনো পারমিশন দেওয়া হয়নি'}</span><br>
+                    <span style="font-size:0.8rem; color:#475569;">${permStr || 'কোনো পারমিশন নেই'}</span><br>
                     <button class="btn btn-sm" style="background:#EF4444; margin-top:6px;" onclick="deleteModerator(${m.id})">মুছুন</button>
                 </div>`;
             }).join('');
@@ -814,7 +788,7 @@
             loadModerators();
         }
 
-        /* ORDERS */
+        /* ORDERS & REAL STATS */
         let ordersData = [];
         async function loadOrders() {
             const { data, error } = await supabaseClient.from('orders').select('*').order('id', { ascending: false });
@@ -826,7 +800,7 @@
             const cancelled = ordersData.filter(o => o.status === 'Cancelled').length;
             const pending = ordersData.filter(o => !o.status || o.status === 'Pending').length;
             const delivered = ordersData.filter(o => o.status === 'Delivered').length;
-            const rate = total > 0 ? Math.round((confirmed / total) * 100) : 0;
+            const rate = total > 0 ? Math.round(((confirmed + delivered) / total) * 100) : 0;
 
             document.getElementById('stTotal').innerText = fmtNum(total);
             document.getElementById('stConfirmed').innerText = fmtNum(confirmed);
@@ -843,6 +817,8 @@
             renderCallingQueue();
             renderCustomers();
             renderChatList();
+            renderFraudChecker();
+            renderLandingPages();
         }
 
         function renderChart(confirmed, cancelled, delivered) {
@@ -926,7 +902,95 @@
             `).join('');
         }
 
-        /* CUSTOMERS + HISTORY */
+        /* REAL FRAUD CHECKER */
+        function renderFraudChecker() {
+            const total = ordersData.length;
+            const delivered = ordersData.filter(o => o.status === 'Delivered').length;
+            const cancelled = ordersData.filter(o => o.status === 'Cancelled').length;
+            const confirmed = ordersData.filter(o => o.status === 'Confirmed').length;
+            const pending = ordersData.filter(o => !o.status || o.status === 'Pending').length;
+
+            const successCount = delivered + confirmed;
+            const rate = total > 0 ? Math.round((successCount / total) * 100) : 0;
+            const cancelRate = total > 0 ? Math.round((cancelled / total) * 100) : 0;
+
+            document.getElementById('fraudAvgRate').innerText = fmtNum(rate) + '%';
+            document.getElementById('fraudTotal').innerText = fmtNum(total);
+            document.getElementById('fraudSuccess').innerText = `${fmtNum(successCount)} / ${fmtNum(cancelled)}`;
+            document.getElementById('fraudDaily').innerText = `${fmtNum(total)}/৫০`;
+
+            const tbody = document.getElementById('fraudTableBody');
+            if (total === 0) {
+                tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:#888;">এখনো কোনো অর্ডার ডেটা নেই।</td></tr>`;
+            } else {
+                tbody.innerHTML = `
+                    <tr><td>Pending Orders</td><td>${fmtNum(pending)}</td><td>0</td><td>0</td><td>—</td></tr>
+                    <tr><td>Confirmed Orders</td><td>${fmtNum(confirmed)}</td><td style="color:green; font-weight:bold;">${fmtNum(confirmed)}</td><td>0</td><td>${total ? Math.round(confirmed/total*100) : 0}%</td></tr>
+                    <tr><td>Delivered Orders</td><td>${fmtNum(delivered)}</td><td style="color:green; font-weight:bold;">${fmtNum(delivered)}</td><td>0</td><td>${total ? Math.round(delivered/total*100) : 0}%</td></tr>
+                    <tr><td>Cancelled Orders</td><td>${fmtNum(cancelled)}</td><td>0</td><td style="color:red;">${fmtNum(cancelled)}</td><td>0%</td></tr>
+                    <tr><td><strong>Total</strong></td><td><strong>${fmtNum(total)}</strong></td><td style="color:green; font-weight:bold;">${fmtNum(successCount)}</td><td style="color:red;">${fmtNum(cancelled)}</td><td><strong>${fmtNum(rate)}%</strong></td></tr>
+                `;
+            }
+
+            const gauge = document.getElementById('fraudGauge');
+            gauge.style.background = `conic-gradient(var(--green) ${rate}%, #E2E8F0 0)`;
+            document.getElementById('gaugePercent').innerText = fmtNum(rate) + '%';
+            document.getElementById('gaugeDeliveredText').innerText = `${fmtNum(rate)}% Delivered`;
+            document.getElementById('gaugeCancelText').innerText = `${fmtNum(cancelRate)}% Cancelled`;
+            document.getElementById('gaugeSubText').innerText = `${fmtNum(total)} orders · ${fmtNum(successCount)} success · ${fmtNum(cancelled)} cancelled`;
+        }
+
+        function checkFraud() {
+            const ph = document.getElementById('fraudPhone').value.trim();
+            const box = document.getElementById('fraudUserResult');
+            if (!ph) { alert('মোবাইল নম্বর দিন!'); return; }
+
+            const matched = ordersData.filter(o => String(o.phone).includes(ph));
+            if (matched.length === 0) {
+                box.innerHTML = `<div class="panel" style="border-left:4px solid var(--red);"><strong>⚠️ রেজাল্ট:</strong> এই নম্বরে কোনো অর্ডার পাওয়া যায়নি।</div>`;
+                return;
+            }
+            const del = matched.filter(o => o.status === 'Delivered').length;
+            const can = matched.filter(o => o.status === 'Cancelled').length;
+            box.innerHTML = `
+                <div class="panel" style="border-left:4px solid var(--green);">
+                    <strong>✅ পাওয়া গেছে ${fmtNum(matched.length)}টি অর্ডার</strong><br>
+                    <span style="font-size:0.86rem;">Delivered: ${fmtNum(del)} | Cancelled: ${fmtNum(can)} | কাস্টমার: ${matched[0].customer_name}</span>
+                </div>
+            `;
+        }
+
+        /* REAL LANDING PAGE BUILDER */
+        let productsData = [];
+        function renderLandingPages() {
+            const tbody = document.getElementById('landingTableBody');
+            if (!tbody) return;
+            const countEl = document.getElementById('landingCount');
+            const ordersEl = document.getElementById('landingOrders');
+            if (countEl) countEl.innerText = fmtNum(productsData.length);
+            if (ordersEl) ordersEl.innerText = fmtNum(ordersData.length);
+
+            if (productsData.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:#888;">প্রোডাক্ট যোগ করলে এখানে অটো ল্যান্ডিং পেজ তৈরি হবে।</td></tr>`;
+                return;
+            }
+            tbody.innerHTML = productsData.map((p, idx) => {
+                const slug = '/offer/' + encodeURIComponent(p.name.toLowerCase().replace(/\s+/g, '-'));
+                const relatedOrders = ordersData.filter(o => Array.isArray(o.items) && o.items.some(i => i.name === p.name)).length;
+                return `
+                    <tr>
+                        <td>#${idx + 1}</td>
+                        <td>${p.name}</td>
+                        <td>${p.name}</td>
+                        <td style="color:orange;">${slug}</td>
+                        <td><span class="badge badge-green">Published</span></td>
+                        <td>${fmtNum(relatedOrders)} orders</td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        /* CUSTOMERS & HISTORY */
         function renderCustomers() {
             const body = document.getElementById('customerTableBody');
             if (!body) return;
@@ -947,19 +1011,14 @@
                         <td>${c.address}</td>
                         <td>${fmtNum(c.count)}</td>
                         <td><strong>৳${fmtNum(c.totalSpent)}</strong></td>
-                        <td>
-                            <button class="btn btn-sm btn-outline" onclick="openCustomerHistory('${c.phone}')">
-                                <i class="fa-solid fa-clock-rotate-left"></i> History
-                            </button>
-                        </td>
+                        <td><button class="btn btn-sm btn-outline" onclick="openCustomerHistory('${c.phone}')"><i class="fa-solid fa-clock-rotate-left"></i> History</button></td>
                     </tr>
                 `).join('');
         }
 
         function openCustomerHistory(phone) {
             const history = ordersData.filter(o => String(o.phone) === String(phone));
-            if (history.length === 0) { alert('এই কাস্টমারের কোনো অর্ডার নেই।'); return; }
-
+            if (history.length === 0) { alert('কোনো অর্ডার নেই।'); return; }
             const custName = history[0].customer_name;
             const totalSpent = history.reduce((s, o) => s + Number(o.total || 0), 0);
 
@@ -970,24 +1029,19 @@
                 </p>
                 ${history.map(o => `
                     <div class="order-item-card">
-                        <div class="order-head">
-                            <strong>#ZF${o.id}</strong>
-                            ${statusBadge(o.status)}
-                        </div>
+                        <div class="order-head"><strong>#ZF${o.id}</strong> ${statusBadge(o.status)}</div>
                         <p style="font-size:0.86rem; color:#555;">📍 ${o.address}</p>
                         <div style="font-size:0.86rem; margin:6px 0;">
                             ${Array.isArray(o.items) ? o.items.map(i => `• ${i.name} × ${fmtNum(i.qty)} (৳${fmtNum(i.price * i.qty)})`).join('<br>') : ''}
                         </div>
-                        <p style="font-size:0.88rem; font-weight:bold;">মোট: ৳${fmtNum(o.total)} (ডেলিভারি ৳${fmtNum(o.delivery_charge || 0)})</p>
+                        <p style="font-size:0.88rem; font-weight:bold;">মোট: ৳${fmtNum(o.total)}</p>
                     </div>
                 `).join('')}
             `;
             document.getElementById('historyModal').classList.add('active');
         }
 
-        function closeHistoryModal() {
-            document.getElementById('historyModal').classList.remove('active');
-        }
+        function closeHistoryModal() { document.getElementById('historyModal').classList.remove('active'); }
 
         function renderChatList() {
             const box = document.getElementById('chatListBox');
@@ -1009,7 +1063,7 @@
             document.getElementById('chatBodyArea').innerHTML = `<p style="max-width:360px; text-align:center; background:white; padding:14px; border-radius:10px; border:1px solid #eee;">${name} (${phone}) — অর্ডার সংক্রান্ত তথ্য এখানে দেখানো হচ্ছে।</p>`;
         }
 
-        /* UPDATE STATUS (REAL SUPABASE UPDATE) */
+        /* REAL STATUS UPDATE */
         async function updateOrderStatus(id, newStatus) {
             if (!canEdit('orders')) { alert('❌ স্ট্যাটাস পরিবর্তনের অনুমতি নেই!'); return; }
 
@@ -1019,15 +1073,14 @@
                 .eq('id', id);
 
             if (error) {
-                alert('আপডেট ব্যর্থ: ' + error.message + '\n\nSupabase RLS পলিসি চেক করুন।');
+                alert('আপডেট ব্যর্থ: ' + error.message + '\nSupabase RLS পলিসি চেক করুন।');
                 return;
             }
-            // Refresh UI
             await loadOrders();
         }
 
         function openOrderStatusPrompt(id) {
-            if (!canEdit('orders')) { alert('❌ এডিট করার অনুমতি নেই!'); return; }
+            if (!canEdit('orders')) { alert('❌ অনুমতি নেই!'); return; }
             const o = ordersData.find(x => x.id === id);
             if (!o) return;
             const next = prompt('স্ট্যাটাস লিখুন: Pending / Confirmed / Delivered / Cancelled', o.status || 'Pending');
@@ -1039,18 +1092,18 @@
         }
 
         function manualCall() { alert('📞 ম্যানুয়াল কল শুরু হয়েছে!'); }
-        function checkFraud() { alert('রিচেক সম্পন্ন হয়েছে!'); }
 
-        /* PRODUCTS & BANNERS */
+        /* PRODUCTS */
         async function loadProducts() {
             const { data, error } = await supabaseClient.from('products').select('*').order('id', { ascending: false });
             if (error) return;
+            productsData = data || [];
             const box = document.getElementById('prodList');
             if (!box) return;
             const editAllowed = canEdit('products');
             document.getElementById('addProdPanel').style.display = editAllowed ? 'block' : 'none';
-            if (!data || data.length === 0) { box.innerHTML = '<p style="color:gray;">কোনো প্রোডাক্ট নেই।</p>'; return; }
-            box.innerHTML = data.map(p => `
+            if (!productsData.length) { box.innerHTML = '<p style="color:gray;">কোনো প্রোডাক্ট নেই।</p>'; return; }
+            box.innerHTML = productsData.map(p => `
                 <div style="display:flex; align-items:center; gap:10px; padding:8px; border:1px solid #eee; border-radius:8px; margin-bottom:8px;">
                     <div style="width:46px; height:46px; border-radius:6px; overflow:hidden; background:#f5f5f5; display:flex; align-items:center; justify-content:center;">
                         ${p.image_url ? `<img src="${p.image_url}" style="width:100%; height:100%; object-fit:cover;">` : '📦'}
@@ -1059,6 +1112,7 @@
                     ${editAllowed ? `<button class="btn btn-sm" style="background:#EF4444;" onclick="deleteProduct(${p.id})">মুছুন</button>` : ''}
                 </div>
             `).join('');
+            renderLandingPages();
         }
 
         async function addProduct() {
@@ -1094,6 +1148,7 @@
             loadProducts();
         }
 
+        /* BANNERS */
         async function loadBanners() {
             const { data } = await supabaseClient.from('banners').select('*').order('id', { ascending: false });
             const box = document.getElementById('bannerList');
