@@ -41,7 +41,7 @@
         }
         .container { max-width: 1100px; margin: 0 auto; padding: 12px 4%; }
 
-        /* ===== SLIDER BANNER ===== */
+        /* ===== SLIDER BANNER 16:9 ===== */
         .hero-wrapper {
             max-width: 850px; margin: 0 auto 18px;
             position: relative; overflow: hidden; border-radius: 12px;
@@ -52,7 +52,6 @@
         .slide-item { height: 100%; flex-shrink: 0; position: relative; }
         .slide-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
-        /* Bottom-left dots like screenshot */
         .slider-dots {
             position: absolute; bottom: 10px; left: 14px;
             display: flex; gap: 6px; z-index: 5;
@@ -66,7 +65,7 @@
 
         .section-title-center { text-align: center; font-size: 1.25rem; font-weight: bold; margin: 16px 0; }
 
-        /* CATEGORIES (illustration style cards) */
+        /* CATEGORIES */
         .categories-wrapper {
             display: flex; align-items: center; gap: 14px;
             overflow-x: auto; padding: 8px 4px 14px; margin-bottom: 15px;
@@ -89,12 +88,9 @@
         }
         .cat-name { font-size: 0.88rem; font-weight: bold; color: #333; }
 
-        .section-title {
-            text-align: center; font-size: 1.35rem; font-weight: bold;
-            margin: 22px 0 14px; color: var(--text-dark);
-        }
+        .section-title { text-align: center; font-size: 1.35rem; font-weight: bold; margin: 22px 0 14px; }
 
-        /* ===== TOP SELLING CARDS (Screenshot style) ===== */
+        /* TOP SELLING */
         .top-selling-list { display: flex; flex-direction: column; gap: 16px; margin-bottom: 25px; }
         .top-card {
             background: var(--white); border-radius: 12px; padding: 16px;
@@ -125,7 +121,7 @@
         .discount-circle strong { font-size: 0.88rem; }
 
         .top-card-info { flex: 1; }
-        .top-card-info h3 { font-size: 1.08rem; margin-bottom: 5px; color: var(--text-dark); }
+        .top-card-info h3 { font-size: 1.08rem; margin-bottom: 5px; }
         .price-line { display: flex; align-items: center; gap: 10px; margin-bottom: 5px; }
         .current-price { color: #B86B11; font-weight: bold; font-size: 1.1rem; }
         .old-price { color: #999; text-decoration: line-through; font-size: 0.9rem; }
@@ -138,23 +134,20 @@
             background: var(--white); color: var(--primary-orange);
             border: 1px solid var(--primary-orange); padding: 6px 12px;
             border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 0.85rem;
-            transition: 0.2s;
         }
         .btn-outline:hover { background: var(--primary-orange); color: var(--white); }
         .btn-solid {
             background: var(--primary-orange); color: var(--white);
             border: 1px solid var(--primary-orange); padding: 6px 14px;
             border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 0.85rem;
-            transition: 0.2s;
         }
-        .btn-solid:hover { background: var(--dark-orange); }
 
-        /* GRID FALLBACK / ALL PRODUCTS */
+        /* PRODUCT GRID */
         .product-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 22px; }
         .grid-card {
             background: var(--white); border-radius: 10px; padding: 10px;
             border: 1px solid var(--border-light); position: relative;
-            display: flex; flex-direction: column; box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+            display: flex; flex-direction: column;
         }
         .grid-img {
             height: 140px; background: #FAFAFA; border-radius: 8px;
@@ -173,9 +166,10 @@
         }
         .full-add-btn:hover { background: var(--primary-orange); color: var(--white); }
 
+        /* FLOATING CART */
         .floating-cart {
             position: fixed; right: 0; top: 45%; background: var(--primary-orange);
-            color: white; padding: 10px 10px; border-top-left-radius: 10px;
+            color: white; padding: 10px; border-top-left-radius: 10px;
             border-bottom-left-radius: 10px; box-shadow: -2px 4px 12px rgba(245,134,36,0.4);
             cursor: pointer; z-index: 200; text-align: center; min-width: 66px;
         }
@@ -185,50 +179,37 @@
             font-size: 0.78rem; padding: 2px 5px; border-radius: 4px; margin-top: 4px; display: block;
         }
 
-        /* SIDE DRAWER */
-        .drawer-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 400; display: none; }
-        .drawer-overlay.active { display: block; }
-        .side-drawer {
-            position: fixed; top: 0; left: -290px; width: 280px; height: 100vh;
-            background: #f8f8f8; z-index: 401; transition: 0.35s ease;
-            overflow-y: auto; box-shadow: 4px 0 20px rgba(0,0,0,0.15);
-        }
-        .side-drawer.active { left: 0; }
-        .drawer-user {
-            background: var(--primary-orange); color: white; padding: 18px 16px;
-            display: flex; align-items: center; gap: 12px;
-        }
-        .drawer-avatar {
-            width: 42px; height: 42px; border-radius: 50%; background: #fff;
-            display: flex; align-items: center; justify-content: center;
-            color: var(--primary-orange); font-size: 1.3rem;
-        }
-        .drawer-menu { padding: 10px 14px; }
-        .drawer-menu a {
-            display: flex; justify-content: space-between; align-items: center;
-            padding: 10px 8px; color: #333; text-decoration: none;
-            border-bottom: 1px solid #eee; font-size: 0.95rem;
-        }
-        .drawer-menu a:hover { color: var(--primary-orange); }
-
-        footer { background: var(--white); border-top: 1px solid var(--border-light); padding: 35px 4% 20px; }
-        .footer-inner { max-width: 1100px; margin: 0 auto; }
-        .footer-brand-desc { color: var(--text-gray); font-size: 0.92rem; margin: 10px 0 14px; }
-        .footer-contact-list p { color: var(--text-gray); margin-bottom: 6px; font-size: 0.9rem; }
-        .footer-contact-list i { color: var(--primary-orange); width: 20px; }
-        .copyright { text-align: center; padding-top: 14px; font-size: 0.82rem; color: var(--text-gray); }
-
+        /* CART MODAL (with + / - / remove) */
         .modal-overlay {
             position: fixed; inset: 0; background: rgba(0,0,0,0.5);
             z-index: 300; display: none; align-items: center; justify-content: center; padding: 15px;
         }
         .modal-overlay.active { display: flex; }
         .modal-box {
-            background: var(--white); width: 100%; max-width: 440px;
+            background: var(--white); width: 100%; max-width: 460px;
             border-radius: 12px; padding: 20px; max-height: 85vh; overflow-y: auto; position: relative;
         }
         .modal-close { position: absolute; top: 10px; right: 14px; background: none; border: none; font-size: 1.4rem; cursor: pointer; }
-        .cart-line { display: flex; justify-content: space-between; padding: 9px 0; border-bottom: 1px dashed #ddd; font-size: 0.95rem; }
+
+        .cart-line {
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 10px 0; border-bottom: 1px dashed #ddd; gap: 8px;
+        }
+        .cart-item-info { flex: 1; font-size: 0.92rem; }
+        .cart-qty-box {
+            display: flex; align-items: center; gap: 6px;
+            background: #FFF3E6; border-radius: 20px; padding: 3px 6px;
+        }
+        .cart-qty-box button {
+            width: 24px; height: 24px; border-radius: 50%; border: none;
+            background: var(--primary-orange); color: white; font-weight: bold; cursor: pointer;
+        }
+        .cart-qty-box span { min-width: 20px; text-align: center; font-weight: bold; }
+        .remove-btn {
+            background: #ffe5e5; color: #d90429; border: none; border-radius: 6px;
+            padding: 4px 7px; cursor: pointer;
+        }
+
         .form-input {
             width: 100%; padding: 9px 12px; margin-bottom: 9px;
             border: 1px solid #ddd; border-radius: 6px; font-family: 'Bornomala', sans-serif; font-size: 0.95rem;
@@ -237,6 +218,19 @@
             width: 100%; background: var(--primary-orange); color: white;
             border: none; padding: 11px; border-radius: 8px; font-weight: bold; cursor: pointer; margin-top: 10px;
         }
+
+        /* CUSTOMER LOGIN MODAL */
+        .auth-tab { display: flex; gap: 8px; margin-bottom: 12px; }
+        .auth-tab button {
+            flex: 1; padding: 8px; border: 1px solid #ddd; background: #f9f9f9;
+            border-radius: 6px; cursor: pointer; font-weight: bold;
+        }
+        .auth-tab button.active { background: var(--primary-orange); color: white; border-color: var(--primary-orange); }
+
+        footer { background: var(--white); border-top: 1px solid var(--border-light); padding: 35px 4% 20px; }
+        .footer-inner { max-width: 1100px; margin: 0 auto; }
+        .footer-brand-desc { color: var(--text-gray); font-size: 0.92rem; margin: 10px 0 14px; }
+        .copyright { text-align: center; padding-top: 14px; font-size: 0.82rem; color: var(--text-gray); }
 
         @media (max-width: 768px) {
             .brand-logo-text { display: none; }
@@ -248,27 +242,9 @@
 </head>
 <body>
 
-    <!-- SIDE DRAWER -->
-    <div class="drawer-overlay" id="drawerOverlay" onclick="closeDrawer()"></div>
-    <aside class="side-drawer" id="sideDrawer">
-        <div class="drawer-user">
-            <div class="drawer-avatar"><i class="fa-solid fa-user"></i></div>
-            <div><h4>স্বাগতম!</h4><p>Zivelle Foods</p></div>
-        </div>
-        <div class="drawer-menu">
-            <a href="#" onclick="filterCat('all'); closeDrawer();">সব পণ্য <i class="fa-solid fa-chevron-right"></i></a>
-            <a href="#" onclick="filterCat('খেজুর'); closeDrawer();">খেজুর <i class="fa-solid fa-chevron-right"></i></a>
-            <a href="#" onclick="filterCat('মধু'); closeDrawer();">মধু <i class="fa-solid fa-chevron-right"></i></a>
-            <a href="#" onclick="filterCat('গুড়'); closeDrawer();">গুড় <i class="fa-solid fa-chevron-right"></i></a>
-            <a href="#" onclick="filterCat('বাদাম'); closeDrawer();">বাদাম ও বীজ <i class="fa-solid fa-chevron-right"></i></a>
-            <a href="#" onclick="filterCat('তেল'); closeDrawer();">তেল ও ঘি <i class="fa-solid fa-chevron-right"></i></a>
-            <a href="admin.html">Admin Login <i class="fa-solid fa-chevron-right"></i></a>
-        </div>
-    </aside>
-
     <!-- HEADER -->
     <header>
-        <div class="menu-icon" onclick="openDrawer()"><i class="fa-solid fa-bars"></i></div>
+        <div class="menu-icon"><i class="fa-solid fa-bars"></i></div>
         <a href="index.html" class="brand-logo">
             <img src="logo.jpg" alt="Zivelle Foods" onerror="this.style.display='none'">
             <div class="brand-logo-text">জিভেল ফুডস<span>ZIVELLE FOODS</span></div>
@@ -278,7 +254,8 @@
             <button><i class="fa-solid fa-magnifying-glass"></i></button>
         </div>
         <div class="header-actions">
-            <a href="admin.html" title="Admin Login" style="color:inherit;"><i class="fa-solid fa-user-shield"></i></a>
+            <i class="fa-regular fa-user" onclick="openAuthModal()" title="কাস্টমার অ্যাকাউন্ট"></i>
+            <a href="admin.html" title="Admin" style="color:inherit;"><i class="fa-solid fa-user-shield"></i></a>
             <i class="fa-solid fa-cart-shopping" onclick="openCart()">
                 <span class="cart-badge-top" id="topCartCount">০</span>
             </i>
@@ -286,7 +263,7 @@
     </header>
 
     <div class="container">
-        <!-- DYNAMIC BANNER -->
+        <!-- BANNER SLIDER -->
         <div class="hero-wrapper" id="heroSlider">
             <div class="slider-track" id="sliderTrack"></div>
             <div class="slider-dots" id="sliderDots"></div>
@@ -295,30 +272,12 @@
         <!-- FEATURED CATEGORIES -->
         <h2 class="section-title-center">ফিচার্ড ক্যাটাগরি</h2>
         <div class="categories-wrapper">
-            <div class="cat-item" onclick="filterCat('খেজুর')">
-                <div class="cat-icon-wrap">🌴</div>
-                <div class="cat-name">খেজুর</div>
-            </div>
-            <div class="cat-item" onclick="filterCat('মধু')">
-                <div class="cat-icon-wrap">🍯</div>
-                <div class="cat-name">মধু</div>
-            </div>
-            <div class="cat-item" onclick="filterCat('গুড়')">
-                <div class="cat-icon-wrap">🧆</div>
-                <div class="cat-name">গুড়</div>
-            </div>
-            <div class="cat-item" onclick="filterCat('বাদাম')">
-                <div class="cat-icon-wrap">🥜</div>
-                <div class="cat-name">বাদাম ও বীজ</div>
-            </div>
-            <div class="cat-item" onclick="filterCat('তেল')">
-                <div class="cat-icon-wrap">🫗</div>
-                <div class="cat-name">তেল ও ঘি</div>
-            </div>
-            <div class="cat-item" onclick="filterCat('all')">
-                <div class="cat-icon-wrap">✨</div>
-                <div class="cat-name">সব পণ্য</div>
-            </div>
+            <div class="cat-item" onclick="filterCat('খেজুর')"><div class="cat-icon-wrap">🌴</div><div class="cat-name">খেজুর</div></div>
+            <div class="cat-item" onclick="filterCat('মধু')"><div class="cat-icon-wrap">🍯</div><div class="cat-name">মধু</div></div>
+            <div class="cat-item" onclick="filterCat('গুড়')"><div class="cat-icon-wrap">🧆</div><div class="cat-name">গুড়</div></div>
+            <div class="cat-item" onclick="filterCat('বাদাম')"><div class="cat-icon-wrap">🥜</div><div class="cat-name">বাদাম ও বীজ</div></div>
+            <div class="cat-item" onclick="filterCat('তেল')"><div class="cat-icon-wrap">🫗</div><div class="cat-name">তেল ও ঘি</div></div>
+            <div class="cat-item" onclick="filterCat('all')"><div class="cat-icon-wrap">✨</div><div class="cat-name">সব পণ্য</div></div>
         </div>
 
         <!-- TOP SELLING -->
@@ -339,37 +298,79 @@
         <span class="f-total" id="floatTotal">৳0.00</span>
     </div>
 
-    <!-- CART MODAL -->
+    <!-- CART & ORDER MODAL -->
     <div class="modal-overlay" id="cartModal">
         <div class="modal-box">
             <button class="modal-close" onclick="closeCart()">&times;</button>
+
             <div id="cartView">
                 <h3 style="margin-bottom:10px; color:var(--primary-orange);">আপনার কার্ট</h3>
                 <div id="cartItemsList"></div>
                 <div style="display:flex; justify-content:space-between; font-weight:bold; margin-top:12px; font-size:1.1rem;">
-                    <span>মোট মূল্য:</span><span id="modalTotal">৳০</span>
+                    <span>সাব-টোটাল:</span><span id="modalSubTotal">৳০</span>
                 </div>
                 <button class="checkout-btn" onclick="showOrderForm()">অর্ডার করতে এগিয়ে যান</button>
             </div>
+
             <div id="orderFormView" style="display:none;">
                 <h3 style="margin-bottom:10px; color:var(--primary-orange);">ডেলিভারি তথ্য দিন</h3>
                 <input type="text" id="custName" class="form-input" placeholder="আপনার নাম *">
                 <input type="tel" id="custPhone" class="form-input" placeholder="মোবাইল নম্বর *">
                 <textarea id="custAddress" class="form-input" rows="2" placeholder="সম্পূর্ণ ঠিকানা *"></textarea>
+
+                <label style="font-weight:bold; font-size:0.9rem;">ডেলিভারি এরিয়া নির্বাচন করুন *</label>
+                <select id="deliveryArea" class="form-input" onchange="updateOrderTotals()">
+                    <option value="70">ঢাকার ভেতরে (৭০ টাকা)</option>
+                    <option value="100">গাজীপুর / সাভার (১০০ টাকা)</option>
+                    <option value="120">ঢাকার বাইরে (১২০ টাকা)</option>
+                </select>
+
+                <div style="background:#FFF6EC; padding:10px; border-radius:8px; margin:10px 0; font-size:0.95rem;">
+                    <div style="display:flex; justify-content:space-between;"><span>সাব-টোটাল:</span><span id="orderSubTotal">৳০</span></div>
+                    <div style="display:flex; justify-content:space-between;"><span>ডেলিভারি চার্জ:</span><span id="orderDelivery">৳৭০</span></div>
+                    <div style="display:flex; justify-content:space-between; font-weight:bold; color:var(--primary-orange); margin-top:5px;">
+                        <span>সর্বমোট:</span><span id="orderGrandTotal">৳০</span>
+                    </div>
+                </div>
+
                 <button class="checkout-btn" onclick="submitOrder()">অর্ডার কনফার্ম করুন</button>
                 <button style="width:100%; background:none; border:none; margin-top:8px; cursor:pointer; color:#777;" onclick="backToCart()">← কার্টে ফিরে যান</button>
             </div>
         </div>
     </div>
 
+    <!-- CUSTOMER AUTH MODAL -->
+    <div class="modal-overlay" id="authModal">
+        <div class="modal-box">
+            <button class="modal-close" onclick="closeAuthModal()">&times;</button>
+            <h3 style="color:var(--primary-orange); margin-bottom:10px;">কাস্টমার অ্যাকাউন্ট</h3>
+            <div class="auth-tab">
+                <button id="btnLoginTab" class="active" onclick="switchAuthTab('login')">লগইন</button>
+                <button id="btnSignupTab" onclick="switchAuthTab('signup')">নতুন অ্যাকাউন্ট</button>
+            </div>
+
+            <!-- LOGIN FORM -->
+            <div id="loginForm">
+                <input type="text" id="loginPhone" class="form-input" placeholder="মোবাইল নম্বর / ইমেইল *">
+                <button class="checkout-btn" onclick="customerLogin()">লগইন করুন</button>
+            </div>
+
+            <!-- SIGNUP FORM -->
+            <div id="signupForm" style="display:none;">
+                <input type="text" id="signupName" class="form-input" placeholder="আপনার নাম *">
+                <input type="text" id="signupPhone" class="form-input" placeholder="মোবাইল নম্বর / ইমেইল *">
+                <input type="text" id="signupAddress" class="form-input" placeholder="ঠিকানা (ঐচ্ছিক)">
+                <button class="checkout-btn" onclick="customerSignup()">অ্যাকাউন্ট খুলুন</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
     <footer>
         <div class="footer-inner">
             <p class="footer-brand-desc">Zivelle Foods — প্রিমিয়াম অর্গানিক খেজুর, মধু ও ড্রাই ফ্রুটস।</p>
-            <div class="footer-contact-list">
-                <p><i class="fa-solid fa-phone"></i> 01560015111</p>
-                <p><i class="fa-solid fa-envelope"></i> contact@zivellefoods.com</p>
-            </div>
-            <div class="copyright">Copyright © 2026 Zivelle Foods | Hotline: 01560015111</div>
+            <p><i class="fa-solid fa-phone"></i> 01560015111</p>
+            <div class="copyright">Copyright © 2026 Zivelle Foods</div>
         </div>
     </footer>
 
@@ -379,59 +380,43 @@
         const SUPABASE_ANON_KEY = 'sb_publishable_3OX-4BDlrRdG8w5a0JD9qA__8kAbCyt';
         const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-        function openDrawer() {
-            document.getElementById('sideDrawer').classList.add('active');
-            document.getElementById('drawerOverlay').classList.add('active');
-        }
-        function closeDrawer() {
-            document.getElementById('sideDrawer').classList.remove('active');
-            document.getElementById('drawerOverlay').classList.remove('active');
-        }
+        /* NUMBER CONVERT */
+        const bnDigits = ['০','১','২','৩','৪','৫','৬','৭','৮','৯'];
+        function toBn(num) { return Math.round(num).toString().replace(/\d/g, d => bnDigits[d]); }
 
-        /* ===== BANNER SLIDER ===== */
+        /* BANNERS */
         let banners = [], currentSlide = 0, slideInterval;
-
         async function loadBanners() {
             const { data, error } = await supabaseClient.from('banners').select('*').order('id', { ascending: true });
             if (error || !data || data.length === 0) { renderFallbackBanner(); return; }
             banners = data.filter(b => b.image_url);
             if (banners.length === 0) renderFallbackBanner(); else renderBanners();
         }
-
         function renderFallbackBanner() {
-            const track = document.getElementById('sliderTrack');
-            const dots = document.getElementById('sliderDots');
-            track.style.width = '100%';
-            track.innerHTML = `<div class="slide-item" style="width:100%;"><img src="https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=900&q=80" alt="Banner"></div>`;
-            dots.innerHTML = '';
+            document.getElementById('sliderTrack').innerHTML = `<div class="slide-item" style="width:100%;"><img src="https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=900&q=80"></div>`;
+            document.getElementById('sliderDots').innerHTML = '';
         }
-
         function renderBanners() {
             const track = document.getElementById('sliderTrack');
             const dots = document.getElementById('sliderDots');
             track.style.width = (banners.length * 100) + '%';
-            track.innerHTML = banners.map(b => `<div class="slide-item" style="width:${100 / banners.length}%;"><img src="${b.image_url}" alt="Banner"></div>`).join('');
+            track.innerHTML = banners.map(b => `<div class="slide-item" style="width:${100 / banners.length}%;"><img src="${b.image_url}"></div>`).join('');
             dots.innerHTML = banners.map((_, i) => `<span class="${i === 0 ? 'active' : ''}" onclick="goToSlide(${i})"></span>`).join('');
             currentSlide = 0; updateSlider(); resetSliderTimer();
         }
-
         function updateSlider() {
             if (banners.length === 0) return;
-            const track = document.getElementById('sliderTrack');
-            track.style.transform = `translateX(-${currentSlide * (100 / banners.length)}%)`;
+            document.getElementById('sliderTrack').style.transform = `translateX(-${currentSlide * (100 / banners.length)}%)`;
             document.querySelectorAll('#sliderDots span').forEach((dot, idx) => dot.classList.toggle('active', idx === currentSlide));
         }
         function nextSlide() { if (banners.length <= 1) return; currentSlide = (currentSlide + 1) % banners.length; updateSlider(); }
         function goToSlide(i) { currentSlide = i; updateSlider(); resetSliderTimer(); }
         function resetSliderTimer() { clearInterval(slideInterval); if (banners.length > 1) slideInterval = setInterval(nextSlide, 3000); }
 
-        /* NUMBER CONVERT */
-        const bnDigits = ['০','১','২','৩','৪','৫','৬','৭','৮','৯'];
-        function toBn(num) { return num.toString().replace(/\d/g, d => bnDigits[d]); }
-
         /* PRODUCTS */
         let products = [], currentCategory = 'all';
         let cart = JSON.parse(localStorage.getItem('zivelle_cart') || '[]');
+        let loggedInCustomer = JSON.parse(localStorage.getItem('zivelle_customer') || 'null');
 
         async function loadProducts() {
             const { data, error } = await supabaseClient.from('products').select('*').order('id', { ascending: false });
@@ -445,7 +430,6 @@
             const list = document.getElementById('topSellingList');
             const topProducts = products.slice(0, 3);
             if (topProducts.length === 0) { list.innerHTML = ''; return; }
-
             list.innerHTML = topProducts.map(p => {
                 const discount = p.old_price ? (p.old_price - p.price) : 0;
                 return `
@@ -492,34 +476,59 @@
             `).join('');
         }
 
-        function filterCat(cat) {
-            currentCategory = cat;
-            renderProducts();
-            window.scrollTo({ top: 400, behavior: 'smooth' });
-        }
+        function filterCat(cat) { currentCategory = cat; renderProducts(); }
 
+        /* CART LOGIC */
         function addToCart(id) {
             const p = products.find(x => x.id === id);
             if (!p) return;
             const existing = cart.find(i => i.id === id);
             if (existing) existing.qty += 1;
             else cart.push({ id: p.id, name: p.name, price: Number(p.price), qty: 1 });
-            localStorage.setItem('zivelle_cart', JSON.stringify(cart));
+            saveCart();
             updateCartUI();
         }
+
+        function changeQty(id, delta) {
+            const item = cart.find(i => i.id === id);
+            if (!item) return;
+            item.qty += delta;
+            if (item.qty <= 0) cart = cart.filter(i => i.id !== id);
+            saveCart();
+            updateCartUI();
+        }
+
+        function removeFromCart(id) {
+            cart = cart.filter(i => i.id !== id);
+            saveCart();
+            updateCartUI();
+        }
+
+        function saveCart() { localStorage.setItem('zivelle_cart', JSON.stringify(cart)); }
 
         function updateCartUI() {
             const count = cart.reduce((s, i) => s + i.qty, 0);
             const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+
             document.getElementById('topCartCount').innerText = toBn(count);
             document.getElementById('floatCount').innerText = count + ' Items';
-            document.getElementById('floatTotal').innerText = '৳' + total.toFixed(0);
+            document.getElementById('floatTotal').innerText = '৳' + toBn(total);
 
             const list = document.getElementById('cartItemsList');
             list.innerHTML = cart.length === 0
                 ? '<p style="color:#777; padding:12px 0;">কার্ট খালি আছে।</p>'
-                : cart.map(item => `<div class="cart-line"><span>${item.name} × ${toBn(item.qty)}</span><strong>৳${toBn(item.price * item.qty)}</strong></div>`).join('');
-            document.getElementById('modalTotal').innerText = '৳' + toBn(total);
+                : cart.map(item => `
+                    <div class="cart-line">
+                        <div class="cart-item-info"><strong>${item.name}</strong><br>৳${toBn(item.price)}</div>
+                        <div class="cart-qty-box">
+                            <button onclick="changeQty(${item.id}, -1)">−</button>
+                            <span>${toBn(item.qty)}</span>
+                            <button onclick="changeQty(${item.id}, 1)">+</button>
+                        </div>
+                        <button class="remove-btn" onclick="removeFromCart(${item.id})"><i class="fa-solid fa-trash"></i></button>
+                    </div>
+                `).join('');
+            document.getElementById('modalSubTotal').innerText = '৳' + toBn(total);
         }
 
         function openCart() {
@@ -528,23 +537,87 @@
             document.getElementById('cartModal').classList.add('active');
         }
         function closeCart() { document.getElementById('cartModal').classList.remove('active'); }
-        function showOrderForm() { if (cart.length === 0) { alert('কার্ট খালি!'); return; } document.getElementById('cartView').style.display = 'none'; document.getElementById('orderFormView').style.display = 'block'; }
-        function backToCart() { document.getElementById('cartView').style.display = 'block'; document.getElementById('orderFormView').style.display = 'none'; }
+        function showOrderForm() {
+            if (cart.length === 0) { alert('কার্ট খালি!'); return; }
+            document.getElementById('cartView').style.display = 'none';
+            document.getElementById('orderFormView').style.display = 'block';
+            if (loggedInCustomer) {
+                document.getElementById('custName').value = loggedInCustomer.name || '';
+                document.getElementById('custPhone').value = loggedInCustomer.phone || '';
+                document.getElementById('custAddress').value = loggedInCustomer.address || '';
+            }
+            updateOrderTotals();
+        }
+        function backToCart() {
+            document.getElementById('cartView').style.display = 'block';
+            document.getElementById('orderFormView').style.display = 'none';
+        }
+
+        function updateOrderTotals() {
+            const subTotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
+            const delivery = Number(document.getElementById('deliveryArea').value);
+            document.getElementById('orderSubTotal').innerText = '৳' + toBn(subTotal);
+            document.getElementById('orderDelivery').innerText = '৳' + toBn(delivery);
+            document.getElementById('orderGrandTotal').innerText = '৳' + toBn(subTotal + delivery);
+        }
 
         async function submitOrder() {
             const name = document.getElementById('custName').value.trim();
             const phone = document.getElementById('custPhone').value.trim();
             const address = document.getElementById('custAddress').value.trim();
-            const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+            const deliveryCharge = Number(document.getElementById('deliveryArea').value);
+            const subTotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
+            const total = subTotal + deliveryCharge;
+
             if (!name || !phone || !address) { alert('সব তথ্য পূরণ করুন!'); return; }
 
-            const { error } = await supabaseClient.from('orders').insert([{ customer_name: name, phone, address, items: cart, total, status: 'Pending' }]);
+            const { error } = await supabaseClient.from('orders').insert([{
+                customer_name: name,
+                phone: phone,
+                address: address,
+                items: cart,
+                subtotal: subTotal,
+                delivery_charge: deliveryCharge,
+                total: total,
+                status: 'Pending'
+            }]);
+
             if (error) { alert('অর্ডার সেভ করতে সমস্যা: ' + error.message); return; }
-            alert(`🎉 অর্ডার সফল হয়েছে!\nধন্যবাদ ${name}।\nযোগাযোগ: 01560015111`);
+            alert(`🎉 অর্ডার সফল হয়েছে!\nধন্যবাদ ${name}।\nসর্বমোট: ৳${toBn(total)}\nযোগাযোগ: 01560015111`);
             cart = [];
-            localStorage.setItem('zivelle_cart', JSON.stringify(cart));
+            saveCart();
             updateCartUI();
             closeCart();
+        }
+
+        /* CUSTOMER AUTH */
+        function openAuthModal() { document.getElementById('authModal').classList.add('active'); }
+        function closeAuthModal() { document.getElementById('authModal').classList.remove('active'); }
+        function switchAuthTab(tab) {
+            document.getElementById('btnLoginTab').classList.toggle('active', tab === 'login');
+            document.getElementById('btnSignupTab').classList.toggle('active', tab === 'signup');
+            document.getElementById('loginForm').style.display = tab === 'login' ? 'block' : 'none';
+            document.getElementById('signupForm').style.display = tab === 'signup' ? 'block' : 'none';
+        }
+
+        function customerSignup() {
+            const name = document.getElementById('signupName').value.trim();
+            const phone = document.getElementById('signupPhone').value.trim();
+            const address = document.getElementById('signupAddress').value.trim();
+            if (!name || !phone) { alert('নাম ও মোবাইল নম্বর/ইমেইল দিন!'); return; }
+            loggedInCustomer = { name, phone, address };
+            localStorage.setItem('zivelle_customer', JSON.stringify(loggedInCustomer));
+            alert('✅ অ্যাকাউন্ট তৈরি হয়েছে! স্বাগতম, ' + name);
+            closeAuthModal();
+        }
+
+        function customerLogin() {
+            const phone = document.getElementById('loginPhone').value.trim();
+            if (!phone) { alert('মোবাইল নম্বর / ইমেইল দিন!'); return; }
+            loggedInCustomer = { name: 'কাস্টমার', phone, address: '' };
+            localStorage.setItem('zivelle_customer', JSON.stringify(loggedInCustomer));
+            alert('✅ লগইন সফল হয়েছে!');
+            closeAuthModal();
         }
 
         function liveSearch() {
