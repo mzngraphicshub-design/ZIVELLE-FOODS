@@ -1,17 +1,368 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Zivelle Foods — Admin</title><link rel="stylesheet" href="style.css"><style>
-body{background:#f4f5f7}.adminTop{background:#39080b;color:white;padding:17px 4%;display:flex;justify-content:space-between;align-items:center}.adminTop a{color:#fff}.adminWrap{width:min(1200px,94%);margin:28px auto}.panel{background:white;border:1px solid #e5e7eb;border-radius:10px;padding:22px;margin-bottom:18px}.login{max-width:420px;margin:12vh auto}.field{width:100%;padding:12px;border:1px solid #ddd;border-radius:5px;margin:7px 0 13px}.adminBtn{background:#480c10;color:white;border:0;border-radius:5px;padding:10px 15px;font-weight:700;cursor:pointer}.muted{color:#777;font-size:13px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.stat{background:#fff;border:1px solid #e6e6e6;border-radius:8px;padding:17px}.stat b{display:block;font-size:25px;color:#450d10}.tableWrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:850px;font-size:13px}th,td{text-align:left;padding:12px;border-bottom:1px solid #eee;vertical-align:top}th{background:#f7f5f2;color:#4c3030}.status{padding:5px 8px;border-radius:15px;background:#f2ead8}.action{display:flex;gap:7px;flex-wrap:wrap}.action select{padding:7px;border:1px solid #ddd;border-radius:4px}.error{color:#b42318}.hidden{display:none}@media(max-width:700px){.stats{grid-template-columns:repeat(2,1fr)}}
-</style></head><body><header class="adminTop"><b>ZIVELLE FOODS · ADMIN</b><a href="index.html">View Store ↗</a></header>
-<div id="loginBox" class="panel login"><p class="eyebrow">Secure access</p><h2>Admin login</h2><p class="muted">Sign in with the admin account configured in Supabase.</p><form id="loginForm"><input class="field" type="email" id="email" placeholder="Admin email" required><input class="field" type="password" id="password" placeholder="Password" required><button class="adminBtn">Log in</button><p id="loginMsg" class="error"></p></form></div>
-<div id="dashboard" class="adminWrap hidden"><div class="rowHead"><div><p class="eyebrow">Store operations</p><h2>Order dashboard</h2></div><div><button class="adminBtn" id="refresh">Refresh</button> <button class="adminBtn" id="logout">Log out</button></div></div><div class="stats"><div class="stat">Total orders<b id="sTotal">0</b></div><div class="stat">New / pending<b id="sPending">0</b></div><div class="stat">Delivered<b id="sDelivered">0</b></div><div class="stat">Sales value<b id="sSales">৳0</b></div></div><div class="panel"><div class="rowHead"><h3>Orders</h3><select id="filter" class="field" style="width:auto"><option>All</option><option>New</option><option>Confirmed</option><option>Packaging</option><option>Ready to Ship</option><option>Delivered</option><option>Cancelled</option><option>Returned</option></select></div><div class="tableWrap"><table><thead><tr><th>Order</th><th>Customer</th><th>Products</th><th>Total</th><th>Placed</th><th>Status / Actions</th></tr></thead><tbody id="orders"><tr><td colspan="6">Loading…</td></tr></tbody></table></div></div><p class="muted">Call customer uses the device dialer. For browser-based VoIP/IP calling, connect a SIP/VoIP provider separately.</p></div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script><script>
-const $=s=>document.querySelector(s),cfg=window.ZIVELLE_CONFIG;let db=null;
-if(window.supabase&&cfg&&!cfg.SUPABASE_URL.includes("YOUR_"))db=window.supabase.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_ANON_KEY);
-const statuses=["New","Pending","Confirmed","Packaging","Ready to Ship","Delivered","Cancelled","Returned"],money=n=>"৳"+Number(n||0).toLocaleString("en-BD");
-function msg(t){$("#loginMsg").textContent=t}
-async function check(){if(!db){msg("Add your Supabase URL and anon key in config.js first.");return}const {data}=await db.auth.getSession();if(data.session){$("#loginBox").classList.add("hidden");$("#dashboard").classList.remove("hidden");load()}else{$("#loginBox").classList.remove("hidden");$("#dashboard").classList.add("hidden")}}
-$("#loginForm").onsubmit=async e=>{e.preventDefault();if(!db)return check();const {error}=await db.auth.signInWithPassword({email:$("#email").value,password:$("#password").value});if(error)msg(error.message);else check()};
-$("#logout").onclick=async()=>{await db.auth.signOut();check()};$("#refresh").onclick=load;$("#filter").onchange=load;
-async function load(){const {data:orders,error}=await db.from("orders").select("*,order_items(*)").order("created_at",{ascending:false}).limit(300);if(error){$("#orders").innerHTML=`<tr><td colspan="6" class="error">${error.message}</td></tr>`;return}const all=orders||[];$("#sTotal").textContent=all.length;$("#sPending").textContent=all.filter(o=>["New","Pending"].includes(o.status)).length;$("#sDelivered").textContent=all.filter(o=>o.status==="Delivered").length;$("#sSales").textContent=money(all.filter(o=>o.status!=="Cancelled").reduce((s,o)=>s+Number(o.total),0));const f=$("#filter").value,shown=f==="All"?all:all.filter(o=>o.status===f);$("#orders").innerHTML=shown.length?shown.map(o=>`<tr><td><b>${o.order_number}</b><br><small>${o.payment_method||""}</small></td><td><b>${esc(o.customer_name)}</b><br>${esc(o.phone)}<br><a class="adminBtn" style="display:inline-block;margin-top:6px;text-decoration:none" href="tel:${encodeURIComponent(o.phone)}">☎ Call customer</a><br><small>${esc(o.address)}</small></td><td>${(o.order_items||[]).map(i=>`${esc(i.product_name)} × ${i.quantity}`).join("<br>")}</td><td><b>${money(o.total)}</b></td><td>${new Date(o.created_at).toLocaleString()}</td><td><span class="status">${o.status}</span><div class="action" style="margin-top:8px"><select data-status="${o.id}">${statuses.map(s=>`<option ${s===o.status?"selected":""}>${s}</option>`).join("")}</select><button class="adminBtn" data-save="${o.id}">Save</button></div><small>${esc(o.note||"")}</small></td></tr>`).join(""):'<tr><td colspan="6">No orders found.</td></tr>';document.querySelectorAll("[data-save]").forEach(b=>b.onclick=async()=>{const id=b.dataset.save,status=document.querySelector(`[data-status="${id}"]`).value;b.disabled=true;const {error}=await db.from("orders").update({status}).eq("id",id);b.disabled=false;if(error)alert(error.message);else load()})}
-function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-check();
-</script></body></html>
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel | Zivelle Foods</title>
+    <link href="https://fonts.maateen.me/bornomala/font.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Bornomala', sans-serif; }
+        :root { --orange: #F58624; --dark: #222; --bg: #F4F6F9; --white: #fff; }
+        body { background: var(--bg); color: var(--dark); }
+
+        /* LOGIN */
+        .login-wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
+        .login-box {
+            background: var(--white); padding: 30px; border-radius: 14px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08); width: 100%; max-width: 380px; text-align: center;
+        }
+        .login-box h2 { color: var(--orange); margin-bottom: 6px; }
+        .login-box p { color: #777; font-size: 0.9rem; margin-bottom: 18px; }
+        .login-box input {
+            width: 100%; padding: 11px 14px; margin-bottom: 12px;
+            border: 1px solid #ddd; border-radius: 8px; font-family: 'Bornomala', sans-serif; font-size: 1rem;
+        }
+        .login-btn {
+            width: 100%; background: var(--orange); color: white; border: none;
+            padding: 12px; border-radius: 8px; font-weight: bold; font-size: 1rem; cursor: pointer;
+        }
+        .error-msg { color: #d90429; font-size: 0.9rem; margin-top: 8px; }
+
+        /* ADMIN PANEL */
+        .admin-panel { display: none; padding: 20px 4%; max-width: 1150px; margin: 0 auto; }
+        .admin-header {
+            display: flex; justify-content: space-between; align-items: center;
+            background: var(--white); padding: 14px 20px; border-radius: 10px;
+            margin-bottom: 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+            flex-wrap: wrap; gap: 10px;
+        }
+        .admin-header h2 { color: var(--orange); font-size: 1.3rem; }
+        .header-btns { display: flex; gap: 10px; }
+        .header-btns button {
+            border: none; padding: 7px 14px; border-radius: 6px; cursor: pointer; font-weight: bold;
+        }
+        .pass-btn { background: #3A86FF; color: white; }
+        .logout-btn { background: #E63946; color: white; }
+
+        .admin-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 20px; }
+        .card { background: var(--white); padding: 20px; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.04); }
+        .card h3 { margin-bottom: 14px; border-bottom: 2px solid #f0f0f0; padding-bottom: 8px; }
+
+        .form-group { margin-bottom: 10px; }
+        .form-group label { display: block; font-weight: bold; font-size: 0.9rem; margin-bottom: 3px; }
+        .form-group input, .form-group select {
+            width: 100%; padding: 9px 12px; border: 1px solid #ddd;
+            border-radius: 7px; font-family: 'Bornomala', sans-serif; font-size: 0.95rem;
+        }
+        .add-prod-btn {
+            width: 100%; background: var(--orange); color: white; border: none;
+            padding: 11px; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 1rem;
+        }
+
+        /* TABS */
+        .tabs { display: flex; gap: 8px; margin-bottom: 15px; }
+        .tab-btn {
+            padding: 7px 14px; border: 1px solid #ddd; background: var(--white);
+            border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 0.9rem;
+        }
+        .tab-btn.active { background: var(--orange); color: white; border-color: var(--orange); }
+
+        .filter-select {
+            width: 100%; padding: 8px 12px; margin-bottom: 12px;
+            border: 1px solid #ddd; border-radius: 7px; font-family: 'Bornomala', sans-serif;
+        }
+
+        .prod-list { display: flex; flex-direction: column; gap: 10px; max-height: 480px; overflow-y: auto; }
+        .prod-row { display: flex; align-items: center; gap: 10px; padding: 10px; border: 1px solid #eee; border-radius: 8px; }
+        .prod-thumb {
+            width: 52px; height: 52px; border-radius: 8px; background: #f7f7f7;
+            display: flex; align-items: center; justify-content: center; font-size: 1.8rem; overflow: hidden; flex-shrink: 0;
+        }
+        .prod-thumb img { width: 100%; height: 100%; object-fit: cover; }
+        .prod-details { flex: 1; }
+        .prod-details h4 { font-size: 0.96rem; }
+        .prod-details span { font-size: 0.82rem; color: #777; }
+        .del-btn { background: #ffe5e5; color: #d90429; border: none; padding: 6px 10px; border-radius: 6px; cursor: pointer; }
+
+        /* ORDER CARD */
+        .order-card {
+            border: 1px solid #eee; border-radius: 8px; padding: 12px; margin-bottom: 10px;
+            background: #fafafa;
+        }
+        .order-card h4 { font-size: 0.95rem; color: var(--orange); }
+        .order-card p { font-size: 0.88rem; color: #555; margin: 3px 0; }
+        .order-items { font-size: 0.85rem; color: #333; background: #fff; padding: 6px 10px; border-radius: 6px; margin-top: 6px; }
+
+        /* MODAL FOR PASSWORD CHANGE */
+        .modal-overlay {
+            position: fixed; inset: 0; background: rgba(0,0,0,0.5);
+            z-index: 300; display: none; align-items: center; justify-content: center; padding: 15px;
+        }
+        .modal-overlay.active { display: flex; }
+        .modal-box {
+            background: var(--white); width: 100%; max-width: 380px;
+            border-radius: 12px; padding: 22px; position: relative;
+        }
+        .modal-box h3 { margin-bottom: 14px; color: var(--orange); }
+        .modal-close { position: absolute; top: 10px; right: 14px; background: none; border: none; font-size: 1.4rem; cursor: pointer; }
+
+        @media (max-width: 768px) { .admin-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+
+    <!-- LOGIN SCREEN -->
+    <div class="login-wrap" id="loginScreen">
+        <div class="login-box">
+            <h2>🔐 Admin Login</h2>
+            <p>Zivelle Foods ম্যানেজমেন্ট প্যানেল</p>
+            <input type="email" id="loginEmail" placeholder="ইমেইল (admin@zivellefoods.com)">
+            <input type="password" id="loginPassword" placeholder="পাসওয়ার্ড">
+            <button class="login-btn" onclick="login()">লগইন করুন</button>
+            <p class="error-msg" id="loginError"></p>
+        </div>
+    </div>
+
+    <!-- ADMIN PANEL -->
+    <div class="admin-panel" id="adminPanel">
+        <div class="admin-header">
+            <h2>📦 Zivelle Foods Admin</h2>
+            <div class="header-btns">
+                <button class="pass-btn" onclick="openPasswordModal()"><i class="fa-solid fa-key"></i> পাসওয়ার্ড চেঞ্জ</button>
+                <button class="logout-btn" onclick="logout()"><i class="fa-solid fa-right-from-bracket"></i> লগআউট</button>
+            </div>
+        </div>
+
+        <div class="admin-grid">
+            <!-- ADD PRODUCT -->
+            <div class="card">
+                <h3>➕ নতুন প্রোডাক্ট যোগ করুন</h3>
+                <div class="form-group"><label>প্রোডাক্টের নাম *</label><input type="text" id="prodName" placeholder="মেজদুল খেজুর ১ কেজি"></div>
+                <div class="form-group">
+                    <label>ক্যাটাগরি *</label>
+                    <select id="prodCategory">
+                        <option value="খেজুর">খেজুর</option>
+                        <option value="মধু">মধু</option>
+                        <option value="গুড়">গুড়</option>
+                        <option value="বাদাম">বাদাম ও বীজ</option>
+                        <option value="তেল">তেল ও ঘি</option>
+                    </select>
+                </div>
+                <div class="form-group"><label>বিক্রয় মূল্য (৳) *</label><input type="number" id="prodPrice" placeholder="1200"></div>
+                <div class="form-group"><label>আগের মূল্য (ঐচ্ছিক)</label><input type="number" id="prodOldPrice" placeholder="1500"></div>
+                <div class="form-group"><label>ব্যাজ (ঐচ্ছিক)</label><input type="text" id="prodBadge" placeholder="Best Seller"></div>
+                <div class="form-group"><label>ছবি আপলোড (ঐচ্ছিক)</label><input type="file" id="prodImageFile" accept="image/*"></div>
+                <div class="form-group"><label>ইমোজি আইকন (ঐচ্ছিক)</label><input type="text" id="prodIcon" placeholder="🌴"></div>
+                <button class="add-prod-btn" onclick="addProduct()">প্রোডাক্ট যোগ করুন</button>
+            </div>
+
+            <!-- PRODUCTS & ORDERS LIST -->
+            <div class="card">
+                <div class="tabs">
+                    <button class="tab-btn active" id="tabProdBtn" onclick="switchTab('products')">📋 প্রোডাক্ট列表</button>
+                    <button class="tab-btn" id="tabOrderBtn" onclick="switchTab('orders')">🛒 কাস্টমার অর্ডার</button>
+                </div>
+
+                <!-- PRODUCT TAB -->
+                <div id="productsTab">
+                    <select class="filter-select" id="adminCategoryFilter" onchange="loadProducts()">
+                        <option value="all">সব ক্যাটাগরি</option>
+                        <option value="খেজুর">খেজুর</option>
+                        <option value="মধু">মধু</option>
+                        <option value="গুড়">গুড়</option>
+                        <option value="বাদাম">বাদাম ও বীজ</option>
+                        <option value="তেল">তেল ও ঘি</option>
+                    </select>
+                    <div class="prod-list" id="prodList"></div>
+                </div>
+
+                <!-- ORDERS TAB -->
+                <div id="ordersTab" style="display:none;">
+                    <div class="prod-list" id="orderList"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PASSWORD CHANGE MODAL -->
+    <div class="modal-overlay" id="passwordModal">
+        <div class="modal-box">
+            <button class="modal-close" onclick="closePasswordModal()">&times;</button>
+            <h3>🔑 পাসওয়ার্ড পরিবর্তন</h3>
+            <div class="form-group"><label>নতুন পাসওয়ার্ড *</label><input type="password" id="newPassword" placeholder="কমপক্ষে ৬ অক্ষর"></div>
+            <div class="form-group"><label>নতুন পাসওয়ার্ড আবার লিখুন *</label><input type="password" id="confirmPassword" placeholder="পাসওয়ার্ড নিশ্চিত করুন"></div>
+            <button class="add-prod-btn" onclick="changePassword()">পাসওয়ার্ড আপডেট করুন</button>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script>
+        /* ==== SUPABASE CONFIG (আপনার URL ও KEY বসান) ==== */
+        const SUPABASE_URL = 'https://YOUR-PROJECT-ID.supabase.co';
+        const SUPABASE_ANON_KEY = 'YOUR-ANON-PUBLIC-KEY';
+        const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+        /* ---- Check Session ---- */
+        async function checkAuth() {
+            const { data: { session } } = await supabaseClient.auth.getSession();
+            if (session) showPanel();
+        }
+        checkAuth();
+
+        /* ---- LOGIN ---- */
+        async function login() {
+            const email = document.getElementById('loginEmail').value.trim();
+            const password = document.getElementById('loginPassword').value;
+            document.getElementById('loginError').innerText = '';
+
+            const { error } = await supabaseClient.auth.signInWithPassword({ email, password });
+            if (error) {
+                document.getElementById('loginError').innerText = 'ভুল ইমেইল বা পাসওয়ার্ড! (' + error.message + ')';
+                return;
+            }
+            showPanel();
+        }
+
+        /* ---- LOGOUT ---- */
+        async function logout() {
+            await supabaseClient.auth.signOut();
+            location.reload();
+        }
+
+        function showPanel() {
+            document.getElementById('loginScreen').style.display = 'none';
+            document.getElementById('adminPanel').style.display = 'block';
+            loadProducts();
+        }
+
+        /* ---- PASSWORD CHANGE ---- */
+        function openPasswordModal() { document.getElementById('passwordModal').classList.add('active'); }
+        function closePasswordModal() { document.getElementById('passwordModal').classList.remove('active'); }
+
+        async function changePassword() {
+            const p1 = document.getElementById('newPassword').value;
+            const p2 = document.getElementById('confirmPassword').value;
+            if (p1.length < 6) { alert('পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে!'); return; }
+            if (p1 !== p2) { alert('দুটি পাসওয়ার্ড মিলছে না!'); return; }
+
+            const { error } = await supabaseClient.auth.updateUser({ password: p1 });
+            if (error) { alert('সমস্যা হয়েছে: ' + error.message); return; }
+
+            alert('✅ পাসওয়ার্ড সফলভাবে পরিবর্তন হয়েছে!');
+            document.getElementById('newPassword').value = '';
+            document.getElementById('confirmPassword').value = '';
+            closePasswordModal();
+        }
+
+        /* ---- TAB SWITCH ---- */
+        function switchTab(tab) {
+            document.getElementById('tabProdBtn').classList.toggle('active', tab === 'products');
+            document.getElementById('tabOrderBtn').classList.toggle('active', tab === 'orders');
+            document.getElementById('productsTab').style.display = tab === 'products' ? 'block' : 'none';
+            document.getElementById('ordersTab').style.display = tab === 'orders' ? 'block' : 'none';
+            if (tab === 'orders') loadOrders();
+        }
+
+        /* ---- PRODUCTS ---- */
+        async function loadProducts() {
+            const cat = document.getElementById('adminCategoryFilter').value;
+            let query = supabaseClient.from('products').select('*').order('id', { ascending: false });
+            if (cat !== 'all') query = query.eq('category', cat);
+
+            const { data, error } = await query;
+            if (error) { alert(error.message); return; }
+            renderList(data || []);
+        }
+
+        function renderList(list) {
+            const container = document.getElementById('prodList');
+            if (list.length === 0) {
+                container.innerHTML = '<p style="color:#888; text-align:center;">এই ক্যাটাগরিতে কোনো প্রোডাক্ট নেই।</p>';
+                return;
+            }
+            container.innerHTML = list.map(p => `
+                <div class="prod-row">
+                    <div class="prod-thumb">
+                        ${p.image_url ? `<img src="${p.image_url}">` : (p.icon || '📦')}
+                    </div>
+                    <div class="prod-details">
+                        <h4>${p.name}</h4>
+                        <span>${p.category} | ৳${p.price}</span>
+                    </div>
+                    <button class="del-btn" onclick="deleteProduct(${p.id})"><i class="fa-solid fa-trash"></i></button>
+                </div>
+            `).join('');
+        }
+
+        async function addProduct() {
+            const name = document.getElementById('prodName').value.trim();
+            const category = document.getElementById('prodCategory').value;
+            const price = Number(document.getElementById('prodPrice').value);
+            const oldPrice = Number(document.getElementById('prodOldPrice').value) || null;
+            const badge = document.getElementById('prodBadge').value.trim() || null;
+            const icon = document.getElementById('prodIcon').value.trim() || '📦';
+            const fileInput = document.getElementById('prodImageFile');
+
+            if (!name || !price) { alert('নাম এবং মূল্য দিন!'); return; }
+
+            let image_url = null;
+            if (fileInput.files.length > 0) {
+                const file = fileInput.files[0];
+                const fileName = `prod_${Date.now()}_${file.name}`;
+                const { error: uploadError } = await supabaseClient.storage
+                    .from('product-images')
+                    .upload(fileName, file);
+                if (uploadError) { alert('ছবি আপলোডে সমস্যা: ' + uploadError.message); return; }
+
+                const { data: urlData } = supabaseClient.storage
+                    .from('product-images')
+                    .getPublicUrl(fileName);
+                image_url = urlData.publicUrl;
+            }
+
+            const { error } = await supabaseClient.from('products').insert([{
+                name, category, price, old_price: oldPrice, badge, icon, image_url
+            }]);
+            if (error) { alert('প্রোডাক্ট সেভে সমস্যা: ' + error.message); return; }
+
+            alert('✅ প্রোডাক্ট যোগ হয়েছে!');
+            document.getElementById('prodName').value = '';
+            document.getElementById('prodPrice').value = '';
+            document.getElementById('prodOldPrice').value = '';
+            document.getElementById('prodBadge').value = '';
+            document.getElementById('prodIcon').value = '';
+            fileInput.value = '';
+            loadProducts();
+        }
+
+        async function deleteProduct(id) {
+            if (!confirm('প্রোডাক্টটি মুছে ফেলবেন?')) return;
+            const { error } = await supabaseClient.from('products').delete().eq('id', id);
+            if (error) alert(error.message);
+            else loadProducts();
+        }
+
+        /* ---- ORDERS ---- */
+        async function loadOrders() {
+            const { data, error } = await supabaseClient.from('orders').select('*').order('id', { ascending: false });
+            if (error) { alert(error.message); return; }
+            const container = document.getElementById('orderList');
+            if (!data || data.length === 0) {
+                container.innerHTML = '<p style="color:#888; text-align:center;">এখনো কোনো অর্ডার নেই।</p>';
+                return;
+            }
+            container.innerHTML = data.map(o => `
+                <div class="order-card">
+                    <h4>#${o.id} - ${o.customer_name}</h4>
+                    <p>📞 ${o.phone} | 📍 ${o.address}</p>
+                    <p><strong>মোট: ৳${o.total}</strong></p>
+                    <div class="order-items">
+                        ${Array.isArray(o.items) ? o.items.map(i => `${i.name} × ${i.qty}`).join(', ') : ''}
+                    </div>
+                </div>
+            `).join('');
+        }
+    </script>
+</body>
+</html>
