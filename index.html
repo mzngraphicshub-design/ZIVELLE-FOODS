@@ -15,7 +15,6 @@
         }
         body { background: var(--bg-page); color: var(--text-dark); overflow-x: hidden; }
 
-        /* HEADER */
         header {
             background: var(--white); padding: 10px 4%;
             display: flex; align-items: center; justify-content: space-between;
@@ -41,7 +40,6 @@
         }
         .container { max-width: 1100px; margin: 0 auto; padding: 12px 4%; }
 
-        /* HERO BANNER 16:9 */
         .hero-wrapper { max-width: 850px; margin: 0 auto 20px; }
         .hero-banner {
             width: 100%; aspect-ratio: 16 / 9;
@@ -96,7 +94,6 @@
             position: absolute; top: 8px; left: 8px; background: var(--primary-orange);
             color: white; font-size: 0.7rem; padding: 2px 7px; border-radius: 4px; z-index: 2;
         }
-        .corner-badge.green { background: #3BA55C; }
         .grid-img {
             height: 145px; background: #FAFAFA; border-radius: 6px;
             display: flex; align-items: center; justify-content: center;
@@ -244,7 +241,6 @@
         <span class="f-total" id="floatTotal">৳0.00</span>
     </div>
 
-    <!-- CART & ORDER MODAL -->
     <div class="modal-overlay" id="cartModal">
         <div class="modal-box">
             <button class="modal-close" onclick="closeCart()">&times;</button>
@@ -256,8 +252,6 @@
                 </div>
                 <button class="checkout-btn" onclick="showOrderForm()">অর্ডার করতে এগিয়ে যান</button>
             </div>
-
-            <!-- ORDER FORM -->
             <div id="orderFormView" style="display:none;">
                 <h3 style="margin-bottom:10px; color:var(--primary-orange);">ডেলিভারি তথ্য দিন</h3>
                 <input type="text" id="custName" class="form-input" placeholder="আপনার নাম *">
@@ -302,12 +296,10 @@
         </div>
     </footer>
 
-    <!-- Supabase JS -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script>
-        /* ==== SUPABASE CONFIG (এখানে আপনার URL ও KEY বসান) ==== */
-        const SUPABASE_URL = 'https://YOUR-PROJECT-ID.supabase.co';
-        const SUPABASE_ANON_KEY = 'YOUR-ANON-PUBLIC-KEY';
+        const SUPABASE_URL = 'https://obujjxcwgoqresjamrqu.supabase.co';
+        const SUPABASE_ANON_KEY = 'sb_publishable_3OX-4BDlrRdG8w5a0JD9qA__8kAbCyt';
         const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
         const bnDigits = ['০','১','২','৩','৪','৫','৬','৭','৮','৯'];
@@ -326,7 +318,7 @@
             if (error) {
                 console.error(error);
                 document.getElementById('productContainer').innerHTML =
-                    `<p style="grid-column:1/-1; color:red; text-align:center;">Supabase থেকে ডেটা আনতে সমস্যা হয়েছে। Config ঠিক করুন।</p>`;
+                    `<p style="grid-column:1/-1; color:red; text-align:center;">Supabase থেকে ডেটা আনতে সমস্যা: ${error.message}</p>`;
                 return;
             }
             products = data || [];
@@ -421,23 +413,13 @@
             const address = document.getElementById('custAddress').value.trim();
             const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
 
-            if (!name || !phone || !address) {
-                alert('সব তথ্য পূরণ করুন!');
-                return;
-            }
+            if (!name || !phone || !address) { alert('সব তথ্য পূরণ করুন!'); return; }
 
             const { error } = await supabaseClient.from('orders').insert([{
-                customer_name: name,
-                phone: phone,
-                address: address,
-                items: cart,
-                total: total
+                customer_name: name, phone, address, items: cart, total
             }]);
 
-            if (error) {
-                alert('অর্ডার সেভ করতে সমস্যা হয়েছে: ' + error.message);
-                return;
-            }
+            if (error) { alert('অর্ডার সেভ করতে সমস্যা: ' + error.message); return; }
 
             alert(`🎉 অর্ডার সফল হয়েছে!\nধন্যবাদ ${name}।\nশীঘ্রই আমরা 01560015111 থেকে যোগাযোগ করব।`);
             cart = [];
