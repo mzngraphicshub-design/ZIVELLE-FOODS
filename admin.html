@@ -284,12 +284,12 @@
                 const file = fileInput.files[0];
                 const fileName = `prod_${Date.now()}_${file.name}`;
                 const { error: uploadError } = await supabaseClient.storage
-                    .from('product-images')
+                    .from('products-image')
                     .upload(fileName, file);
                 if (uploadError) { alert('ছবি আপলোডে সমস্যা: ' + uploadError.message); return; }
 
                 const { data: urlData } = supabaseClient.storage
-                    .from('product-images')
+                    .from('products-image')
                     .getPublicUrl(fileName);
                 image_url = urlData.publicUrl;
             }
