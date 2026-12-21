@@ -15,7 +15,6 @@
         }
         body { background: var(--bg); color: var(--text); }
 
-        /* LOGIN */
         .login-wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
         .login-box {
             background: var(--white); padding: 32px; border-radius: 16px;
@@ -33,7 +32,6 @@
         }
         .error-msg { color: var(--red); font-size: 0.88rem; margin-top: 8px; }
 
-        /* APP LAYOUT */
         .app { display: none; min-height: 100vh; }
         .sidebar {
             width: 235px; background: var(--white); border-right: 1px solid var(--border);
@@ -82,7 +80,6 @@
         .view { display: none; }
         .view.active { display: block; }
 
-        /* STATS */
         .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 12px; margin-bottom: 16px; }
         .stat-card {
             background: var(--white); border: 1px solid var(--border); border-radius: 12px; padding: 14px;
@@ -102,14 +99,12 @@
         .panel { background: var(--white); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
         .panel h3 { font-size: 1rem; margin-bottom: 12px; }
 
-        /* CHART */
         .bars { display: flex; align-items: flex-end; gap: 8px; height: 145px; padding-top: 12px; }
         .bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 5px; font-size: 0.65rem; color: var(--gray); }
         .bar { width: 100%; background: #F1F5F9; height: 98px; border-radius: 6px; position: relative; overflow: hidden; }
         .bar-fill { position: absolute; bottom: 0; left: 0; width: 100%; background: var(--green); border-radius: 6px; }
         .bar-fill.red { background: var(--red); }
 
-        /* TABLE */
         .table-wrap { background: var(--white); border: 1px solid var(--border); border-radius: 12px; overflow-x: auto; }
         table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
         th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); }
@@ -120,7 +115,6 @@
         .badge-red { background: #FEE2E2; color: #B91C1C; }
         .badge-orange { background: #FFEDD5; color: #C2410C; }
 
-        /* BUTTONS & INPUTS */
         .btn { background: var(--orange); color: white; border: none; padding: 8px 14px; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 0.86rem; }
         .btn-sm { padding: 5px 10px; font-size: 0.78rem; }
         .btn-outline { background: white; color: var(--orange); border: 1px solid var(--orange); }
@@ -129,14 +123,12 @@
         }
         label { font-size: 0.84rem; font-weight: bold; display: block; margin-bottom: 3px; }
 
-        /* ORDER CARD */
         .order-item-card {
             border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin-bottom: 10px; background: #FAFAFA;
         }
-        .order-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
-        .order-head select { width: auto; margin: 0; padding: 4px 8px; font-size: 0.8rem; }
+        .order-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; flex-wrap: wrap; gap: 6px; }
+        .order-head select { width: auto; margin: 0; padding: 4px 10px; font-size: 0.82rem; border-radius: 6px; }
 
-        /* CHAT */
         .chat-grid { display: grid; grid-template-columns: 280px 1fr; gap: 14px; height: calc(100vh - 140px); }
         .chat-list { background: var(--white); border: 1px solid var(--border); border-radius: 12px; overflow-y: auto; }
         .chat-item { display: flex; gap: 10px; padding: 12px; border-bottom: 1px solid #F1F5F9; cursor: pointer; }
@@ -148,7 +140,6 @@
         .chat-input { display: flex; gap: 8px; padding: 12px; border-top: 1px solid var(--border); }
         .chat-input input { margin-bottom: 0; }
 
-        /* GAUGE */
         .gauge-box { text-align: center; padding: 15px; }
         .gauge-circle {
             width: 145px; height: 145px; border-radius: 50%; margin: 0 auto 12px;
@@ -158,7 +149,6 @@
         .gauge-inner { width: 112px; height: 112px; background: white; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; }
         .gauge-inner strong { font-size: 1.35rem; color: var(--green); }
 
-        /* PERMISSION GRID */
         .perm-grid {
             display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px;
             background: #F8FAFC; padding: 12px; border-radius: 10px; border: 1px solid var(--border); margin-bottom: 12px;
@@ -168,12 +158,20 @@
             background: #fff; padding: 6px 8px; border-radius: 6px; border: 1px solid #eee;
         }
         .perm-item input[type=checkbox] { margin: 0; width: auto; }
-        .mod-card {
-            border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin-bottom: 10px; background: #FAFAFA;
+        .mod-card { border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin-bottom: 10px; background: #FAFAFA; }
+        .mod-card code { background: #F1F5F9; padding: 2px 6px; border-radius: 4px; font-size: 0.78rem; }
+
+        /* CUSTOMER HISTORY MODAL */
+        .modal-overlay {
+            position: fixed; inset: 0; background: rgba(0,0,0,0.5);
+            z-index: 500; display: none; align-items: center; justify-content: center; padding: 15px;
         }
-        .mod-card code {
-            background: #F1F5F9; padding: 2px 6px; border-radius: 4px; font-size: 0.78rem;
+        .modal-overlay.active { display: flex; }
+        .modal-box {
+            background: white; width: 100%; max-width: 520px; border-radius: 14px;
+            padding: 20px; max-height: 85vh; overflow-y: auto; position: relative;
         }
+        .modal-close { position: absolute; top: 12px; right: 16px; background: none; border: none; font-size: 1.4rem; cursor: pointer; }
 
         @media (max-width: 900px) {
             .sidebar { left: -245px; transition: 0.3s; }
@@ -191,7 +189,7 @@
         <div class="login-box">
             <h2>🔐 Login</h2>
             <p data-i18n="loginSub">Zivelle Foods ম্যানেজমেন্ট ড্যাশবোর্ড</p>
-            <input type="email" id="loginEmail" placeholder="admin@zivellefoods.com / moderator@email.com">
+            <input type="email" id="loginEmail" placeholder="admin@zivellefoods.com">
             <input type="password" id="loginPassword" placeholder="Password">
             <button class="login-btn" onclick="login()" data-i18n="loginBtn">লগইন করুন</button>
             <p class="error-msg" id="loginError"></p>
@@ -246,7 +244,6 @@
                 <i class="fa-solid fa-tags"></i> <span data-i18n="navCoupons">কুপন</span>
             </div>
 
-            <!-- ADMIN ONLY: MODERATOR MANAGEMENT -->
             <div class="nav-section" id="adminOnlySec">Admin Control</div>
             <div class="nav-item" id="navModerators" data-perm="moderators" data-view="moderators" data-keys="moderator access permission মডারেটর পারমিশন" onclick="showView('moderators', this)">
                 <i class="fa-solid fa-user-shield"></i> <span>Moderators & Access</span>
@@ -279,7 +276,7 @@
 
             <div class="content">
 
-                <!-- 1. DASHBOARD -->
+                <!-- DASHBOARD -->
                 <div class="view active" id="view-dashboard">
                     <div style="display:flex; justify-content:flex-end; margin-bottom:10px;">
                         <button class="btn btn-outline btn-sm" onclick="loadOrders()">Refresh</button>
@@ -336,7 +333,7 @@
                     </div>
                 </div>
 
-                <!-- 2. ORDERS -->
+                <!-- ORDERS -->
                 <div class="view" id="view-orders">
                     <div class="panel">
                         <h3 data-i18n="allOrdersTitle">সব অর্ডার ও কাস্টমার তথ্য</h3>
@@ -344,7 +341,7 @@
                     </div>
                 </div>
 
-                <!-- 3. AI CALLING AGENT -->
+                <!-- AI CALLING AGENT -->
                 <div class="view" id="view-aiCalling">
                     <div class="panel">
                         <h3>AI Calling Agent — Live Queue</h3>
@@ -365,7 +362,7 @@
                     </div>
                 </div>
 
-                <!-- 4. FRAUD CHECKER -->
+                <!-- FRAUD CHECKER -->
                 <div class="view" id="view-fraud">
                     <div style="margin-bottom:12px;">
                         <button class="btn btn-sm" data-i18n="courierRisk">Courier Risk Check</button>
@@ -402,7 +399,7 @@
                     </div>
                 </div>
 
-                <!-- 5. LANDING PAGE BUILDER -->
+                <!-- LANDING PAGE BUILDER -->
                 <div class="view" id="view-landing">
                     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
                         <div><h3 data-i18n="landingTitle">Landing pages</h3><span style="font-size:0.82rem; color:gray;">2 published · 0 draft</span></div>
@@ -425,7 +422,7 @@
                     </div>
                 </div>
 
-                <!-- 6. AI CHAT -->
+                <!-- AI CHAT -->
                 <div class="view" id="view-aiChat">
                     <div class="chat-grid">
                         <div class="chat-list" id="chatListBox"></div>
@@ -443,7 +440,7 @@
                     </div>
                 </div>
 
-                <!-- 7. PRODUCTS -->
+                <!-- PRODUCTS -->
                 <div class="view" id="view-products">
                     <div class="two-col">
                         <div class="panel" id="addProdPanel">
@@ -456,7 +453,7 @@
                                 <option value="মধু">মধু</option>
                                 <option value="গুড়">গুড়</option>
                                 <option value="বাদাম">বাদাম ও বীজ</option>
-                                <option value="তেল">তেল ও গি</option>
+                                <option value="তেল">তেল ও ঘি</option>
                             </select>
                             <label data-i18n="lblProdPrice">বিক্রয় মূল্য (৳) *</label>
                             <input type="number" id="prodPrice">
@@ -473,7 +470,7 @@
                     </div>
                 </div>
 
-                <!-- 8. BANNERS -->
+                <!-- BANNERS -->
                 <div class="view" id="view-banners">
                     <div class="two-col">
                         <div class="panel" id="addBanPanel">
@@ -489,10 +486,11 @@
                     </div>
                 </div>
 
-                <!-- 9. CUSTOMERS -->
+                <!-- CUSTOMERS (WITH HISTORY CLICK) -->
                 <div class="view" id="view-customers">
                     <div class="panel">
                         <h3 data-i18n="custListTitle">👥 কাস্টমার লিস্ট</h3>
+                        <p style="font-size:0.82rem; color:var(--gray); margin-bottom:10px;">কাস্টমারের নাম বা নম্বরে ক্লিক করলে তার আগের সব অর্ডারের হিস্ট্রি দেখতে পাবেন।</p>
                         <div class="table-wrap">
                             <table>
                                 <thead>
@@ -501,6 +499,8 @@
                                         <th data-i18n="thPhone">মোবাইল</th>
                                         <th data-i18n="thAddress">ঠিকানা</th>
                                         <th data-i18n="thTotalOrders">মোট অর্ডার</th>
+                                        <th>মোট কেনাকাটা</th>
+                                        <th>History</th>
                                     </tr>
                                 </thead>
                                 <tbody id="customerTableBody"></tbody>
@@ -509,7 +509,7 @@
                     </div>
                 </div>
 
-                <!-- 10. COUPONS -->
+                <!-- COUPONS -->
                 <div class="view" id="view-coupons">
                     <div class="panel">
                         <h3>🏷️ কুপন কোড</h3>
@@ -517,26 +517,21 @@
                     </div>
                 </div>
 
-                <!-- 11. MODERATORS & ACCESS CONTROL (ADMIN ONLY) -->
+                <!-- MODERATORS -->
                 <div class="view" id="view-moderators">
                     <div class="two-col">
                         <div class="panel">
                             <h3>➕ নতুন Moderator তৈরি করুন</h3>
                             <label>নাম *</label>
-                            <input type="text" id="modName" placeholder="Moderator Name">
+                            <input type="text" id="modName">
                             <label>Gmail / Email *</label>
-                            <input type="email" id="modEmail" placeholder="moderator@gmail.com">
+                            <input type="email" id="modEmail">
                             <label>পাসওয়ার্ড * (কমপক্ষে ৬ অক্ষর)</label>
-                            <input type="password" id="modPassword" placeholder="••••••">
-
-                            <label style="margin-top:8px;">অ্যাক্সেস পারমিশন (কী কী দেখতে ও এডিট করতে পারবে):</label>
-                            <div class="perm-grid" id="permGrid">
-                                <!-- dynamically populated -->
-                            </div>
-
+                            <input type="password" id="modPassword">
+                            <label style="margin-top:8px;">অ্যাক্সেস পারমিশন:</label>
+                            <div class="perm-grid" id="permGrid"></div>
                             <button class="btn" style="width:100%;" onclick="createModerator()">Moderator তৈরি করুন</button>
                         </div>
-
                         <div class="panel">
                             <h3>📋 Moderator লিস্ট</h3>
                             <div id="modList"></div>
@@ -548,6 +543,14 @@
         </div>
     </div>
 
+    <!-- CUSTOMER ORDER HISTORY MODAL -->
+    <div class="modal-overlay" id="historyModal">
+        <div class="modal-box">
+            <button class="modal-close" onclick="closeHistoryModal()">&times;</button>
+            <div id="historyModalContent"></div>
+        </div>
+    </div>
+
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script>
         const SUPABASE_URL = 'https://obujjxcwgoqresjamrqu.supabase.co';
@@ -555,17 +558,14 @@
         const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
         const MODULES = ['dashboard', 'orders', 'aiChat', 'aiCalling', 'fraud', 'landing', 'products', 'banners', 'customers'];
-
         const bnDigits = ['০','১','২','৩','৪','৫','৬','৭','৮','৯'];
         function toBn(n){ return Math.round(Number(n) || 0).toString().replace(/\d/g, d => bnDigits[d]); }
         let currentLang = localStorage.getItem('zf_lang') || 'bn';
         function fmtNum(n){ return currentLang === 'en' ? String(Math.round(n || 0)) : toBn(n); }
 
-        /* PERMISSION STATE */
-        let currentUserRole = 'admin'; // 'admin' or 'moderator'
-        let currentPermissions = {}; // e.g. { orders: {view:true, edit:true}, ... }
+        let currentUserRole = 'admin';
+        let currentPermissions = {};
 
-        /* ===== AUTH & ROLE CHECK ===== */
         async function checkAuth() {
             const { data: { session } } = await supabaseClient.auth.getSession();
             if (session) await initRole(session);
@@ -586,13 +586,7 @@
             document.getElementById('adminEmailLabel').innerText = email;
             document.getElementById('userAvatar').innerText = email[0].toUpperCase();
 
-            // Check if moderator exists
-            const { data: modRows } = await supabaseClient
-                .from('moderators')
-                .select('*')
-                .eq('email', email)
-                .limit(1);
-
+            const { data: modRows } = await supabaseClient.from('moderators').select('*').eq('email', email).limit(1);
             if (modRows && modRows.length > 0) {
                 currentUserRole = 'moderator';
                 currentPermissions = modRows[0].permissions || {};
@@ -631,9 +625,7 @@
                 if (!permKey || permKey === 'dashboard' || permKey === 'moderators') return;
                 if (currentUserRole === 'moderator') {
                     const p = currentPermissions[permKey];
-                    if (!p || !p.view) {
-                        item.style.display = 'none';
-                    }
+                    item.style.display = (!p || !p.view) ? 'none' : 'flex';
                 } else {
                     item.style.display = 'flex';
                 }
@@ -645,7 +637,6 @@
             return !!(currentPermissions[moduleName] && currentPermissions[moduleName].edit);
         }
 
-        /* ===== NAVIGATION ===== */
         let currentView = 'dashboard';
         const viewTitles = {
             dashboard: 'Dashboard', orders: 'Orders', aiChat: 'AI Chat', aiCalling: 'AI Calling Agent',
@@ -681,7 +672,7 @@
             });
         }
 
-        /* ===== LANGUAGE ===== */
+        /* LANGUAGE */
         const i18n = {
             en: {
                 loginSub: 'Zivelle Foods Management Dashboard', loginBtn: 'Login', logoutBtn: 'Logout',
@@ -762,7 +753,7 @@
             loadOrders();
         }
 
-        /* ===== MODERATOR MANAGEMENT ===== */
+        /* MODERATORS */
         function renderPermGrid() {
             const grid = document.getElementById('permGrid');
             grid.innerHTML = MODULES.map(m => `
@@ -787,17 +778,14 @@
                 if (v || e) perms[m] = { view: v || e, edit: e };
             });
 
-            // Create auth user
             const { data: authData, error: authErr } = await supabaseClient.auth.signUp({ email, password });
             if (authErr) { alert('Auth তৈরি করতে সমস্যা: ' + authErr.message); return; }
 
-            // Save moderator record
             const { error: dbErr } = await supabaseClient.from('moderators').insert([{
                 name, email, auth_user_id: authData.user ? authData.user.id : null, permissions: perms
             }]);
-
-            if (dbErr) { alert('DB সেভ করতে সমস্যা: ' + dbErr.message); return; }
-            alert('✅ Moderator তৈরি হয়েছে! এখন সে এই ইমেইল ও পাসওয়ার্ড দিয়ে লগইন করতে পারবে।');
+            if (dbErr) { alert('DB সেভে সমস্যা: ' + dbErr.message); return; }
+            alert('✅ Moderator তৈরি হয়েছে!');
             document.getElementById('modName').value = '';
             document.getElementById('modEmail').value = '';
             document.getElementById('modPassword').value = '';
@@ -808,10 +796,7 @@
             const { data, error } = await supabaseClient.from('moderators').select('*').order('id', { ascending: false });
             const box = document.getElementById('modList');
             if (!box) return;
-            if (error || !data || data.length === 0) {
-                box.innerHTML = '<p style="color:gray;">এখনো কোনো মডারেটর নেই।</p>';
-                return;
-            }
+            if (error || !data || data.length === 0) { box.innerHTML = '<p style="color:gray;">এখনো কোনো মডারেটর নেই।</p>'; return; }
             box.innerHTML = data.map(m => {
                 const permStr = Object.keys(m.permissions || {}).map(k => `${k}:${m.permissions[k].edit ? 'Edit' : 'View'}`).join(', ');
                 return `
@@ -824,16 +809,16 @@
         }
 
         async function deleteModerator(id) {
-            if (!confirm('এই মডারেটর রেকর্ড মুছে ফেলবেন?')) return;
+            if (!confirm('মুছে ফেলবেন?')) return;
             await supabaseClient.from('moderators').delete().eq('id', id);
             loadModerators();
         }
 
-        /* ===== ORDERS & STATUS UPDATE ===== */
+        /* ORDERS */
         let ordersData = [];
         async function loadOrders() {
             const { data, error } = await supabaseClient.from('orders').select('*').order('id', { ascending: false });
-            if (error) return;
+            if (error) { console.error(error); return; }
             ordersData = data || [];
 
             const total = ordersData.length;
@@ -885,10 +870,7 @@
 
         function renderRecentCalls() {
             const body = document.getElementById('recentCallsBody');
-            if (ordersData.length === 0) {
-                body.innerHTML = `<tr><td colspan="5" style="text-align:center;">কোনো অর্ডার নেই।</td></tr>`;
-                return;
-            }
+            if (ordersData.length === 0) { body.innerHTML = `<tr><td colspan="5" style="text-align:center;">কোনো অর্ডার নেই।</td></tr>`; return; }
             const editAllowed = canEdit('orders');
             body.innerHTML = ordersData.slice(0, 6).map(o => `
                 <tr>
@@ -944,18 +926,67 @@
             `).join('');
         }
 
+        /* CUSTOMERS + HISTORY */
         function renderCustomers() {
             const body = document.getElementById('customerTableBody');
             if (!body) return;
             const map = {};
             ordersData.forEach(o => {
-                if (!map[o.phone]) map[o.phone] = { name: o.customer_name, phone: o.phone, address: o.address, count: 0 };
-                map[o.phone].count++;
+                const key = o.phone || o.customer_name;
+                if (!map[key]) map[key] = { name: o.customer_name, phone: o.phone, address: o.address, count: 0, totalSpent: 0 };
+                map[key].count++;
+                map[key].totalSpent += Number(o.total || 0);
             });
             const list = Object.values(map);
             body.innerHTML = list.length === 0
-                ? '<tr><td colspan="4" style="text-align:center;">কোনো কাস্টমার নেই।</td></tr>'
-                : list.map(c => `<tr><td><strong>${c.name}</strong></td><td>${c.phone}</td><td>${c.address}</td><td>${fmtNum(c.count)}</td></tr>`).join('');
+                ? '<tr><td colspan="6" style="text-align:center;">কোনো কাস্টমার নেই।</td></tr>'
+                : list.map(c => `
+                    <tr>
+                        <td><strong>${c.name}</strong></td>
+                        <td>${c.phone}</td>
+                        <td>${c.address}</td>
+                        <td>${fmtNum(c.count)}</td>
+                        <td><strong>৳${fmtNum(c.totalSpent)}</strong></td>
+                        <td>
+                            <button class="btn btn-sm btn-outline" onclick="openCustomerHistory('${c.phone}')">
+                                <i class="fa-solid fa-clock-rotate-left"></i> History
+                            </button>
+                        </td>
+                    </tr>
+                `).join('');
+        }
+
+        function openCustomerHistory(phone) {
+            const history = ordersData.filter(o => String(o.phone) === String(phone));
+            if (history.length === 0) { alert('এই কাস্টমারের কোনো অর্ডার নেই।'); return; }
+
+            const custName = history[0].customer_name;
+            const totalSpent = history.reduce((s, o) => s + Number(o.total || 0), 0);
+
+            document.getElementById('historyModalContent').innerHTML = `
+                <h3 style="color:var(--orange); margin-bottom:4px;">${custName} — অর্ডার হিস্ট্রি</h3>
+                <p style="font-size:0.85rem; color:var(--gray); margin-bottom:12px;">
+                    📞 ${phone} | মোট অর্ডার: <strong>${fmtNum(history.length)}</strong> | মোট খরচ: <strong>৳${fmtNum(totalSpent)}</strong>
+                </p>
+                ${history.map(o => `
+                    <div class="order-item-card">
+                        <div class="order-head">
+                            <strong>#ZF${o.id}</strong>
+                            ${statusBadge(o.status)}
+                        </div>
+                        <p style="font-size:0.86rem; color:#555;">📍 ${o.address}</p>
+                        <div style="font-size:0.86rem; margin:6px 0;">
+                            ${Array.isArray(o.items) ? o.items.map(i => `• ${i.name} × ${fmtNum(i.qty)} (৳${fmtNum(i.price * i.qty)})`).join('<br>') : ''}
+                        </div>
+                        <p style="font-size:0.88rem; font-weight:bold;">মোট: ৳${fmtNum(o.total)} (ডেলিভারি ৳${fmtNum(o.delivery_charge || 0)})</p>
+                    </div>
+                `).join('')}
+            `;
+            document.getElementById('historyModal').classList.add('active');
+        }
+
+        function closeHistoryModal() {
+            document.getElementById('historyModal').classList.remove('active');
         }
 
         function renderChatList() {
@@ -978,18 +1009,28 @@
             document.getElementById('chatBodyArea').innerHTML = `<p style="max-width:360px; text-align:center; background:white; padding:14px; border-radius:10px; border:1px solid #eee;">${name} (${phone}) — অর্ডার সংক্রান্ত তথ্য এখানে দেখানো হচ্ছে।</p>`;
         }
 
+        /* UPDATE STATUS (REAL SUPABASE UPDATE) */
         async function updateOrderStatus(id, newStatus) {
-            if (!canEdit('orders')) { alert('❌ আপনার স্ট্যাটাস পরিবর্তন করার অনুমতি নেই!'); return; }
-            const { error } = await supabaseClient.from('orders').update({ status: newStatus }).eq('id', id);
-            if (error) { alert('আপডেটে সমস্যা: ' + error.message); return; }
+            if (!canEdit('orders')) { alert('❌ স্ট্যাটাস পরিবর্তনের অনুমতি নেই!'); return; }
+
+            const { error } = await supabaseClient
+                .from('orders')
+                .update({ status: newStatus })
+                .eq('id', id);
+
+            if (error) {
+                alert('আপডেট ব্যর্থ: ' + error.message + '\n\nSupabase RLS পলিসি চেক করুন।');
+                return;
+            }
+            // Refresh UI
             await loadOrders();
         }
 
         function openOrderStatusPrompt(id) {
-            if (!canEdit('orders')) { alert('❌ আপনার এডিট করার অনুমতি নেই!'); return; }
+            if (!canEdit('orders')) { alert('❌ এডিট করার অনুমতি নেই!'); return; }
             const o = ordersData.find(x => x.id === id);
             if (!o) return;
-            const next = prompt('নতুন স্ট্যাটাস লিখুন: Pending / Confirmed / Delivered / Cancelled', o.status || 'Pending');
+            const next = prompt('স্ট্যাটাস লিখুন: Pending / Confirmed / Delivered / Cancelled', o.status || 'Pending');
             if (!next) return;
             const valid = ['Pending', 'Confirmed', 'Delivered', 'Cancelled'];
             const matched = valid.find(v => v.toLowerCase() === next.trim().toLowerCase());
@@ -1000,16 +1041,14 @@
         function manualCall() { alert('📞 ম্যানুয়াল কল শুরু হয়েছে!'); }
         function checkFraud() { alert('রিচেক সম্পন্ন হয়েছে!'); }
 
-        /* ===== PRODUCTS ===== */
+        /* PRODUCTS & BANNERS */
         async function loadProducts() {
             const { data, error } = await supabaseClient.from('products').select('*').order('id', { ascending: false });
             if (error) return;
             const box = document.getElementById('prodList');
             if (!box) return;
             const editAllowed = canEdit('products');
-            if (editAllowed) document.getElementById('addProdPanel').style.display = 'block';
-            else document.getElementById('addProdPanel').style.display = 'none';
-
+            document.getElementById('addProdPanel').style.display = editAllowed ? 'block' : 'none';
             if (!data || data.length === 0) { box.innerHTML = '<p style="color:gray;">কোনো প্রোডাক্ট নেই।</p>'; return; }
             box.innerHTML = data.map(p => `
                 <div style="display:flex; align-items:center; gap:10px; padding:8px; border:1px solid #eee; border-radius:8px; margin-bottom:8px;">
@@ -1023,7 +1062,7 @@
         }
 
         async function addProduct() {
-            if (!canEdit('products')) { alert('❌ আপনার প্রোডাক্ট যোগ করার অনুমতি নেই!'); return; }
+            if (!canEdit('products')) { alert('❌ অনুমতি নেই!'); return; }
             const name = document.getElementById('prodName').value.trim();
             const category = document.getElementById('prodCategory').value;
             const price = Number(document.getElementById('prodPrice').value);
@@ -1049,21 +1088,18 @@
         }
 
         async function deleteProduct(id) {
-            if (!canEdit('products')) { alert('❌ আপনার মুছে ফেলার অনুমতি নেই!'); return; }
+            if (!canEdit('products')) { alert('❌ অনুমতি নেই!'); return; }
             if (!confirm('মুছে ফেলবেন?')) return;
             await supabaseClient.from('products').delete().eq('id', id);
             loadProducts();
         }
 
-        /* ===== BANNERS ===== */
         async function loadBanners() {
             const { data } = await supabaseClient.from('banners').select('*').order('id', { ascending: false });
             const box = document.getElementById('bannerList');
             if (!box) return;
             const editAllowed = canEdit('banners');
-            if (editAllowed) document.getElementById('addBanPanel').style.display = 'block';
-            else document.getElementById('addBanPanel').style.display = 'none';
-
+            document.getElementById('addBanPanel').style.display = editAllowed ? 'block' : 'none';
             if (!data || data.length === 0) { box.innerHTML = '<p style="color:gray;">কোনো ব্যানার নেই।</p>'; return; }
             box.innerHTML = data.map(b => `
                 <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px; border:1px solid #eee; padding:6px; border-radius:8px;">
@@ -1077,7 +1113,7 @@
         }
 
         async function addBanner() {
-            if (!canEdit('banners')) { alert('❌ ব্যানার যোগ করার অনুমতি নেই!'); return; }
+            if (!canEdit('banners')) { alert('❌ অনুমতি নেই!'); return; }
             const fileInput = document.getElementById('banImageFile');
             if (fileInput.files.length === 0) { alert('ছবি সিলেক্ট করুন!'); return; }
             const file = fileInput.files[0];
@@ -1092,7 +1128,7 @@
         }
 
         async function deleteBanner(id) {
-            if (!canEdit('banners')) { alert('❌ মুছে ফেলার অনুমতি নেই!'); return; }
+            if (!canEdit('banners')) { alert('❌ অনুমতি নেই!'); return; }
             if (!confirm('মুছে ফেলবেন?')) return;
             await supabaseClient.from('banners').delete().eq('id', id);
             loadBanners();
