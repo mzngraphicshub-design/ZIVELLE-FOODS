@@ -283,9 +283,11 @@
             if (fileInput.files.length > 0) {
                 const file = fileInput.files[0];
                 const fileName = `prod_${Date.now()}_${file.name}`;
+                // এখানে আপনার বাকেটের নাম 'products-image' দেওয়া হলো
                 const { error: uploadError } = await supabaseClient.storage
                     .from('products-image')
                     .upload(fileName, file);
+
                 if (uploadError) { alert('ছবি আপলোডে সমস্যা: ' + uploadError.message); return; }
 
                 const { data: urlData } = supabaseClient.storage
