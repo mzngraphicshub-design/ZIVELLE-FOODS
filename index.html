@@ -185,6 +185,7 @@
         body.dark-mode .qv-img { background: #2A2A2A; }
         .qv-img img { width: 100%; height: 100%; object-fit: cover; }
         .stock-badge { display: inline-block; background: #D1FAE5; color: #047857; padding: 3px 10px; border-radius: 20px; font-size: 0.78rem; font-weight: bold; margin-bottom: 10px; }
+        .qv-desc { font-size: 0.9rem; color: var(--text-gray); line-height: 1.6; margin-bottom: 12px; white-space: pre-line; }
 
         footer { background: var(--footer-bg); border-top: 1px solid var(--border-light); padding: 35px 4% 20px; }
         .footer-inner { max-width: 1100px; margin: 0 auto; }
@@ -218,7 +219,6 @@
 </head>
 <body>
 
-    <!-- DRAWER -->
     <div class="drawer-overlay" id="drawerOverlay" onclick="closeDrawer()"></div>
     <aside class="side-drawer" id="sideDrawer">
         <div class="drawer-user">
@@ -236,7 +236,6 @@
         </div>
     </aside>
 
-    <!-- HEADER -->
     <header>
         <div class="menu-icon" onclick="openDrawer()"><i class="fa-solid fa-bars"></i></div>
         <a href="index.html" class="brand-logo">
@@ -500,7 +499,6 @@
         function openDrawer() { document.getElementById('sideDrawer').classList.add('active'); document.getElementById('drawerOverlay').classList.add('active'); }
         function closeDrawer() { document.getElementById('sideDrawer').classList.remove('active'); document.getElementById('drawerOverlay').classList.remove('active'); }
 
-        /* BANNER SLIDER */
         let banners = [{ image_url: 'https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=900&q=80' }];
         let currentSlide = 0, slideInterval = null;
 
@@ -526,7 +524,6 @@
         function nextSlide() { if (banners.length <= 1) return; currentSlide = (currentSlide + 1) % banners.length; updateSlider(); }
         function resetSliderTimer() { clearInterval(slideInterval); if (banners.length > 1) slideInterval = setInterval(nextSlide, 3000); }
 
-        /* DYNAMIC CATEGORIES */
         async function loadHomeCategories() {
             let cats = [];
             const { data, error } = await supabaseClient.from('categories').select('*').order('sort_order', { ascending: true });
@@ -573,6 +570,7 @@
             if (!p) return;
             const discount = p.old_price ? (p.old_price - p.price) : 0;
             const descText = p.description || `${p.category} ক্যাটাগরির ১০০% প্রাকৃতিক ও প্রিমিয়াম মানের পণ্য। ফ্রেশ ও হাইজেনিক প্যাকেজিং।`;
+
             document.getElementById('quickViewContent').innerHTML = `
                 <div class="qv-img">${p.image_url ? `<img src="${p.image_url}">` : (p.icon || '📦')}</div>
                 <span class="stock-badge">✓ স্টকে আছে</span>
@@ -582,9 +580,7 @@
                     ${p.old_price ? `<span class="old-price">৳${toBn(p.old_price)}</span>` : ''}
                     ${discount > 0 ? `<span class="save-pill">সেভ ৳${toBn(discount)}</span>` : ''}
                 </div>
-                <p style="font-size:0.9rem; color:var(--text-gray); margin-bottom:12px; line-height:1.6;">
-                    ${descText}
-                </p>
+                <div class="qv-desc">${descText}</div>
                 ${p.size ? `<p style="font-size:0.85rem; color:var(--text-gray); margin-bottom:10px;">📏 সাইজ: <strong>${p.size}</strong></p>` : ''}
                 <div class="btn-group">
                     <button class="btn-outline" onclick="addToCart(${p.id}); closeModal('quickViewModal');">কার্টে যোগ করুন</button>
