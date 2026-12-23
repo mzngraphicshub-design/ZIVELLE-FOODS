@@ -114,16 +114,8 @@
         .section-bar h3::after { content: ''; position: absolute; bottom: 0; left: 0; width: 45px; height: 3px; background: var(--primary-orange); border-radius: 2px; }
         .see-all { color: var(--primary-orange); text-decoration: none; font-size: 0.82rem; font-weight: bold; }
 
-        /* FILTER & SORT BAR */
-        .filter-sort-bar {
-            display: flex; justify-content: space-between; align-items: center;
-            gap: 10px; margin-bottom: 12px; flex-wrap: wrap;
-        }
-        .sort-select {
-            padding: 6px 12px; border-radius: 8px;
-            border: 1px solid var(--border-light); background: var(--card-bg);
-            color: var(--text-dark); font-family: 'Bornomala', sans-serif; font-size: 0.85rem;
-        }
+        .filter-sort-bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
+        .sort-select { padding: 6px 12px; border-radius: 8px; border: 1px solid var(--border-light); background: var(--card-bg); color: var(--text-dark); font-family: 'Bornomala', sans-serif; font-size: 0.85rem; }
 
         /* TOP SELLING */
         .top-selling-list { display: flex; flex-direction: column; gap: 16px; margin-bottom: 25px; }
@@ -198,7 +190,7 @@
             cursor: pointer; color: #e11d48; font-size: 0.85rem; z-index: 3;
         }
 
-        /* COMBO & BRANDS & REVIEWS */
+        /* COMBO, BRANDS, REVIEWS */
         .combo-section { background: #FCF6EF; padding: 20px 16px; border-radius: 12px; margin-bottom: 28px; }
         body.dark-mode .combo-section { background: #222; }
         .combo-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
@@ -215,56 +207,39 @@
         .reviewer-info h5 { font-size: 0.9rem; }
         .reviewer-info span { font-size: 0.76rem; color: var(--text-gray); }
 
-        /* NEW REVIEW FORM */
-        .review-form-box {
-            background: var(--card-bg); border: 1px solid var(--border-light);
-            border-radius: 10px; padding: 16px; margin-bottom: 20px;
-        }
+        .review-form-box { background: var(--card-bg); border: 1px solid var(--border-light); border-radius: 10px; padding: 16px; margin-bottom: 20px; }
         .review-form-box input, .review-form-box textarea, .review-form-box select {
-            width: 100%; padding: 8px 12px; margin-bottom: 8px;
-            border: 1px solid var(--border-light); border-radius: 6px;
-            background: var(--bg-page); color: var(--text-dark); font-family: 'Bornomala', sans-serif;
+            width: 100%; padding: 8px 12px; margin-bottom: 8px; border: 1px solid var(--border-light);
+            border-radius: 6px; background: var(--bg-page); color: var(--text-dark); font-family: 'Bornomala', sans-serif;
         }
 
         /* MOBILE BOTTOM NAV */
         .mobile-bottom-nav {
-            position: fixed; bottom: 0; left: 0; right: 0;
-            background: var(--card-bg); border-top: 1px solid var(--border-light);
-            display: none; justify-content: space-around; padding: 8px 0;
-            z-index: 260; box-shadow: 0 -2px 10px rgba(0,0,0,0.06);
+            position: fixed; bottom: 0; left: 0; right: 0; background: var(--card-bg);
+            border-top: 1px solid var(--border-light); display: none; justify-content: space-around;
+            padding: 8px 0; z-index: 260; box-shadow: 0 -2px 10px rgba(0,0,0,0.06);
         }
-        .mobile-bottom-nav div {
-            display: flex; flex-direction: column; align-items: center;
-            font-size: 0.72rem; color: var(--text-gray); cursor: pointer; gap: 2px;
-        }
+        .mobile-bottom-nav div { display: flex; flex-direction: column; align-items: center; font-size: 0.72rem; color: var(--text-gray); cursor: pointer; gap: 2px; }
         .mobile-bottom-nav div i { font-size: 1.15rem; color: var(--primary-orange); }
 
-        /* FLOATING CART, WHATSAPP, AI ASSISTANT */
+        /* FLOATING ELEMENTS */
         .floating-cart {
             position: fixed; right: 0; top: 45%; background: var(--primary-orange);
-            color: white; padding: 10px; border-top-left-radius: 10px;
-            border-bottom-left-radius: 10px; box-shadow: -2px 4px 12px rgba(245,134,36,0.4);
-            cursor: pointer; z-index: 200; text-align: center; min-width: 66px;
+            color: white; padding: 10px; border-top-left-radius: 10px; border-bottom-left-radius: 10px;
+            box-shadow: -2px 4px 12px rgba(245,134,36,0.4); cursor: pointer; z-index: 200; text-align: center; min-width: 66px;
         }
         .floating-cart .f-count { font-size: 0.72rem; display: block; }
         .floating-cart .f-total { background: var(--white); color: var(--primary-orange); font-weight: bold; font-size: 0.78rem; padding: 2px 5px; border-radius: 4px; margin-top: 4px; display: block; }
-
         .whatsapp-float {
-            position: fixed; right: 16px; bottom: 78px;
-            width: 48px; height: 48px; border-radius: 50%;
+            position: fixed; right: 16px; bottom: 78px; width: 48px; height: 48px; border-radius: 50%;
             background: #25D366; color: white; display: flex; align-items: center; justify-content: center;
-            font-size: 1.5rem; box-shadow: 0 4px 15px rgba(37,211,102,0.4);
-            z-index: 250; text-decoration: none;
+            font-size: 1.5rem; box-shadow: 0 4px 15px rgba(37,211,102,0.4); z-index: 250; text-decoration: none;
         }
-
-        /* AI ASSISTANT WIDGET */
         .ai-float-btn {
-            position: fixed; right: 16px; bottom: 18px;
-            width: 52px; height: 52px; border-radius: 50%;
+            position: fixed; right: 16px; bottom: 18px; width: 52px; height: 52px; border-radius: 50%;
             background: linear-gradient(135deg, #F58624, #E06D10); color: white;
-            display: flex; align-items: center; justify-content: center;
-            font-size: 1.5rem; box-shadow: 0 4px 18px rgba(245,134,36,0.5);
-            z-index: 270; cursor: pointer; border: 2px solid #fff;
+            display: flex; align-items: center; justify-content: center; font-size: 1.5rem;
+            box-shadow: 0 4px 18px rgba(245,134,36,0.5); z-index: 270; cursor: pointer; border: 2px solid #fff;
             animation: pulse 2s infinite;
         }
         @keyframes pulse {
@@ -273,69 +248,28 @@
             100% { box-shadow: 0 0 0 0 rgba(245,134,36,0); }
         }
         .ai-chat-window {
-            position: fixed; right: 16px; bottom: 78px;
-            width: 340px; max-width: calc(100vw - 32px); height: 460px;
-            background: var(--card-bg); border: 1px solid var(--border-light);
-            border-radius: 16px; box-shadow: 0 12px 35px rgba(0,0,0,0.2);
-            z-index: 280; display: none; flex-direction: column; overflow: hidden;
+            position: fixed; right: 16px; bottom: 78px; width: 340px; max-width: calc(100vw - 32px); height: 460px;
+            background: var(--card-bg); border: 1px solid var(--border-light); border-radius: 16px;
+            box-shadow: 0 12px 35px rgba(0,0,0,0.2); z-index: 280; display: none; flex-direction: column; overflow: hidden;
         }
         .ai-chat-window.active { display: flex; }
-        .ai-chat-head {
-            background: linear-gradient(90deg, var(--primary-orange), var(--dark-orange));
-            color: white; padding: 12px 14px;
-            display: flex; justify-content: space-between; align-items: center;
-        }
+        .ai-chat-head { background: linear-gradient(90deg, var(--primary-orange), var(--dark-orange)); color: white; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; }
         .ai-chat-head h4 { font-size: 0.98rem; display: flex; align-items: center; gap: 6px; }
         .ai-chat-close { background: none; border: none; color: white; font-size: 1.2rem; cursor: pointer; }
-        .ai-chat-body {
-            flex: 1; padding: 12px; overflow-y: auto;
-            background: var(--bg-page); display: flex; flex-direction: column; gap: 8px;
-        }
-        .ai-msg {
-            padding: 8px 12px; border-radius: 12px; font-size: 0.86rem; max-width: 85%; line-height: 1.45;
-        }
-        .ai-msg.bot {
-            background: var(--card-bg); color: var(--text-dark);
-            align-self: flex-start; border-bottom-left-radius: 4px;
-            border: 1px solid var(--border-light);
-        }
-        .ai-msg.user {
-            background: var(--primary-orange); color: white;
-            align-self: flex-end; border-bottom-right-radius: 4px;
-        }
-        .ai-chat-input-row {
-            display: flex; padding: 8px; gap: 6px;
-            border-top: 1px solid var(--border-light); background: var(--card-bg);
-        }
-        .ai-chat-input-row input {
-            flex: 1; padding: 8px 10px; border: 1px solid var(--border-light);
-            border-radius: 20px; background: var(--bg-page); color: var(--text-dark);
-            outline: none; font-size: 0.86rem;
-        }
-        .ai-chat-input-row button {
-            width: 38px; height: 38px; border-radius: 50%; border: none;
-            background: var(--primary-orange); color: white; cursor: pointer;
-        }
+        .ai-chat-body { flex: 1; padding: 12px; overflow-y: auto; background: var(--bg-page); display: flex; flex-direction: column; gap: 8px; }
+        .ai-msg { padding: 8px 12px; border-radius: 12px; font-size: 0.86rem; max-width: 85%; line-height: 1.45; }
+        .ai-msg.bot { background: var(--card-bg); color: var(--text-dark); align-self: flex-start; border-bottom-left-radius: 4px; border: 1px solid var(--border-light); }
+        .ai-msg.user { background: var(--primary-orange); color: white; align-self: flex-end; border-bottom-right-radius: 4px; }
+        .ai-chat-input-row { display: flex; padding: 8px; gap: 6px; border-top: 1px solid var(--border-light); background: var(--card-bg); }
+        .ai-chat-input-row input { flex: 1; padding: 8px 10px; border: 1px solid var(--border-light); border-radius: 20px; background: var(--bg-page); color: var(--text-dark); outline: none; font-size: 0.86rem; }
+        .ai-chat-input-row button { width: 38px; height: 38px; border-radius: 50%; border: none; background: var(--primary-orange); color: white; cursor: pointer; }
 
-        /* POPUP OFFER */
-        .popup-overlay {
-            position: fixed; inset: 0; background: rgba(0,0,0,0.6);
-            z-index: 600; display: none; align-items: center; justify-content: center; padding: 15px;
-        }
+        /* POPUP */
+        .popup-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 600; display: none; align-items: center; justify-content: center; padding: 15px; }
         .popup-overlay.active { display: flex; }
-        .popup-box {
-            background: var(--card-bg); color: var(--text-dark);
-            max-width: 360px; width: 100%; border-radius: 16px;
-            padding: 24px; text-align: center; position: relative;
-            border: 2px solid var(--primary-orange);
-            animation: fadeUp 0.3s ease;
-        }
+        .popup-box { background: var(--card-bg); color: var(--text-dark); max-width: 360px; width: 100%; border-radius: 16px; padding: 24px; text-align: center; position: relative; border: 2px solid var(--primary-orange); animation: fadeUp 0.3s ease; }
         .popup-box h3 { color: var(--primary-orange); margin-bottom: 8px; }
-        .popup-code {
-            background: #FFF3E6; color: #B86B11; font-weight: bold;
-            padding: 8px 14px; border-radius: 8px; font-size: 1.1rem;
-            display: inline-block; margin: 10px 0;
-        }
+        .popup-code { background: #FFF3E6; color: #B86B11; font-weight: bold; padding: 8px 14px; border-radius: 8px; font-size: 1.1rem; display: inline-block; margin: 10px 0; }
 
         /* DRAWER */
         .drawer-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 400; display: none; }
@@ -445,20 +379,17 @@
     </header>
 
     <div class="container">
-        <!-- TRUST BADGES -->
         <div class="trust-strip">
             <div class="trust-item"><i class="fa-solid fa-leaf"></i> ১০০% অর্গানিক</div>
             <div class="trust-item"><i class="fa-solid fa-money-bill-wave"></i> ক্যাশ অন ডেলিভারি</div>
             <div class="trust-item"><i class="fa-solid fa-rotate-left"></i> ৭ দিনের রিটার্ন পলিসি</div>
         </div>
 
-        <!-- SLIDER -->
         <div class="hero-wrapper" id="heroSlider">
             <div class="slider-track" id="sliderTrack"></div>
             <div class="slider-dots" id="sliderDots"></div>
         </div>
 
-        <!-- CATEGORIES -->
         <h2 class="section-title-center">ফিচার্ড ক্যাটাগরি</h2>
         <div class="categories-wrapper">
             <div class="cat-item" onclick="filterCat('খেজুর')"><div class="cat-icon-wrap">🌴</div><div class="cat-name">খেজুর</div></div>
@@ -469,11 +400,9 @@
             <div class="cat-item" onclick="filterCat('all')"><div class="cat-icon-wrap">✨</div><div class="cat-name">সব পণ্য</div></div>
         </div>
 
-        <!-- TOP SELLING -->
         <h2 class="section-title-center">জনপ্রিয় পণ্য</h2>
         <div class="top-selling-list" id="topSellingList"></div>
 
-        <!-- ALL PRODUCTS + SORT -->
         <div class="filter-sort-bar">
             <div class="section-title-center" style="margin:0;">আমাদের সব পণ্য</div>
             <select class="sort-select" onchange="sortProducts(this.value)">
@@ -487,7 +416,6 @@
             <p style="grid-column:1/-1; text-align:center; color:#888; padding:30px;">লোড হচ্ছে...</p>
         </div>
 
-        <!-- BRANDS -->
         <div class="section-bar">
             <h3>আমাদের ব্র্যান্ডসমূহ</h3>
             <a href="#" class="see-all">সব দেখুন →</a>
@@ -498,7 +426,6 @@
             <div class="brand-box">🌰 Zivelle Nuts</div>
         </div>
 
-        <!-- COMBO -->
         <div class="combo-section">
             <div class="combo-header">
                 <div class="combo-title-box">
@@ -529,7 +456,6 @@
             </div>
         </div>
 
-        <!-- CUSTOMER REVIEWS (Dynamic + Submit Form) -->
         <div class="section-bar">
             <h3>কাস্টমার রিভিউ</h3>
         </div>
@@ -625,7 +551,7 @@
             <div id="orderFormView" style="display:none;">
                 <h3 style="margin-bottom:10px; color:var(--primary-orange);">ডেলিভারি তথ্য দিন</h3>
                 <input type="text" id="custName" class="form-input" placeholder="আপনার নাম *">
-                <input type="tel" id="custPhone" class="form-input" placeholder="মোবাইল নম্বর *">
+                <input type="tel" id="custPhone" class="form-input" placeholder="মোবাইল নম্বর *" oninput="saveIncompleteOrder()">
                 <textarea id="custAddress" class="form-input" rows="2" placeholder="সম্পূর্ণ ঠিকানা *"></textarea>
                 <label style="font-weight:bold; font-size:0.88rem;">ডেলিভারি এরিয়া *</label>
                 <select id="deliveryArea" class="form-input" onchange="updateOrderTotals()">
@@ -775,7 +701,7 @@
         function nextSlide() { if (banners.length <= 1) return; currentSlide = (currentSlide + 1) % banners.length; updateSlider(); }
         function resetSliderTimer() { clearInterval(slideInterval); if (banners.length > 1) slideInterval = setInterval(nextSlide, 3000); }
 
-        /* PRODUCTS, SORT, WISHLIST */
+        /* PRODUCTS & CART */
         let products = [], currentCategory = 'all', showingWishlist = false, sortMode = 'default';
         let cart = JSON.parse(localStorage.getItem('zivelle_cart') || '[]');
         let wishlist = JSON.parse(localStorage.getItem('zivelle_wishlist') || '[]');
@@ -959,6 +885,15 @@
             document.getElementById('orderFormView').style.display = 'none';
         }
 
+        /* ===== INCOMPLETE ORDER TRACKING ===== */
+        let incompleteSaved = false;
+        async function saveIncompleteOrder() {
+            const phone = document.getElementById('custPhone').value.trim();
+            if (!phone || phone.length < 6 || !cart.length || incompleteSaved) return;
+            incompleteSaved = true;
+            await supabaseClient.from('incomplete_orders').insert([{ phone, cart }]);
+        }
+
         function updateOrderTotals() {
             const subTotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
             let discount = 0;
@@ -989,6 +924,10 @@
                 subtotal: subTotal, delivery_charge: deliveryCharge, total, status: 'Pending'
             }]);
             if (error) { alert('অর্ডার সেভ করতে সমস্যা: ' + error.message); return; }
+
+            // Completed order হলে incomplete রেকর্ড মুছে ফেলুন
+            await supabaseClient.from('incomplete_orders').delete().eq('phone', phone);
+
             alert(`🎉 অর্ডার সফল হয়েছে!\nসর্বমোট: ৳${toBn(total)}\nধন্যবাদ ${name}!`);
             cart = [];
             saveCart();
@@ -1016,7 +955,7 @@
             `).join('');
         }
 
-        /* REVIEWS (LOCAL STORAGE) */
+        /* REVIEWS */
         function loadReviews() {
             const saved = JSON.parse(localStorage.getItem('zivelle_reviews') || '[]');
             const container = document.getElementById('reviewsContainer');
@@ -1084,10 +1023,8 @@
             });
         }
 
-        /* ===== SMART AI ASSISTANT (REAL ANSWERS FROM SUPABASE PRODUCTS) ===== */
-        function toggleAiChat() {
-            document.getElementById('aiChatWindow').classList.toggle('active');
-        }
+        /* AI ASSISTANT */
+        function toggleAiChat() { document.getElementById('aiChatWindow').classList.toggle('active'); }
 
         function appendAiMsg(text, sender) {
             const body = document.getElementById('aiChatBody');
@@ -1104,45 +1041,30 @@
             if (!q) return;
             appendAiMsg(q, 'user');
             input.value = '';
-
             const reply = await getAiReply(q);
             setTimeout(() => appendAiMsg(reply, 'bot'), 300);
         }
 
         async function getAiReply(query) {
             const q = query.toLowerCase();
-
-            // 1. Greeting
             if (q.includes('সালাম') || q.includes('হ্যালো') || q.includes('hi') || q.includes('hello') || q.includes('assalam')) {
                 return 'ওয়া আলাইকুমুস সালাম! Zivelle Foods-এ স্বাগতম। আপনি কী খুঁজছেন—খেজুর, মধু, নাকি ড্রাই ফ্রুটস?';
             }
-
-            // 2. Delivery charge
             if (q.includes('ডেলিভারি') || q.includes('delivery') || q.includes('চার্জ')) {
                 return '🚚 ডেলিভারি চার্জ:\n• ঢাকার ভেতরে: ৭০ টাকা\n• গাজীপুর/সাভার: ১০০ টাকা\n• ঢাকার বাইরে: ১২০ টাকা\n🎉 ১০০০ টাকার বেশি অর্ডারে ডেলিভারি ফ্রি!';
             }
-
-            // 3. Payment / Order process
             if (q.includes('পেমেন্ট') || q.includes('payment') || q.includes('ক্যাশ') || q.includes('অর্ডার কিভাবে')) {
-                return '💵 ক্যাশ অন ডেলিভারি এবং bKash/Nagad/কার্ড পেমেন্ট সুবিধা আছে। পণ্য কার্টে যোগ করে "এখনই কিনুন" চাপলেই নাম-মোবাইল-ঠিকানা দিয়ে অর্ডার করতে পারবেন।';
+                return '💵 ক্যাশ অন ডেলিভারি এবং bKash/Nagad/কার্ড পেমেন্ট সুবিধা আছে। পণ্য কার্টে যোগ করে "এখনই কিনুন" চাপলেই অর্ডার করতে পারবেন।';
             }
-
-            // 4. Hotline / Contact
             if (q.includes('নম্বর') || q.includes('ফোন') || q.includes('phone') || q.includes('contact') || q.includes('যোগাযোগ')) {
                 return '📞 আমাদের হটলাইন: 01560015111। যেকোনো সময় কল বা WhatsApp করতে পারেন।';
             }
-
-            // 5. Coupon / Discount
             if (q.includes('কুপন') || q.includes('coupon') || q.includes('ছাড়') || q.includes('discount')) {
                 return '🎁 প্রথম অর্ডারে ১০% ছাড় পেতে চেকআউটে কুপন কোড ব্যবহার করুন: ZIVELLE10';
             }
-
-            // 6. Track order
             if (q.includes('ট্র্যাক') || q.includes('track') || q.includes('অর্ডার কোথায়')) {
                 return '📦 উপরের ট্রাক আইকনে ক্লিক করে আপনার মোবাইল নম্বর দিন—সাথে সাথে অর্ডারের স্ট্যাটাস দেখতে পাবেন।';
             }
-
-            // 7. Product search / price query from real Supabase products
             if (products.length > 0) {
                 const matched = products.filter(p => {
                     const name = (p.name || '').toLowerCase();
@@ -1154,18 +1076,15 @@
                            (q.includes('গুড়') && cat.includes('গুড়')) ||
                            (q.includes('price') || q.includes('দাম') || q.includes('কত'));
                 });
-
                 if (matched.length > 0) {
                     const lines = matched.slice(0, 4).map(p => `• ${p.name} — ৳${toBn(p.price)} (${p.category})`).join('\n');
                     return `🔍 আপনার প্রশ্নের সাথে মিলে যাওয়া পণ্য:\n${lines}\n\nআরও দেখতে "আমাদের সব পণ্য" সেকশন দেখুন অথবা সরাসরি কার্টে যোগ করুন।`;
                 }
             }
-
-            // 8. Fallback
             return 'দুঃখিত, আমি ঠিক বুঝতে পারিনি। আপনি জিজ্ঞেস করতে পারেন:\n• "খেজুরের দাম কত?"\n• "ডেলিভারি চার্জ কত?"\n• "কুপন কোড কী?"\n• "যোগাযোগ নম্বর কী?"';
         }
 
-        /* POPUP OFFER (once per session) */
+        /* POPUP */
         if (!sessionStorage.getItem('zf_offer_shown')) {
             setTimeout(() => {
                 document.getElementById('offerPopup').classList.add('active');
@@ -1179,7 +1098,6 @@
         loadReviews();
         updateCartUI();
 
-        /* PWA SERVICE WORKER (optional) */
         if ('serviceWorker' in navigator) {
             navigator.serviceWorker.register('sw.js').catch(() => {});
         }
