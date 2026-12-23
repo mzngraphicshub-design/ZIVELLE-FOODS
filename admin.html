@@ -17,57 +17,30 @@
 
         /* LOGIN */
         .login-wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
-        .login-box {
-            background: var(--white); padding: 32px; border-radius: 16px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.08); width: 100%; max-width: 390px; text-align: center;
-        }
+        .login-box { background: var(--white); padding: 32px; border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.08); width: 100%; max-width: 390px; text-align: center; }
         .login-box h2 { color: var(--orange); margin-bottom: 6px; }
         .login-box p { color: var(--gray); font-size: 0.9rem; margin-bottom: 18px; }
-        .login-box input {
-            width: 100%; padding: 11px 14px; margin-bottom: 12px;
-            border: 1px solid var(--border); border-radius: 8px; font-size: 1rem;
-        }
-        .login-btn {
-            width: 100%; background: var(--orange); color: white; border: none;
-            padding: 12px; border-radius: 8px; font-weight: bold; cursor: pointer;
-        }
-        .bio-btn {
-            width: 100%; background: #1E293B; color: white; border: none;
-            padding: 12px; border-radius: 8px; font-weight: bold; cursor: pointer;
-            margin-top: 10px; display: none; align-items: center; justify-content: center; gap: 8px;
-            font-size: 0.95rem;
-        }
+        .login-box input { width: 100%; padding: 11px 14px; margin-bottom: 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 1rem; }
+        .login-btn { width: 100%; background: var(--orange); color: white; border: none; padding: 12px; border-radius: 8px; font-weight: bold; cursor: pointer; }
+        .bio-btn { width: 100%; background: #1E293B; color: white; border: none; padding: 12px; border-radius: 8px; font-weight: bold; cursor: pointer; margin-top: 10px; display: none; align-items: center; justify-content: center; gap: 8px; font-size: 0.95rem; }
         .bio-btn.visible { display: flex; }
         .error-msg { color: var(--red); font-size: 0.88rem; margin-top: 8px; }
 
         /* APP */
         .app { display: none; min-height: 100vh; }
-        .sidebar {
-            width: 235px; background: var(--white); border-right: 1px solid var(--border);
-            position: fixed; top: 0; left: 0; height: 100vh; overflow-y: auto; padding: 14px 10px; z-index: 200;
-        }
+        .sidebar { width: 235px; background: var(--white); border-right: 1px solid var(--border); position: fixed; top: 0; left: 0; height: 100vh; overflow-y: auto; padding: 14px 10px; z-index: 200; }
         .logo-area { display: flex; align-items: center; gap: 8px; padding: 4px 8px 12px; border-bottom: 1px solid var(--border); margin-bottom: 8px; }
         .logo-area h4 { color: var(--orange); font-size: 1rem; }
-        .search-menu {
-            width: 100%; padding: 7px 10px; border: 1px solid var(--border);
-            border-radius: 8px; font-size: 0.84rem; margin-bottom: 8px;
-        }
+        .search-menu { width: 100%; padding: 7px 10px; border: 1px solid var(--border); border-radius: 8px; font-size: 0.84rem; margin-bottom: 8px; }
         .nav-section { font-size: 0.7rem; color: #94A3B8; margin: 9px 8px 3px; text-transform: uppercase; }
-        .nav-item {
-            display: flex; align-items: center; gap: 9px; padding: 7px 9px;
-            border-radius: 8px; color: #475569; cursor: pointer; font-size: 0.86rem; margin-bottom: 2px;
-        }
+        .nav-item { display: flex; align-items: center; gap: 9px; padding: 7px 9px; border-radius: 8px; color: #475569; cursor: pointer; font-size: 0.86rem; margin-bottom: 2px; }
         .nav-item i { width: 16px; text-align: center; }
         .nav-item:hover { background: #F1F5F9; }
         .nav-item.active { background: var(--orange-light); color: var(--orange); font-weight: bold; }
         .nav-badge { margin-left: auto; background: #7C3AED; color: white; font-size: 0.6rem; padding: 1px 5px; border-radius: 4px; }
 
         .main { margin-left: 235px; flex: 1; }
-        .topbar {
-            background: var(--white); padding: 10px 18px; display: flex; justify-content: space-between;
-            align-items: center; border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 100;
-            flex-wrap: wrap; gap: 8px;
-        }
+        .topbar { background: var(--white); padding: 10px 18px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 100; flex-wrap: wrap; gap: 8px; }
         .topbar h2 { font-size: 1.05rem; display: flex; align-items: center; gap: 8px; }
         .top-right { display: flex; align-items: center; gap: 8px; font-size: 0.82rem; flex-wrap: wrap; }
         .lang-switch { display: flex; background: #F1F5F9; border-radius: 20px; padding: 3px; }
@@ -75,12 +48,7 @@
         .lang-switch button.active { background: var(--orange); color: white; }
         .admin-user { display: flex; align-items: center; gap: 6px; background: #F1F5F9; padding: 4px 9px; border-radius: 20px; }
         .admin-user span { width: 22px; height: 22px; background: var(--orange); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 0.75rem; }
-
-        .bio-setup-btn {
-            background: #1E293B; color: white; border: none; padding: 5px 10px;
-            border-radius: 8px; cursor: pointer; font-size: 0.78rem; font-weight: bold;
-            display: flex; align-items: center; gap: 5px;
-        }
+        .bio-setup-btn { background: #1E293B; color: white; border: none; padding: 5px 10px; border-radius: 8px; cursor: pointer; font-size: 0.78rem; font-weight: bold; display: flex; align-items: center; gap: 5px; }
         .bio-setup-btn.enabled { background: var(--green); }
 
         .content { padding: 16px 20px 50px; }
@@ -88,10 +56,7 @@
         .view.active { display: block; }
 
         .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(155px, 1fr)); gap: 10px; margin-bottom: 14px; }
-        .stat-card {
-            background: var(--white); border: 1px solid var(--border); border-radius: 12px; padding: 12px;
-            display: flex; align-items: center; gap: 9px;
-        }
+        .stat-card { background: var(--white); border: 1px solid var(--border); border-radius: 12px; padding: 12px; display: flex; align-items: center; gap: 9px; }
         .stat-icon { width: 36px; height: 36px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 0.95rem; }
         .stat-info span { font-size: 0.74rem; color: var(--gray); display: block; }
         .stat-info strong { font-size: 1.15rem; }
@@ -140,17 +105,10 @@
         .order-head select { width: auto; margin: 0; padding: 3px 8px; font-size: 0.78rem; }
 
         .gauge-box { text-align: center; padding: 12px; }
-        .gauge-circle {
-            width: 130px; height: 130px; border-radius: 50%; margin: 0 auto 10px;
-            background: conic-gradient(var(--green) 0%, #E2E8F0 0);
-            display: flex; align-items: center; justify-content: center;
-        }
+        .gauge-circle { width: 130px; height: 130px; border-radius: 50%; margin: 0 auto 10px; background: conic-gradient(var(--green) 0%, #E2E8F0 0); display: flex; align-items: center; justify-content: center; }
         .gauge-inner { width: 100px; height: 100px; background: white; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; }
 
-        .perm-grid {
-            display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 7px;
-            background: #F8FAFC; padding: 10px; border-radius: 10px; border: 1px solid var(--border); margin-bottom: 10px;
-        }
+        .perm-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 7px; background: #F8FAFC; padding: 10px; border-radius: 10px; border: 1px solid var(--border); margin-bottom: 10px; }
         .perm-item { display: flex; align-items: center; gap: 5px; font-size: 0.82rem; background: #fff; padding: 5px 7px; border-radius: 6px; border: 1px solid #eee; }
         .perm-item input[type=checkbox] { margin: 0; width: auto; }
 
@@ -202,6 +160,7 @@
 
             <div class="nav-section">Catalog</div>
             <div class="nav-item" data-perm="products" data-view="products" data-keys="products stock স্টক" onclick="showView('products', this)"><i class="fa-solid fa-box"></i> পণ্য ও স্টক</div>
+            <div class="nav-item" data-perm="categories" data-view="categories" data-keys="categories ক্যাটাগরি" onclick="showView('categories', this)"><i class="fa-solid fa-layer-group"></i> ক্যাটাগরি</div>
             <div class="nav-item" data-perm="banners" data-view="banners" data-keys="banner ব্যানার" onclick="showView('banners', this)"><i class="fa-solid fa-images"></i> ব্যানার</div>
             <div class="nav-item" data-perm="coupons" data-view="coupons" data-keys="coupon কুপন" onclick="showView('coupons', this)"><i class="fa-solid fa-tags"></i> কুপন</div>
 
@@ -338,10 +297,11 @@
                             <h3>➕ নতুন পণ্য</h3>
                             <label>নাম *</label><input type="text" id="prodName">
                             <label>ক্যাটাগরি *</label>
-                            <select id="prodCategory">
-                                <option value="খেজুর">খেজুর</option><option value="মধু">মধু</option>
-                                <option value="গুড়">গুড়</option><option value="বাদাম">বাদাম</option><option value="তেল">তেল ও ঘি</option>
-                            </select>
+                            <select id="prodCategory"></select>
+                            <div style="display:flex; gap:6px; margin-bottom:10px;">
+                                <input type="text" id="newCatQuick" placeholder="নতুন ক্যাটাগরি নাম" style="margin:0;">
+                                <button class="btn btn-sm btn-outline" onclick="quickAddCategory()">+ যোগ</button>
+                            </div>
                             <label>বিক্রয় মূল্য *</label><input type="number" id="prodPrice">
                             <label>কেনা দাম (লাভ হিসাবের জন্য)</label><input type="number" id="prodCost" placeholder="যেমন: 1000">
                             <label>আগের মূল্য</label><input type="number" id="prodOldPrice">
@@ -351,6 +311,26 @@
                             <button class="btn" style="width:100%;" onclick="addProduct()">পণ্য যোগ করুন</button>
                         </div>
                         <div class="panel"><h3>📋 পণ্য ও স্টক</h3><div id="prodList"></div></div>
+                    </div>
+                </div>
+
+                <!-- CATEGORIES -->
+                <div class="view" id="view-categories">
+                    <div class="two-col">
+                        <div class="panel">
+                            <h3>➕ নতুন ক্যাটাগরি যোগ করুন</h3>
+                            <label>ক্যাটাগরির নাম *</label>
+                            <input type="text" id="catName" placeholder="যেমন: বাদাম ও বীজ">
+                            <label>আইকন (ইমোজি)</label>
+                            <input type="text" id="catIcon" placeholder="🥜">
+                            <label>ক্রম (Sort Order)</label>
+                            <input type="number" id="catOrder" placeholder="10">
+                            <button class="btn" style="width:100%;" onclick="addCategory()">ক্যাটাগরি সেভ করুন</button>
+                        </div>
+                        <div class="panel">
+                            <h3>📋 ক্যাটাগরি তালিকা</h3>
+                            <div id="catList"></div>
+                        </div>
                     </div>
                 </div>
 
@@ -505,7 +485,7 @@
         const SUPABASE_ANON_KEY = 'sb_publishable_3OX-4BDlrRdG8w5a0JD9qA__8kAbCyt';
         const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-        const MODULES = ['dashboard','orders','aiChat','aiCalling','fraud','landing','products','banners','customers','incomplete','expenses','trash','coupons'];
+        const MODULES = ['dashboard','orders','aiChat','aiCalling','fraud','landing','products','categories','banners','customers','incomplete','expenses','trash','coupons'];
         const bnDigits = ['০','১','২','৩','৪','৫','৬','৭','৮','৯'];
         function toBn(n){ return Math.round(Number(n)||0).toString().replace(/\d/g, d => bnDigits[d]); }
         let currentLang = localStorage.getItem('zf_lang') || 'bn';
@@ -514,72 +494,50 @@
         let currentRole = 'admin';
         let currentPermissions = {};
         let settings = { delivery_dhaka:70, delivery_sub:100, delivery_out:120, telegram_bot_token:'', telegram_chat_id:'', phone:'01560015111' };
+        let categoriesCache = [];
 
-        /* ===== BIOMETRIC + AUTO SESSION FIX ===== */
+        /* BIOMETRIC */
         let bioCredId = localStorage.getItem('zf_bio_cred');
-
-        function b64ToBuf(b64) {
-            const bin = atob(b64.replace(/-/g,'+').replace(/_/g,'/'));
-            const arr = new Uint8Array(bin.length);
-            for (let i=0;i<bin.length;i++) arr[i] = bin.charCodeAt(i);
-            return arr.buffer;
-        }
-        function bufToB64(buf) {
-            return btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
-        }
+        function b64ToBuf(b64) { const bin = atob(b64.replace(/-/g,'+').replace(/_/g,'/')); const arr = new Uint8Array(bin.length); for (let i=0;i<bin.length;i++) arr[i] = bin.charCodeAt(i); return arr.buffer; }
+        function bufToB64(buf) { return btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); }
 
         if (bioCredId) document.getElementById('bioLoginBtn').classList.add('visible');
 
         async function biometricLogin() {
             if (!bioCredId || !window.PublicKeyCredential) { alert('বায়োমেট্রিক সাপোর্ট নেই'); return; }
             try {
-                const challenge = new Uint8Array(32);
-                crypto.getRandomValues(challenge);
+                const challenge = new Uint8Array(32); crypto.getRandomValues(challenge);
                 const assertion = await navigator.credentials.get({
-                    publicKey: {
-                        challenge,
-                        allowCredentials: [{ id: b64ToBuf(bioCredId), type: 'public-key' }],
-                        userVerification: 'required',
-                        timeout: 60000
-                    }
+                    publicKey: { challenge, allowCredentials: [{ id: b64ToBuf(bioCredId), type: 'public-key' }], userVerification: 'required', timeout: 60000 }
                 });
                 if (assertion) {
                     const savedEmail = localStorage.getItem('zf_bio_email');
                     const savedPass = localStorage.getItem('zf_bio_pass');
                     if (savedEmail && savedPass) {
                         const { data, error } = await supabaseClient.auth.signInWithPassword({ email: savedEmail, password: savedPass });
-                        if (error) {
-                            document.getElementById('loginError').innerText = 'সেশন মেয়াদোত্তীর্ণ। আবার পাসওয়ার্ড দিয়ে লগইন করুন।';
-                            return;
-                        }
+                        if (error) { document.getElementById('loginError').innerText = 'সেশন মেয়াদোত্তীর্ণ। আবার পাসওয়ার্ড দিন।'; return; }
                         await initRole(data.session);
                     } else {
-                        document.getElementById('loginError').innerText = 'আগে একবার পাসওয়ার্ড দিয়ে লগইন করে বায়োমেট্রিক চালু করুন।';
+                        document.getElementById('loginError').innerText = 'আগে পাসওয়ার্ড দিয়ে লগইন করে বায়োমেট্রিক চালু করুন।';
                     }
                 }
-            } catch (e) {
-                document.getElementById('loginError').innerText = 'বায়োমেট্রিক ব্যর্থ: ' + e.message;
-            }
+            } catch (e) { document.getElementById('loginError').innerText = 'বায়োমেট্রিক ব্যর্থ: ' + e.message; }
         }
 
         async function enableBiometric() {
-            if (!window.PublicKeyCredential) { alert('এই ডিভাইস/ব্রাউজারে বায়োমেট্রিক সাপোর্ট নেই।'); return; }
+            if (!window.PublicKeyCredential) { alert('বায়োমেট্রিক সাপোর্ট নেই।'); return; }
             const email = document.getElementById('adminEmailLabel').innerText.trim();
-            const pass = prompt('নিরাপত্তার জন্য বর্তমান পাসওয়ার্ডটি দিন (শুধু একবার সেভ হবে):');
+            const pass = prompt('নিরাপত্তার জন্য বর্তমান পাসওয়ার্ডটি দিন:');
             if (!pass) { alert('পাসওয়ার্ড ছাড়া চালু করা যাবে না।'); return; }
             try {
-                const challenge = new Uint8Array(32);
-                crypto.getRandomValues(challenge);
-                const userId = new Uint8Array(16);
-                crypto.getRandomValues(userId);
+                const challenge = new Uint8Array(32); crypto.getRandomValues(challenge);
+                const userId = new Uint8Array(16); crypto.getRandomValues(userId);
                 const cred = await navigator.credentials.create({
                     publicKey: {
-                        challenge,
-                        rp: { name: 'Zivelle Foods Admin' },
+                        challenge, rp: { name: 'Zivelle Foods Admin' },
                         user: { id: userId, name: email, displayName: 'Admin' },
                         pubKeyCredParams: [{ type: 'public-key', alg: -7 }, { type: 'public-key', alg: -257 }],
-                        authenticatorSelection: { authenticatorAttachment: 'platform', userVerification: 'required' },
-                        timeout: 60000
+                        authenticatorSelection: { authenticatorAttachment: 'platform', userVerification: 'required' }, timeout: 60000
                     }
                 });
                 if (cred) {
@@ -593,16 +551,11 @@
                     document.getElementById('bioSetupBtn').innerHTML = '<i class="fa-solid fa-check"></i> বায়োমেট্রিক চালু';
                     alert('✅ বায়োমেট্রিক লগইন চালু হয়েছে!');
                 }
-            } catch (e) {
-                alert('বায়োমেট্রিক চালু করা যায়নি: ' + e.message);
-            }
+            } catch (e) { alert('বায়োমেট্রিক চালু করা যায়নি: ' + e.message); }
         }
 
-        /* ===== AUTH ===== */
-        async function checkAuth() {
-            const { data: { session } } = await supabaseClient.auth.getSession();
-            if (session) await initRole(session);
-        }
+        /* AUTH */
+        async function checkAuth() { const { data: { session } } = await supabaseClient.auth.getSession(); if (session) await initRole(session); }
         checkAuth();
 
         async function login() {
@@ -618,16 +571,13 @@
             const email = session.user.email;
             document.getElementById('adminEmailLabel').innerText = email;
             document.getElementById('userAvatar').innerText = email[0].toUpperCase();
-
             const { data: modRows } = await supabaseClient.from('moderators').select('*').eq('email', email).limit(1);
             if (modRows && modRows.length > 0) {
-                currentRole = 'moderator';
-                currentPermissions = modRows[0].permissions || {};
+                currentRole = 'moderator'; currentPermissions = modRows[0].permissions || {};
                 document.getElementById('roleBadge').innerText = 'MODERATOR';
                 document.getElementById('roleBadge').className = 'badge badge-Confirmed';
             } else {
-                currentRole = 'admin';
-                currentPermissions = {};
+                currentRole = 'admin'; currentPermissions = {};
                 document.getElementById('roleBadge').innerText = 'ADMIN';
                 document.getElementById('roleBadge').className = 'badge badge-Delivered';
             }
@@ -640,15 +590,11 @@
             document.getElementById('loginScreen').style.display = 'none';
             document.getElementById('appPanel').style.display = 'block';
             applyPermissionsToUI();
-            loadSettings().then(loadAll);
+            loadSettings().then(() => { loadCategories().then(loadAll); });
             if (currentRole === 'admin') {
-                renderPermGrid();
-                loadModerators();
+                renderPermGrid(); loadModerators();
                 document.getElementById('bioSetupBtn').style.display = 'flex';
-                if (bioCredId) {
-                    document.getElementById('bioSetupBtn').classList.add('enabled');
-                    document.getElementById('bioSetupBtn').innerHTML = '<i class="fa-solid fa-check"></i> বায়োমেট্রিক চালু';
-                }
+                if (bioCredId) { document.getElementById('bioSetupBtn').classList.add('enabled'); document.getElementById('bioSetupBtn').innerHTML = '<i class="fa-solid fa-check"></i> বায়োমেট্রিক চালু'; }
             } else {
                 document.getElementById('navModerators').style.display = 'none';
                 document.getElementById('bioSetupBtn').style.display = 'none';
@@ -659,33 +605,24 @@
             document.querySelectorAll('.nav-item').forEach(item => {
                 const permKey = item.getAttribute('data-perm');
                 if (!permKey || permKey === 'dashboard' || permKey === 'moderators') return;
-                if (currentRole === 'moderator') {
-                    const p = currentPermissions[permKey];
-                    item.style.display = (!p || !p.view) ? 'none' : 'flex';
-                }
+                if (currentRole === 'moderator') { const p = currentPermissions[permKey]; item.style.display = (!p || !p.view) ? 'none' : 'flex'; }
             });
         }
 
-        function canEdit(moduleName) {
-            if (currentRole === 'admin') return true;
-            return !!(currentPermissions[moduleName] && currentPermissions[moduleName].edit);
-        }
+        function canEdit(moduleName) { if (currentRole === 'admin') return true; return !!(currentPermissions[moduleName] && currentPermissions[moduleName].edit); }
 
         let currentView = 'dashboard';
         const viewTitles = {
-            dashboard: 'ড্যাশবোর্ড', orders: 'অর্ডারসমূহ', aiChat: 'AI Chat', aiCalling: 'AI Calling',
-            fraud: 'ফ্রড চেক', landing: 'ল্যান্ডিং পেজ', products: 'পণ্য ও স্টক', banners: 'ব্যানার',
-            customers: 'কাস্টমার', incomplete: 'ইনকমপ্লিট', expenses: 'খরচ ও লাভ', trash: 'ট্র্যাশ',
-            coupons: 'কুপন', moderators: 'স্টাফ', settings: 'সেটিংস', guide: 'গাইড'
+            dashboard:'ড্যাশবোর্ড', orders:'অর্ডারসমূহ', aiChat:'AI Chat', aiCalling:'AI Calling',
+            fraud:'ফ্রড চেক', landing:'ল্যান্ডিং পেজ', products:'পণ্য ও স্টক', categories:'ক্যাটাগরি',
+            banners:'ব্যানার', customers:'কাস্টমার', incomplete:'ইনকমপ্লিট', expenses:'খরচ ও লাভ',
+            trash:'ট্র্যাশ', coupons:'কুপন', moderators:'স্টাফ', settings:'সেটিংস', guide:'গাইড'
         };
 
         function showView(viewId, el) {
             if (currentRole === 'moderator' && viewId === 'moderators') { alert('শুধু অ্যাডমিন দেখতে পারবেন!'); return; }
             if (currentRole === 'moderator' && ['expenses','trash'].includes(viewId)) { alert('মডারেটর লাভ-লস ও ট্র্যাশ দেখতে পারবে না!'); return; }
-            if (currentRole === 'moderator' && !['dashboard','moderators'].includes(viewId)) {
-                const p = currentPermissions[viewId];
-                if (!p || !p.view) { alert('❌ এই মডিউলে অ্যাক্সেস নেই!'); return; }
-            }
+            if (currentRole === 'moderator' && !['dashboard','moderators'].includes(viewId)) { const p = currentPermissions[viewId]; if (!p || !p.view) { alert('❌ অ্যাক্সেস নেই!'); return; } }
             currentView = viewId;
             document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
             document.getElementById('view-' + viewId).classList.add('active');
@@ -695,6 +632,7 @@
             document.getElementById('sidebar').classList.remove('open');
 
             if (viewId === 'banners') loadBanners();
+            if (viewId === 'categories') loadCategories().then(renderCategoryList);
             if (viewId === 'coupons') loadCoupons();
             if (viewId === 'incomplete') loadIncomplete();
             if (viewId === 'expenses') loadExpenses();
@@ -712,14 +650,81 @@
         }
 
         function setLang(lang) {
-            currentLang = lang;
-            localStorage.setItem('zf_lang', lang);
+            currentLang = lang; localStorage.setItem('zf_lang', lang);
             document.getElementById('langEn').classList.toggle('active', lang === 'en');
             document.getElementById('langBn').classList.toggle('active', lang === 'bn');
             document.getElementById('langBl').classList.toggle('active', lang === 'bl');
             loadOrders();
         }
 
+        /* ===== CATEGORIES SYSTEM ===== */
+        async function loadCategories() {
+            const { data, error } = await supabaseClient.from('categories').select('*').order('sort_order', { ascending: true });
+            if (!error && data) categoriesCache = data;
+            else {
+                // Fallback যদি categories টেবিল না থাকে
+                categoriesCache = [
+                    { id: 1, name: 'খেজুর', icon: '🌴' },
+                    { id: 2, name: 'মধু', icon: '🍯' },
+                    { id: 3, name: 'গুড়', icon: '🧆' },
+                    { id: 4, name: 'বাদাম ও বীজ', icon: '🥜' },
+                    { id: 5, name: 'তেল ও ঘি', icon: '🫗' }
+                ];
+            }
+            populateCategoryDropdown();
+            renderCategoryList();
+        }
+
+        function populateCategoryDropdown() {
+            const sel = document.getElementById('prodCategory');
+            if (!sel) return;
+            sel.innerHTML = categoriesCache.map(c => `<option value="${c.name}">${c.name}</option>`).join('');
+        }
+
+        function renderCategoryList() {
+            const box = document.getElementById('catList');
+            if (!box) return;
+            if (!categoriesCache.length) { box.innerHTML = '<p style="color:gray;">কোনো ক্যাটাগরি নেই।</p>'; return; }
+            box.innerHTML = categoriesCache.map(c => `
+                <div style="display:flex; justify-content:space-between; align-items:center; padding:8px; border:1px solid #eee; border-radius:8px; margin-bottom:6px;">
+                    <div><span style="font-size:1.2rem; margin-right:6px;">${c.icon || '📦'}</span> <strong>${c.name}</strong></div>
+                    <button class="btn btn-sm btn-danger" onclick="deleteCategory(${c.id})">মুছুন</button>
+                </div>
+            `).join('');
+        }
+
+        async function addCategory() {
+            const name = document.getElementById('catName').value.trim();
+            const icon = document.getElementById('catIcon').value.trim() || '📦';
+            const sort_order = Number(document.getElementById('catOrder').value) || 10;
+            if (!name) { alert('ক্যাটাগরির নাম দিন!'); return; }
+            const { error } = await supabaseClient.from('categories').insert([{ name, icon, sort_order }]);
+            if (error) { alert('ক্যাটাগরি সেভে সমস্যা: ' + error.message); return; }
+            alert('✅ ক্যাটাগরি যোগ হয়েছে!');
+            document.getElementById('catName').value = '';
+            document.getElementById('catIcon').value = '';
+            document.getElementById('catOrder').value = '';
+            await loadCategories();
+        }
+
+        async function quickAddCategory() {
+            const name = document.getElementById('newCatQuick').value.trim();
+            if (!name) { alert('নতুন ক্যাটাগরির নাম লিখুন!'); return; }
+            const { error } = await supabaseClient.from('categories').insert([{ name, icon: '📦', sort_order: 20 }]);
+            if (error) { alert('সমস্যা: ' + error.message); return; }
+            document.getElementById('newCatQuick').value = '';
+            await loadCategories();
+            document.getElementById('prodCategory').value = name;
+            alert('✅ নতুন ক্যাটাগরি যোগ হয়ে ড্রপডাউনে সিলেক্ট হয়েছে!');
+        }
+
+        async function deleteCategory(id) {
+            if (!confirm('ক্যাটাগরি মুছে ফেলবেন? এই ক্যাটাগরির পণ্যগুলো থাকবে তবে ফিল্টার থেকে মুছে যাবে।')) return;
+            await supabaseClient.from('categories').delete().eq('id', id);
+            await loadCategories();
+        }
+
+        /* SETTINGS */
         async function loadSettings() {
             const { data } = await supabaseClient.from('settings').select('*').eq('id', 1).single();
             if (data) settings = data;
@@ -737,8 +742,7 @@
         }
         async function saveSettings() {
             const payload = {
-                id: 1,
-                phone: document.getElementById('setPhone').value.trim(),
+                id: 1, phone: document.getElementById('setPhone').value.trim(),
                 delivery_dhaka: Number(document.getElementById('setDelDhaka').value),
                 delivery_sub: Number(document.getElementById('setDelSub').value),
                 delivery_out: Number(document.getElementById('setDelOut').value),
@@ -750,22 +754,15 @@
             };
             const { error } = await supabaseClient.from('settings').upsert(payload);
             if (error) { alert(error.message); return; }
-            settings = payload;
-            alert('✅ সেটিংস সেভ হয়েছে!');
+            settings = payload; alert('✅ সেটিংস সেভ হয়েছে!');
         }
 
         async function sendTelegramAlert(order) {
-            const token = settings.telegram_bot_token;
-            const chatId = settings.telegram_chat_id;
+            const token = settings.telegram_bot_token, chatId = settings.telegram_chat_id;
             if (!token || !chatId) return;
             const itemsText = Array.isArray(order.items) ? order.items.map(i => `${i.name} × ${i.qty}`).join(', ') : (order.items_text || '');
             const msg = `🛒 নতুন অর্ডার #ZF${order.id}\n👤 ${order.customer_name}\n📞 ${order.phone}\n📍 ${order.address}\n📦 ${itemsText}\n💰 মোট: ৳${order.total}`;
-            try {
-                await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
-                    method: 'POST', headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ chat_id: chatId, text: msg })
-                });
-            } catch (e) { console.log('Telegram err', e); }
+            try { await fetch(`https://api.telegram.org/bot${token}/sendMessage`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ chat_id: chatId, text: msg }) }); } catch (e) {}
         }
 
         let ordersData = [], productsData = [];
@@ -783,16 +780,12 @@
             });
             const monthSales = monthOrders.reduce((s,o) => s + Number(o.total || 0), 0);
             const monthCost = monthOrders.reduce((s,o) => s + Number(o.cost_price || 0) + Number(o.courier_cost || settings.courier_cost || 60) + Number(o.packaging_cost || settings.packaging_cost || 10) + Number(o.cod_charge || settings.cod_charge || 15), 0);
-            const monthProfit = monthSales - monthCost;
-            const pending = ordersData.filter(o => !o.status || o.status === 'Pending').length;
-
             document.getElementById('stMonthSales').innerText = '৳' + fmtNum(monthSales);
-            document.getElementById('stMonthProfit').innerText = '৳' + fmtNum(monthProfit);
-            document.getElementById('stPending').innerText = fmtNum(pending);
+            document.getElementById('stMonthProfit').innerText = '৳' + fmtNum(monthSales - monthCost);
+            document.getElementById('stPending').innerText = fmtNum(ordersData.filter(o => !o.status || o.status === 'Pending').length);
 
             renderChart(); renderRecentCalls(); renderFullOrders(); renderCallingQueue();
-            renderCustomers(); renderChatList(); renderFraudChecker(); renderLandingPages();
-            renderLowStock(); renderTrash();
+            renderCustomers(); renderChatList(); renderFraudChecker(); renderLandingPages(); renderLowStock(); renderTrash();
         }
 
         function renderChart() {
@@ -811,22 +804,15 @@
             box.innerHTML = days.map(d => `<div class="bar-col"><div class="bar"><div class="bar-fill" style="height:${Math.round(d.total/max*100)}%;"></div></div>${d.label}</div>`).join('');
         }
 
-        function statusBadge(s) {
-            const st = s || 'Pending';
-            return `<span class="badge badge-${st.split(' ')[0]}">${st}</span>`;
-        }
+        function statusBadge(s) { const st = s || 'Pending'; return `<span class="badge badge-${st.split(' ')[0]}">${st}</span>`; }
 
         function renderRecentCalls() {
             const body = document.getElementById('recentCallsBody');
             if (!ordersData.length) { body.innerHTML = `<tr><td colspan="5" style="text-align:center;">কোনো অর্ডার নেই।</td></tr>`; return; }
             body.innerHTML = ordersData.slice(0, 6).map(o => `
-                <tr>
-                    <td><strong>#ZF${o.id}</strong></td>
-                    <td>${o.customer_name}<br><span style="font-size:0.76rem;color:gray;">${o.phone}</span></td>
-                    <td>${statusBadge(o.status)}</td>
-                    <td>৳${fmtNum(o.total)}</td>
-                    <td><button class="btn btn-sm btn-outline" onclick="openOrderDetail(${o.id})">বিস্তারিত</button></td>
-                </tr>
+                <tr><td><strong>#ZF${o.id}</strong></td><td>${o.customer_name}<br><span style="font-size:0.76rem;color:gray;">${o.phone}</span></td>
+                <td>${statusBadge(o.status)}</td><td>৳${fmtNum(o.total)}</td>
+                <td><button class="btn btn-sm btn-outline" onclick="openOrderDetail(${o.id})">বিস্তারিত</button></td></tr>
             `).join('');
         }
 
@@ -846,11 +832,8 @@
                 const st = o.status || 'Pending';
                 return `
                 <div class="order-item-card">
-                    <div class="order-head">
-                        <strong>#ZF${o.id} - ${o.customer_name}</strong>
-                        ${editAllowed ? `<select onchange="updateOrderStatus(${o.id}, this.value)">
-                            ${['Pending','Confirmed','Ready to ship','Hold','Shipped','Delivered','Cancelled','Returned'].map(s => `<option value="${s}" ${st===s?'selected':''}>${s}</option>`).join('')}
-                        </select>` : statusBadge(st)}
+                    <div class="order-head"><strong>#ZF${o.id} - ${o.customer_name}</strong>
+                        ${editAllowed ? `<select onchange="updateOrderStatus(${o.id}, this.value)">${['Pending','Confirmed','Ready to ship','Hold','Shipped','Delivered','Cancelled','Returned'].map(s => `<option value="${s}" ${st===s?'selected':''}>${s}</option>`).join('')}</select>` : statusBadge(st)}
                     </div>
                     <p style="font-size:0.85rem; color:#555;">📞 ${o.phone} | 📍 ${o.address}</p>
                     <p style="font-size:0.85rem;"><strong>মোট: ৳${fmtNum(o.total)}</strong> | ডেলিভারি: ৳${fmtNum(o.delivery_charge||0)}</p>
@@ -902,19 +885,13 @@
             document.getElementById('historyModal').classList.add('active');
         }
 
-        async function saveOrderNote(id) {
-            const note = document.getElementById('orderNoteInput').value;
-            await supabaseClient.from('orders').update({ note }).eq('id', id);
-            alert('✅ নোট সেভ হয়েছে!'); loadOrders();
-        }
+        async function saveOrderNote(id) { await supabaseClient.from('orders').update({ note: document.getElementById('orderNoteInput').value }).eq('id', id); alert('✅ নোট সেভ হয়েছে!'); loadOrders(); }
 
         async function printInvoice(id) {
-            const o = ordersData.find(x => x.id === id);
-            if (!o) return;
+            const o = ordersData.find(x => x.id === id); if (!o) return;
             const win = window.open('', '_blank');
             win.document.write(`<html><head><title>Invoice #ZF${o.id}</title></head><body style="font-family:sans-serif; padding:20px;">
-                <h2>Zivelle Foods</h2><p>ইনভয়েস #ZF${o.id}</p>
-                <p><strong>${o.customer_name}</strong><br>${o.phone}<br>${o.address}</p><hr>
+                <h2>Zivelle Foods</h2><p>ইনভয়েস #ZF${o.id}</p><p><strong>${o.customer_name}</strong><br>${o.phone}<br>${o.address}</p><hr>
                 <p>${Array.isArray(o.items) ? o.items.map(i => `${i.name} × ${i.qty}`).join('<br>') : ''}</p><hr>
                 <h3>মোট: ৳${o.total}</h3><script>window.print();<\/script></body></html>`);
             win.document.close();
@@ -927,18 +904,11 @@
             await loadOrders();
         }
 
-        async function deleteOrder(id) {
-            if (!confirm('ট্র্যাশে পাঠাবেন?')) return;
-            await supabaseClient.from('orders').update({ deleted_at: new Date().toISOString() }).eq('id', id);
-            loadOrders();
-        }
+        async function deleteOrder(id) { if (!confirm('ট্র্যাশে পাঠাবেন?')) return; await supabaseClient.from('orders').update({ deleted_at: new Date().toISOString() }).eq('id', id); loadOrders(); }
 
         function downloadOrdersCSV() {
             const rows = [['Order ID','Name','Phone','Address','Status','Total','Items']];
-            ordersData.forEach(o => {
-                rows.push(['#ZF'+o.id, o.customer_name, o.phone, o.address, o.status||'Pending', o.total,
-                    Array.isArray(o.items) ? o.items.map(i => `${i.name} x${i.qty}`).join('; ') : (o.items_text||'')]);
-            });
+            ordersData.forEach(o => rows.push(['#ZF'+o.id, o.customer_name, o.phone, o.address, o.status||'Pending', o.total, Array.isArray(o.items) ? o.items.map(i => `${i.name} x${i.qty}`).join('; ') : (o.items_text||'')]));
             const csv = rows.map(r => r.map(c => `"${String(c||'').replace(/"/g,'""')}"`).join(',')).join('\n');
             const blob = new Blob(["\uFEFF"+csv], { type: 'text/csv;charset=utf-8;' });
             const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'zivelle_orders.csv'; a.click();
@@ -946,22 +916,14 @@
 
         function openManualOrderModal() { document.getElementById('manualOrderModal').classList.add('active'); }
         async function saveManualOrder() {
-            const name = document.getElementById('moName').value.trim();
-            const phone = document.getElementById('moPhone').value.trim();
-            const address = document.getElementById('moAddress').value.trim();
-            const itemsText = document.getElementById('moItems').value.trim();
+            const name = document.getElementById('moName').value.trim(), phone = document.getElementById('moPhone').value.trim();
+            const address = document.getElementById('moAddress').value.trim(), itemsText = document.getElementById('moItems').value.trim();
             const total = Number(document.getElementById('moTotal').value);
             if (!name || !phone || !total) { alert('সব তথ্য দিন!'); return; }
-            const { data, error } = await supabaseClient.from('orders').insert([{
-                customer_name: name, phone, address,
-                items: [{ name: itemsText, qty: 1, price: total }],
-                total, status: 'Pending', source: 'manual'
-            }]).select();
+            const { data, error } = await supabaseClient.from('orders').insert([{ customer_name:name, phone, address, items:[{ name:itemsText, qty:1, price:total }], total, status:'Pending', source:'manual' }]).select();
             if (error) { alert(error.message); return; }
             if (data && data[0]) sendTelegramAlert(data[0]);
-            alert('✅ অর্ডার যোগ হয়েছে!');
-            document.getElementById('manualOrderModal').classList.remove('active');
-            loadOrders();
+            alert('✅ অর্ডার যোগ হয়েছে!'); document.getElementById('manualOrderModal').classList.remove('active'); loadOrders();
         }
 
         function renderFraudChecker() {
@@ -978,17 +940,12 @@
             document.getElementById('fraudTotal').innerText = fmtNum(total);
             document.getElementById('fraudSuccess').innerText = `${fmtNum(successCount)} / ${fmtNum(cancelled)}`;
             document.getElementById('fraudDaily').innerText = `${fmtNum(total)}/৫০`;
-
-            document.getElementById('fraudTableBody').innerHTML = total === 0
-                ? `<tr><td colspan="5" style="text-align:center; color:#888;">ডেটা নেই</td></tr>`
-                : `
-                    <tr><td>Pending</td><td>${fmtNum(pending)}</td><td>0</td><td>0</td><td>—</td></tr>
-                    <tr><td>Confirmed</td><td>${fmtNum(confirmed)}</td><td style="color:green;">${fmtNum(confirmed)}</td><td>0</td><td>${total?Math.round(confirmed/total*100):0}%</td></tr>
-                    <tr><td>Delivered</td><td>${fmtNum(delivered)}</td><td style="color:green;">${fmtNum(delivered)}</td><td>0</td><td>${total?Math.round(delivered/total*100):0}%</td></tr>
-                    <tr><td>Cancelled/Returned</td><td>${fmtNum(cancelled)}</td><td>0</td><td style="color:red;">${fmtNum(cancelled)}</td><td>0%</td></tr>
-                    <tr><td><strong>Total</strong></td><td><strong>${fmtNum(total)}</strong></td><td style="color:green;">${fmtNum(successCount)}</td><td style="color:red;">${fmtNum(cancelled)}</td><td><strong>${fmtNum(rate)}%</strong></td></tr>
-                `;
-
+            document.getElementById('fraudTableBody').innerHTML = total === 0 ? `<tr><td colspan="5" style="text-align:center;">ডেটা নেই</td></tr>` : `
+                <tr><td>Pending</td><td>${fmtNum(pending)}</td><td>0</td><td>0</td><td>—</td></tr>
+                <tr><td>Confirmed</td><td>${fmtNum(confirmed)}</td><td style="color:green;">${fmtNum(confirmed)}</td><td>0</td><td>${total?Math.round(confirmed/total*100):0}%</td></tr>
+                <tr><td>Delivered</td><td>${fmtNum(delivered)}</td><td style="color:green;">${fmtNum(delivered)}</td><td>0</td><td>${total?Math.round(delivered/total*100):0}%</td></tr>
+                <tr><td>Cancelled/Returned</td><td>${fmtNum(cancelled)}</td><td>0</td><td style="color:red;">${fmtNum(cancelled)}</td><td>0%</td></tr>
+                <tr><td><strong>Total</strong></td><td><strong>${fmtNum(total)}</strong></td><td style="color:green;">${fmtNum(successCount)}</td><td style="color:red;">${fmtNum(cancelled)}</td><td><strong>${fmtNum(rate)}%</strong></td></tr>`;
             const gauge = document.getElementById('fraudGauge');
             gauge.style.background = `conic-gradient(var(--green) ${rate}%, #E2E8F0 0)`;
             document.getElementById('gaugePercent').innerText = fmtNum(rate) + '%';
@@ -1011,26 +968,21 @@
 
         async function bookCourier(orderId) {
             const key = settings.steadfast_api_key, secret = settings.steadfast_secret_key;
-            if (!key || !secret) { alert('সেটিংসে Steadfast API Key ও Secret Key দিন।'); return; }
-            const o = ordersData.find(x => x.id === orderId);
-            if (!o) return;
+            if (!key || !secret) { alert('সেটিংসে Steadfast API Key দিন।'); return; }
+            const o = ordersData.find(x => x.id === orderId); if (!o) return;
             try {
                 const res = await fetch('https://portal.packzy.com/api/v1/create_order', {
                     method: 'POST', headers: { 'Content-Type': 'application/json', 'Api-Key': key, 'Secret-Key': secret },
-                    body: JSON.stringify({ invoice: 'ZF' + o.id, recipient_name: o.customer_name, recipient_phone: o.phone, recipient_address: o.address, cod_amount: o.total, note: o.note || '' })
+                    body: JSON.stringify({ invoice:'ZF'+o.id, recipient_name:o.customer_name, recipient_phone:o.phone, recipient_address:o.address, cod_amount:o.total, note:o.note||'' })
                 });
                 const data = await res.json();
-                if (data.consignment) {
-                    await supabaseClient.from('orders').update({ courier_name: 'Steadfast', tracking_code: data.consignment.id, status: 'Shipped' }).eq('id', orderId);
-                    alert('✅ Steadfast-এ বুকিং হয়েছে! Tracking: ' + data.consignment.tracking_code);
-                    loadOrders();
-                } else alert('বুকিং ব্যর্থ: ' + (data.message || JSON.stringify(data)));
+                if (data.consignment) { await supabaseClient.from('orders').update({ courier_name:'Steadfast', tracking_code:data.consignment.id, status:'Shipped' }).eq('id', orderId); alert('✅ বুকিং হয়েছে!'); loadOrders(); }
+                else alert('ব্যর্থ: ' + (data.message || JSON.stringify(data)));
             } catch (e) { alert('নেটওয়ার্ক সমস্যা: ' + e.message); }
         }
 
         function renderLandingPages() {
-            const tbody = document.getElementById('landingTableBody');
-            if (!tbody) return;
+            const tbody = document.getElementById('landingTableBody'); if (!tbody) return;
             if (!productsData.length) { tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:#888;">প্রোডাক্ট নেই।</td></tr>`; return; }
             tbody.innerHTML = productsData.map((p, idx) => {
                 const slug = '/offer/' + encodeURIComponent((p.name||'').toLowerCase().replace(/\s+/g,'-'));
@@ -1040,38 +992,29 @@
         }
 
         function renderChatList() {
-            const box = document.getElementById('chatListBox');
-            if (!box) return;
+            const box = document.getElementById('chatListBox'); if (!box) return;
             const seen = new Set(), unique = [];
             ordersData.forEach(o => { if (!seen.has(o.phone)) { seen.add(o.phone); unique.push(o); } });
-            box.innerHTML = unique.map(o => `
-                <div style="display:flex; gap:8px; padding:8px; border-bottom:1px solid #eee;">
-                    <div style="width:34px;height:34px;border-radius:50%;background:#E2E8F0;display:flex;align-items:center;justify-content:center;">${(o.customer_name||'C')[0]}</div>
-                    <div><strong>${o.customer_name}</strong><br><span style="font-size:0.78rem;color:gray;">${o.phone}</span></div>
-                </div>
-            `).join('');
+            box.innerHTML = unique.map(o => `<div style="display:flex; gap:8px; padding:8px; border-bottom:1px solid #eee;"><div style="width:34px;height:34px;border-radius:50%;background:#E2E8F0;display:flex;align-items:center;justify-content:center;">${(o.customer_name||'C')[0]}</div><div><strong>${o.customer_name}</strong><br><span style="font-size:0.78rem;color:gray;">${o.phone}</span></div></div>`).join('');
         }
 
         async function loadProducts() {
             const { data, error } = await supabaseClient.from('products').select('*').order('id', { ascending: false });
             if (error) return;
             productsData = data || [];
-            const box = document.getElementById('prodList');
-            if (!box) return;
+            const box = document.getElementById('prodList'); if (!box) return;
             const editAllowed = canEdit('products');
             document.getElementById('addProdPanel').style.display = editAllowed ? 'block' : 'none';
             if (!productsData.length) { box.innerHTML = '<p style="color:gray;">কোনো পণ্য নেই।</p>'; renderLowStock(); return; }
             box.innerHTML = productsData.map(p => {
                 const cost = Number(p.cost_price || 0), sell = Number(p.price || 0);
-                const profit = sell - cost;
-                const margin = sell ? Math.round((profit/sell)*100) : 0;
+                const profit = sell - cost; const margin = sell ? Math.round((profit/sell)*100) : 0;
                 return `
                 <div style="display:flex; align-items:center; gap:8px; padding:8px; border:1px solid #eee; border-radius:8px; margin-bottom:7px;">
                     <div style="width:44px;height:44px;border-radius:6px;overflow:hidden;background:#f5f5f5;display:flex;align-items:center;justify-content:center;">
                         ${p.image_url ? `<img src="${p.image_url}" style="width:100%;height:100%;object-fit:cover;">` : '📦'}
                     </div>
-                    <div style="flex:1;">
-                        <strong>${p.name}</strong><br>
+                    <div style="flex:1;"><strong>${p.name}</strong><br>
                         <span style="font-size:0.78rem;color:gray;">${p.category} | বিক্রয় ৳${fmtNum(sell)} | স্টক: ${fmtNum(p.stock||0)} | লাভ ৳${fmtNum(profit)} (${margin}%)</span>
                     </div>
                     ${editAllowed ? `<button class="btn btn-sm btn-danger" onclick="deleteProduct(${p.id})">মুছুন</button>` : ''}
@@ -1083,11 +1026,8 @@
         function renderLowStock() {
             const low = productsData.filter(p => Number(p.stock||0) <= 5);
             document.getElementById('stLowStock').innerText = fmtNum(low.length);
-            const box = document.getElementById('lowStockList');
-            if (!box) return;
-            box.innerHTML = low.length
-                ? low.map(p => `<div style="padding:4px 0; border-bottom:1px solid #eee;">• ${p.name} — স্টক মাত্র ${fmtNum(p.stock||0)} টি</div>`).join('')
-                : '<p style="color:green;">সব পণ্য পর্যাপ্ত স্টকে আছে।</p>';
+            const box = document.getElementById('lowStockList'); if (!box) return;
+            box.innerHTML = low.length ? low.map(p => `<div style="padding:4px 0; border-bottom:1px solid #eee;">• ${p.name} — স্টক মাত্র ${fmtNum(p.stock||0)} টি</div>`).join('') : '<p style="color:green;">সব পণ্য পর্যাপ্ত স্টকে আছে।</p>';
         }
 
         async function addProduct() {
@@ -1129,8 +1069,7 @@
 
         async function loadBanners() {
             const { data } = await supabaseClient.from('banners').select('*').order('id', { ascending: false });
-            const box = document.getElementById('bannerList');
-            if (!box) return;
+            const box = document.getElementById('bannerList'); if (!box) return;
             if (!data || !data.length) { box.innerHTML = '<p style="color:gray;">কোনো ব্যানার নেই।</p>'; return; }
             const editAllowed = canEdit('banners');
             box.innerHTML = data.map(b => `
@@ -1155,41 +1094,31 @@
             const { data: urlData } = supabaseClient.storage.from('products-image').getPublicUrl(fileName);
             const { error } = await supabaseClient.from('banners').insert([{ image_url: urlData.publicUrl }]);
             if (error) { alert(error.message); return; }
-            alert('✅ ব্যানার যোগ হয়েছে!');
-            loadBanners();
+            alert('✅ ব্যানার যোগ হয়েছে!'); loadBanners();
         }
 
         async function deleteBanner(id) {
             if (!canEdit('banners')) { alert('❌ অনুমতি নেই!'); return; }
             if (!confirm('মুছে ফেলবেন?')) return;
-            await supabaseClient.from('banners').delete().eq('id', id);
-            loadBanners();
+            await supabaseClient.from('banners').delete().eq('id', id); loadBanners();
         }
 
         function renderCustomers() {
-            const body = document.getElementById('customerTableBody');
-            if (!body) return;
+            const body = document.getElementById('customerTableBody'); if (!body) return;
             const map = {};
             ordersData.forEach(o => {
                 const key = o.phone || o.customer_name;
-                if (!map[key]) map[key] = { name: o.customer_name, phone: o.phone, address: o.address, count: 0, delivered: 0, returned: 0, totalSpent: 0, last: o.created_at };
+                if (!map[key]) map[key] = { name:o.customer_name, phone:o.phone, address:o.address, count:0, delivered:0, returned:0, totalSpent:0, last:o.created_at };
                 map[key].count++;
                 if (o.status === 'Delivered') map[key].delivered++;
                 if (o.status === 'Returned' || o.status === 'Cancelled') map[key].returned++;
                 map[key].totalSpent += Number(o.total || 0);
             });
             const list = Object.values(map);
-            body.innerHTML = list.length === 0
-                ? '<tr><td colspan="8" style="text-align:center;">কোনো কাস্টমার নেই।</td></tr>'
-                : list.map(c => `
-                    <tr>
-                        <td><strong>${c.name}</strong></td><td>${c.phone}</td>
-                        <td>${fmtNum(c.count)}</td><td>${fmtNum(c.delivered)}</td><td>${fmtNum(c.returned)}</td>
-                        <td><strong>৳${fmtNum(c.totalSpent)}</strong></td>
-                        <td>${c.last ? new Date(c.last).toLocaleDateString('bn-BD') : '-'}</td>
-                        <td><button class="btn btn-sm btn-outline" onclick="openCustomerHistory('${c.phone}')">History</button></td>
-                    </tr>
-                `).join('');
+            body.innerHTML = list.length === 0 ? '<tr><td colspan="8" style="text-align:center;">কোনো কাস্টমার নেই।</td></tr>' : list.map(c => `
+                <tr><td><strong>${c.name}</strong></td><td>${c.phone}</td><td>${fmtNum(c.count)}</td><td>${fmtNum(c.delivered)}</td><td>${fmtNum(c.returned)}</td>
+                <td><strong>৳${fmtNum(c.totalSpent)}</strong></td><td>${c.last ? new Date(c.last).toLocaleDateString('bn-BD') : '-'}</td>
+                <td><button class="btn btn-sm btn-outline" onclick="openCustomerHistory('${c.phone}')">History</button></td></tr>`).join('');
         }
 
         function openCustomerHistory(phone) {
@@ -1199,14 +1128,7 @@
             document.getElementById('historyModalContent').innerHTML = `
                 <h3 style="color:var(--orange);">${history[0].customer_name} — অর্ডার হিস্ট্রি</h3>
                 <p style="font-size:0.85rem;color:var(--gray);">📞 ${phone} | মোট অর্ডার: ${fmtNum(history.length)} | মোট খরচ: ৳${fmtNum(totalSpent)}</p>
-                ${history.map(o => `
-                    <div class="order-item-card">
-                        <div class="order-head"><strong>#ZF${o.id}</strong> ${statusBadge(o.status)}</div>
-                        <p style="font-size:0.84rem;color:#555;">📍 ${o.address}</p>
-                        <div style="font-size:0.84rem;">${Array.isArray(o.items) ? o.items.map(i => `• ${i.name} × ${fmtNum(i.qty)}`).join('<br>') : ''}</div>
-                        <p style="font-size:0.86rem;font-weight:bold;">মোট: ৳${fmtNum(o.total)}</p>
-                    </div>
-                `).join('')}
+                ${history.map(o => `<div class="order-item-card"><div class="order-head"><strong>#ZF${o.id}</strong> ${statusBadge(o.status)}</div><p style="font-size:0.84rem;color:#555;">📍 ${o.address}</p><div style="font-size:0.84rem;">${Array.isArray(o.items) ? o.items.map(i => `• ${i.name} × ${fmtNum(i.qty)}`).join('<br>') : ''}</div><p style="font-size:0.86rem;font-weight:bold;">মোট: ৳${fmtNum(o.total)}</p></div>`).join('')}
             `;
             document.getElementById('historyModal').classList.add('active');
         }
@@ -1235,8 +1157,7 @@
         async function loadExpenses() {
             const { data } = await supabaseClient.from('expenses').select('*').order('id', { ascending: false });
             expensesData = data || [];
-            const now = new Date();
-            const todayStr = now.toISOString().slice(0,10);
+            const now = new Date(); const todayStr = now.toISOString().slice(0,10);
             const weekStart = new Date(now); weekStart.setDate(now.getDate()-7);
             const monthStart = new Date(now.getFullYear(), now.getMonth(), 1);
 
@@ -1246,11 +1167,9 @@
                 const expTotal = exps.reduce((s,e) => s + Number(e.amount||0), 0);
                 return sales - cost - expTotal;
             };
-
             const todayOrders = ordersData.filter(o => o.created_at && new Date(o.created_at).toISOString().slice(0,10) === todayStr);
             const weekOrders = ordersData.filter(o => o.created_at && new Date(o.created_at) >= weekStart);
             const monthOrders = ordersData.filter(o => o.created_at && new Date(o.created_at) >= monthStart);
-
             const todayExps = expensesData.filter(e => (e.expense_date||'').slice(0,10) === todayStr);
             const weekExps = expensesData.filter(e => e.expense_date && new Date(e.expense_date) >= weekStart);
             const monthExps = expensesData.filter(e => e.expense_date && new Date(e.expense_date) >= monthStart);
@@ -1260,22 +1179,17 @@
             document.getElementById('plMonth').innerText = '৳' + fmtNum(sumProfit(monthOrders, monthExps));
 
             const box = document.getElementById('expenseList');
-            box.innerHTML = expensesData.length
-                ? expensesData.slice(0,10).map(e => `<div style="display:flex;justify-content:space-between;border-bottom:1px solid #eee;padding:4px 0;"><span>${e.title} (${e.category})</span><strong>৳${fmtNum(e.amount)}</strong></div>`).join('')
-                : '<p style="color:gray;">কোনো খরচ যোগ করা হয়নি।</p>';
+            box.innerHTML = expensesData.length ? expensesData.slice(0,10).map(e => `<div style="display:flex;justify-content:space-between;border-bottom:1px solid #eee;padding:4px 0;"><span>${e.title} (${e.category})</span><strong>৳${fmtNum(e.amount)}</strong></div>`).join('') : '<p style="color:gray;">কোনো খরচ যোগ করা হয়নি।</p>';
         }
 
         async function addExpense() {
-            const title = document.getElementById('expTitle').value.trim();
-            const amount = Number(document.getElementById('expAmount').value);
+            const title = document.getElementById('expTitle').value.trim(), amount = Number(document.getElementById('expAmount').value);
             const category = document.getElementById('expCategory').value;
             if (!title || !amount) { alert('বিবরণ ও টাকা দিন!'); return; }
             const { error } = await supabaseClient.from('expenses').insert([{ title, amount, category }]);
             if (error) { alert(error.message); return; }
-            document.getElementById('expTitle').value = '';
-            document.getElementById('expAmount').value = '';
-            alert('✅ খরচ সেভ হয়েছে!');
-            loadExpenses();
+            document.getElementById('expTitle').value = ''; document.getElementById('expAmount').value = '';
+            alert('✅ খরচ সেভ হয়েছে!'); loadExpenses();
         }
 
         async function loadTrash() {
@@ -1300,12 +1214,7 @@
             const { data } = await supabaseClient.from('coupons').select('*').order('id', { ascending: false });
             const box = document.getElementById('couponList');
             if (!data || !data.length) { box.innerHTML = '<p style="color:gray;">কোনো কুপন নেই।</p>'; return; }
-            box.innerHTML = data.map(c => `
-                <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid #eee;">
-                    <div><strong>${c.code}</strong> — ${fmtNum(c.discount_percent)}% | মিন: ৳${fmtNum(c.min_order)} | ${fmtNum(c.used_count)}/${fmtNum(c.max_uses)}</div>
-                    <button class="btn btn-sm btn-danger" onclick="deleteCoupon(${c.id})">মুছুন</button>
-                </div>
-            `).join('');
+            box.innerHTML = data.map(c => `<div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid #eee;"><div><strong>${c.code}</strong> — ${fmtNum(c.discount_percent)}% | মিন: ৳${fmtNum(c.min_order)} | ${fmtNum(c.used_count)}/${fmtNum(c.max_uses)}</div><button class="btn btn-sm btn-danger" onclick="deleteCoupon(${c.id})">মুছুন</button></div>`).join('');
         }
         async function addCoupon() {
             const code = document.getElementById('cpCode').value.trim().toUpperCase();
@@ -1315,72 +1224,40 @@
             if (!code || !discount_percent) { alert('কোড ও ছাড় দিন!'); return; }
             const { error } = await supabaseClient.from('coupons').insert([{ code, discount_percent, min_order, max_uses }]);
             if (error) { alert(error.message); return; }
-            alert('✅ কুপন তৈরি হয়েছে!');
-            document.getElementById('cpCode').value = '';
-            loadCoupons();
+            alert('✅ কুপন তৈরি হয়েছে!'); document.getElementById('cpCode').value = ''; loadCoupons();
         }
         async function deleteCoupon(id) { if (!confirm('মুছবেন?')) return; await supabaseClient.from('coupons').delete().eq('id', id); loadCoupons(); }
 
         function renderPermGrid() {
             const grid = document.getElementById('permGrid');
-            grid.innerHTML = MODULES.map(m => `
-                <div class="perm-item">
-                    <strong style="width:70px;">${m}</strong>
-                    <label style="margin:0;font-weight:normal;"><input type="checkbox" class="perm-view-${m}"> View</label>
-                    <label style="margin:0;font-weight:normal;"><input type="checkbox" class="perm-edit-${m}"> Edit</label>
-                </div>
-            `).join('');
+            grid.innerHTML = MODULES.map(m => `<div class="perm-item"><strong style="width:70px;">${m}</strong><label style="margin:0;font-weight:normal;"><input type="checkbox" class="perm-view-${m}"> View</label><label style="margin:0;font-weight:normal;"><input type="checkbox" class="perm-edit-${m}"> Edit</label></div>`).join('');
         }
         async function createModerator() {
-            const name = document.getElementById('modName').value.trim();
-            const email = document.getElementById('modEmail').value.trim();
-            const password = document.getElementById('modPassword').value;
+            const name = document.getElementById('modName').value.trim(), email = document.getElementById('modEmail').value.trim(), password = document.getElementById('modPassword').value;
             if (!name || !email || password.length < 6) { alert('সব তথ্য দিন!'); return; }
             const perms = {};
-            MODULES.forEach(m => {
-                const v = document.querySelector('.perm-view-' + m).checked;
-                const e = document.querySelector('.perm-edit-' + m).checked;
-                if (v || e) perms[m] = { view: v || e, edit: e };
-            });
+            MODULES.forEach(m => { const v = document.querySelector('.perm-view-' + m).checked; const e = document.querySelector('.perm-edit-' + m).checked; if (v || e) perms[m] = { view: v || e, edit: e }; });
             const { data: authData, error: authErr } = await supabaseClient.auth.signUp({ email, password });
             if (authErr) { alert('Auth সমস্যা: ' + authErr.message); return; }
-            const { error: dbErr } = await supabaseClient.from('moderators').insert([{
-                name, email, auth_user_id: authData.user ? authData.user.id : null, permissions: perms
-            }]);
+            const { error: dbErr } = await supabaseClient.from('moderators').insert([{ name, email, auth_user_id: authData.user ? authData.user.id : null, permissions: perms }]);
             if (dbErr) { alert('DB সমস্যা: ' + dbErr.message); return; }
-            alert('✅ স্টাফ তৈরি হয়েছে!');
-            document.getElementById('modName').value = '';
-            document.getElementById('modEmail').value = '';
-            document.getElementById('modPassword').value = '';
-            loadModerators();
+            alert('✅ স্টাফ তৈরি হয়েছে!'); document.getElementById('modName').value = ''; document.getElementById('modEmail').value = ''; document.getElementById('modPassword').value = ''; loadModerators();
         }
         async function loadModerators() {
             const { data, error } = await supabaseClient.from('moderators').select('*').order('id', { ascending: false });
-            const box = document.getElementById('modList');
-            if (!box) return;
+            const box = document.getElementById('modList'); if (!box) return;
             if (error || !data || !data.length) { box.innerHTML = '<p style="color:gray;">কোনো স্টাফ নেই।</p>'; return; }
-            box.innerHTML = data.map(m => `
-                <div style="border:1px solid #eee;padding:8px;border-radius:8px;margin-bottom:7px;">
-                    <strong>${m.name}</strong> <code>${m.email}</code><br>
-                    <span style="font-size:0.78rem;color:#475569;">${Object.keys(m.permissions||{}).map(k => `${k}:${m.permissions[k].edit?'Edit':'View'}`).join(', ') || 'পারমিশন নেই'}</span><br>
-                    <button class="btn btn-sm btn-danger" style="margin-top:5px;" onclick="deleteModerator(${m.id})">মুছুন</button>
-                </div>
-            `).join('');
+            box.innerHTML = data.map(m => `<div style="border:1px solid #eee;padding:8px;border-radius:8px;margin-bottom:7px;"><strong>${m.name}</strong> <code>${m.email}</code><br><span style="font-size:0.78rem;color:#475569;">${Object.keys(m.permissions||{}).map(k => `${k}:${m.permissions[k].edit?'Edit':'View'}`).join(', ') || 'পারমিশন নেই'}</span><br><button class="btn btn-sm btn-danger" style="margin-top:5px;" onclick="deleteModerator(${m.id})">মুছুন</button></div>`).join('');
         }
         async function deleteModerator(id) { if (!confirm('মুছে ফেলবেন?')) return; await supabaseClient.from('moderators').delete().eq('id', id); loadModerators(); }
 
         function downloadBackup() {
-            const data = { exported_at: new Date().toISOString(), orders: ordersData, products: productsData };
+            const data = { exported_at: new Date().toISOString(), orders: ordersData, products: productsData, categories: categoriesCache };
             const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
-            const a = document.createElement('a');
-            a.href = URL.createObjectURL(blob);
-            a.download = `zivelle_backup_${new Date().toISOString().slice(0,10)}.json`;
-            a.click();
+            const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `zivelle_backup_${new Date().toISOString().slice(0,10)}.json`; a.click();
         }
 
         function closeModal(id) { document.getElementById(id).classList.remove('active'); }
-
-        /* INIT */
         checkAuth();
     </script>
 </body>
