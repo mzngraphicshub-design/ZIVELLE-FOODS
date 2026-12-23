@@ -15,7 +15,7 @@
         }
         body { background: var(--bg); color: var(--text); }
 
-        /* LOGIN + BIOMETRIC */
+        /* LOGIN */
         .login-wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
         .login-box {
             background: var(--white); padding: 32px; border-radius: 16px;
@@ -35,6 +35,7 @@
             width: 100%; background: #1E293B; color: white; border: none;
             padding: 12px; border-radius: 8px; font-weight: bold; cursor: pointer;
             margin-top: 10px; display: none; align-items: center; justify-content: center; gap: 8px;
+            font-size: 0.95rem;
         }
         .bio-btn.visible { display: flex; }
         .error-msg { color: var(--red); font-size: 0.88rem; margin-top: 8px; }
@@ -75,11 +76,17 @@
         .admin-user { display: flex; align-items: center; gap: 6px; background: #F1F5F9; padding: 4px 9px; border-radius: 20px; }
         .admin-user span { width: 22px; height: 22px; background: var(--orange); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 0.75rem; }
 
+        .bio-setup-btn {
+            background: #1E293B; color: white; border: none; padding: 5px 10px;
+            border-radius: 8px; cursor: pointer; font-size: 0.78rem; font-weight: bold;
+            display: flex; align-items: center; gap: 5px;
+        }
+        .bio-setup-btn.enabled { background: var(--green); }
+
         .content { padding: 16px 20px 50px; }
         .view { display: none; }
         .view.active { display: block; }
 
-        /* CARDS */
         .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(155px, 1fr)); gap: 10px; margin-bottom: 14px; }
         .stat-card {
             background: var(--white); border: 1px solid var(--border); border-radius: 12px; padding: 12px;
@@ -162,7 +169,7 @@
 </head>
 <body>
 
-    <!-- LOGIN -->
+    <!-- LOGIN SCREEN -->
     <div class="login-wrap" id="loginScreen">
         <div class="login-box">
             <h2>🔐 Admin Login</h2>
@@ -200,7 +207,7 @@
 
             <div class="nav-section">Sales</div>
             <div class="nav-item" data-perm="customers" data-view="customers" data-keys="customers কাস্টমার" onclick="showView('customers', this)"><i class="fa-solid fa-users"></i> কাস্টমার</div>
-            <div class="nav-item" data-perm="incomplete" data-view="incomplete" data-keys="incomplete ফেলে দেওয়া" onclick="showView('incomplete', this)"><i class="fa-solid fa-hourglass-half"></i> ইনকমপ্লিট অর্ডার</div>
+            <div class="nav-item" data-perm="incomplete" data-view="incomplete" data-keys="incomplete ফেলে দেওয়া" onclick="showView('incomplete', this)"><i class="fa-solid fa-hourglass-half"></i> ইনকমপ্লিট অর্ডার</div>
             <div class="nav-item" data-perm="expenses" data-view="expenses" data-keys="expense খরচ লাভ" onclick="showView('expenses', this)"><i class="fa-solid fa-chart-pie"></i> খরচ ও লাভ-লস</div>
             <div class="nav-item" data-perm="trash" data-view="trash" data-keys="trash ট্র্যাশ" onclick="showView('trash', this)"><i class="fa-solid fa-trash"></i> ট্র্যাশ (৩০ দিন)</div>
 
@@ -221,6 +228,9 @@
                     <span id="pageTitle">ড্যাশবোর্ড</span>
                 </h2>
                 <div class="top-right">
+                    <button class="bio-setup-btn" id="bioSetupBtn" onclick="enableBiometric()">
+                        <i class="fa-solid fa-fingerprint"></i> বায়োমেট্রিক চালু করুন
+                    </button>
                     <span id="roleBadge" class="badge badge-Delivered">ADMIN</span>
                     <div class="lang-switch">
                         <button id="langEn" onclick="setLang('en')">EN</button>
@@ -338,7 +348,6 @@
                 <div class="view" id="view-landing">
                     <div class="panel">
                         <h3>ল্যান্ডিং পেজ ও অ্যাডস পেজ</h3>
-                        <p style="font-size:0.85rem; color:var(--gray); margin-bottom:10px;">প্রতিটি প্রোডাক্টের জন্য অটো অফার ল্যান্ডিং পেজ। কাস্টমাইজ করতে কোডে <code>landing</code> টেবিল ব্যবহার করুন।</p>
                         <div class="table-wrap">
                             <table>
                                 <thead><tr><th>ID</th><th>PRODUCT</th><th>SLUG / URL</th><th>STATUS</th><th>ORDERS</th></tr></thead>
@@ -352,7 +361,6 @@
                 <div class="view" id="view-aiChat">
                     <div class="panel">
                         <h3>AI Chat / কাস্টমার মেসেজ</h3>
-                        <p style="font-size:0.85rem; color:var(--gray);">কাস্টমার অর্ডার থেকে লিস্ট তৈরি হচ্ছে...</p>
                         <div id="chatListBox" style="margin-top:10px;"></div>
                     </div>
                 </div>
@@ -417,24 +425,21 @@
                 <div class="view" id="view-incomplete">
                     <div class="panel">
                         <h3>⏳ ইনকমপ্লিট অর্ডার</h3>
-                        <p style="font-size:0.85rem; color:var(--gray); margin-bottom:8px;">নম্বর ও কার্ট জমা থাকবে। কল/WhatsApp/অর্ডার তৈরি করা যাবে।</p>
                         <div id="incompleteList"></div>
                     </div>
                 </div>
 
-                <!-- 11. EXPENSES & P/L -->
+                <!-- 11. EXPENSES -->
                 <div class="view" id="view-expenses">
                     <div class="two-col">
                         <div class="panel">
                             <h3>➕ নতুন খরচ যোগ করুন</h3>
-                            <label>খরচের বিবরণ *</label><input type="text" id="expTitle" placeholder="যেমন: ফেসবুক অ্যাড">
+                            <label>খরচের বিবরণ *</label><input type="text" id="expTitle">
                             <label>টাকা *</label><input type="number" id="expAmount">
                             <label>ক্যাটাগরি</label>
                             <select id="expCategory">
-                                <option value="ads">অ্যাড</option>
-                                <option value="rent">দোকান ভাড়া</option>
-                                <option value="salary">বেতন</option>
-                                <option value="other">অন্যান্য</option>
+                                <option value="ads">অ্যাড</option><option value="rent">দোকান ভাড়া</option>
+                                <option value="salary">বেতন</option><option value="other">অন্যান্য</option>
                             </select>
                             <button class="btn" style="width:100%;" onclick="addExpense()">খরচ সেভ করুন</button>
                         </div>
@@ -453,7 +458,7 @@
                 <!-- 12. TRASH -->
                 <div class="view" id="view-trash">
                     <div class="panel">
-                        <h3>🗑️ ট্র্যাশ (মুছে ফেলা অর্ডার ৩০ দিন থাকবে)</h3>
+                        <h3>🗑️ ট্র্যাশ (৩০ দিন)</h3>
                         <div id="trashList"></div>
                     </div>
                 </div>
@@ -476,7 +481,7 @@
                     </div>
                 </div>
 
-                <!-- 14. MODERATORS / STAFF -->
+                <!-- 14. MODERATORS -->
                 <div class="view" id="view-moderators">
                     <div class="two-col">
                         <div class="panel">
@@ -484,7 +489,6 @@
                             <label>নাম *</label><input type="text" id="modName">
                             <label>ইমেইল *</label><input type="email" id="modEmail">
                             <label>পাসওয়ার্ড *</label><input type="password" id="modPassword">
-                            <label>পারমিশন (মডারেটর লাভ ও খরচ দেখবে না)</label>
                             <div class="perm-grid" id="permGrid"></div>
                             <button class="btn" style="width:100%;" onclick="createModerator()">স্টাফ তৈরি করুন</button>
                         </div>
@@ -512,10 +516,9 @@
                             <button class="btn" style="width:100%;" onclick="saveSettings()">সেটিংস সেভ করুন</button>
                         </div>
                         <div class="panel">
-                            <h3>💾 ব্যাকআপ ও রিস্টোর</h3>
-                            <p style="font-size:0.85rem; color:var(--gray); margin-bottom:8px;">প্রতিদিন রাত ৩:৩০-এ অটো ব্যাকআপের জন্য শেষ ৩০ দিনের কপি এখানে ডাউনলোড করুন।</p>
-                            <button class="btn btn-outline" style="width:100%; margin-bottom:8px;" onclick="downloadBackup()">⬇️ ব্যাকআপ ডাউনলোড (JSON)</button>
-                            <button class="btn btn-outline" style="width:100%;" onclick="downloadOrdersCSV()">⬇️ অর্ডার CSV ডাউনলোড</button>
+                            <h3>💾 ব্যাকআপ</h3>
+                            <button class="btn btn-outline" style="width:100%; margin-bottom:8px;" onclick="downloadBackup()">⬇️ ব্যাকআপ (JSON)</button>
+                            <button class="btn btn-outline" style="width:100%;" onclick="downloadOrdersCSV()">⬇️ অর্ডার CSV</button>
                         </div>
                     </div>
                 </div>
@@ -523,14 +526,13 @@
                 <!-- 16. GUIDE -->
                 <div class="view" id="view-guide">
                     <div class="panel">
-                        <h3>📖 ধাপে ধাপে ব্যবহারবিধি</h3>
+                        <h3>📖 ব্যবহারবিধি</h3>
                         <ol style="line-height:2; font-size:0.9rem; padding-left:18px;">
-                            <li><strong>প্রথমবার:</strong> সেটিংসে হটলাইন, ডেলিভারি চার্জ, Telegram Token ও Pixel ID বসান।</li>
-                            <li><strong>পণ্য যোগ করুন:</strong> নাম, বিক্রয় মূল্য ও কেনা দাম দিন—লাভ-লস অটো হিসাব হবে।</li>
-                            <li><strong>ব্যানার আপলোড:</strong> ১৬:৯ ছবি দিন—হোমপেজে অটো স্লাইড হবে।</li>
-                            <li><strong>অর্ডার দেখুন:</strong> Pending → Confirmed → Shipped → Delivered স্ট্যাটাস দিন।</li>
-                            <li><strong>ফ্রড চেক:</strong> নতুন কাস্টমারের ফোন দিয়ে দেখুন কত ডেলিভারি/ফেরত।</li>
-                            <li><strong>বায়োমেট্রিক লগইন:</strong> একবার পাসওয়ার্ডে ঢুকলে "বায়োমেট্রিক চালু করুন" চাপুন—পর থেকে ফিঙ্গারপ্রিন্ট/ফেস দিয়েই ঢুকবেন।</li>
+                            <li>প্রথমে সেটিংসে হটলাইন, ডেলিভারি চার্জ ও API কী বসান।</li>
+                            <li>পণ্য যোগ করুন (কেনা দাম দিলে লাভ অটো হিসাব হবে)।</li>
+                            <li>ব্যানার আপলোড করুন (১৬:৯)।</li>
+                            <li>অর্ডার স্ট্যাটাস আপডেট করুন।</li>
+                            <li>উপরে "বায়োমেট্রিক চালু করুন" চেপে ফিঙ্গারপ্রিন্ট/ফেস সেট করুন।</li>
                         </ol>
                     </div>
                 </div>
@@ -539,7 +541,7 @@
         </div>
     </div>
 
-    <!-- HISTORY MODAL -->
+    <!-- MODALS -->
     <div class="modal-overlay" id="historyModal">
         <div class="modal-box">
             <button class="modal-close" onclick="closeModal('historyModal')">&times;</button>
@@ -547,12 +549,11 @@
         </div>
     </div>
 
-    <!-- MANUAL ORDER MODAL -->
     <div class="modal-overlay" id="manualOrderModal">
         <div class="modal-box">
             <button class="modal-close" onclick="closeModal('manualOrderModal')">&times;</button>
-            <h3 style="color:var(--orange); margin-bottom:8px;">হাতে নতুন অর্ডার (Facebook/ফোন)</h3>
-            <input type="text" id="moName" class="form-input" placeholder="কাস্টমারের নাম *">
+            <h3 style="color:var(--orange); margin-bottom:8px;">হাতে নতুন অর্ডার</h3>
+            <input type="text" id="moName" class="form-input" placeholder="নাম *">
             <input type="tel" id="moPhone" class="form-input" placeholder="মোবাইল নম্বর *">
             <textarea id="moAddress" class="form-input" rows="2" placeholder="ঠিকানা *"></textarea>
             <input type="text" id="moItems" class="form-input" placeholder="পণ্য (যেমন: খেজুর ১কেজি x 2) *">
@@ -577,7 +578,7 @@
         let currentPermissions = {};
         let settings = { delivery_dhaka:70, delivery_sub:100, delivery_out:120, telegram_bot_token:'', telegram_chat_id:'', phone:'01560015111' };
 
-        /* ===== BIOMETRIC LOGIN (WebAuthn / Fingerprint / Face ID) ===== */
+        /* ===== BIOMETRIC (WebAuthn) ===== */
         let bioCredId = localStorage.getItem('zf_bio_cred');
 
         function b64ToBuf(b64) {
@@ -590,6 +591,7 @@
             return btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
         }
 
+        // লগইন স্ক্রিনে বায়োমেট্রিক বাটন দেখানো
         if (bioCredId) document.getElementById('bioLoginBtn').classList.add('visible');
 
         async function biometricLogin() {
@@ -606,21 +608,20 @@
                     }
                 });
                 if (assertion) {
-                    // Verified via device biometric; check existing Supabase session if any
                     const { data: { session } } = await supabaseClient.auth.getSession();
                     if (session) {
                         await initRole(session);
                     } else {
-                        alert('সেশন মেয়াদোত্তীর্ণ। একবার পাসওয়ার্ড দিয়ে লগইন করুন।');
+                        document.getElementById('loginError').innerText = 'বায়োমেট্রিক সফল, তবে সেশন নেই। ইমেইল-পাসওয়ার্ড দিয়ে লগইন করুন।';
                     }
                 }
             } catch (e) {
-                alert('বায়োমেট্রিক ব্যর্থ হয়েছে: ' + e.message);
+                document.getElementById('loginError').innerText = 'বায়োমেট্রিক ব্যর্থ: ' + e.message;
             }
         }
 
         async function enableBiometric() {
-            if (!window.PublicKeyCredential) { alert('এই ডিভাইসে বায়োমেট্রিক সাপোর্ট নেই।'); return; }
+            if (!window.PublicKeyCredential) { alert('এই ডিভাইস/ব্রাউজারে বায়োমেট্রিক সাপোর্ট নেই।'); return; }
             try {
                 const challenge = new Uint8Array(32);
                 crypto.getRandomValues(challenge);
@@ -641,7 +642,9 @@
                     localStorage.setItem('zf_bio_cred', id);
                     bioCredId = id;
                     document.getElementById('bioLoginBtn').classList.add('visible');
-                    alert('✅ বায়োমেট্রিক লগইন চালু হয়েছে! পরের বার থেকে ফিঙ্গারপ্রিন্ট/ফেস দিয়ে ঢুকতে পারবেন।');
+                    document.getElementById('bioSetupBtn').classList.add('enabled');
+                    document.getElementById('bioSetupBtn').innerHTML = '<i class="fa-solid fa-check"></i> বায়োমেট্রিক চালু';
+                    alert('✅ বায়োমেট্রিক লগইন চালু হয়েছে! লগআউট করে ফিঙ্গারপ্রিন্ট/ফেস দিয়ে ঢুকতে পারবেন।');
                 }
             } catch (e) {
                 alert('বায়োমেট্রিক চালু করা যায়নি: ' + e.message);
@@ -694,9 +697,14 @@
             if (currentRole === 'admin') {
                 renderPermGrid();
                 loadModerators();
-                document.getElementById('bioLoginBtn').classList.add('visible');
+                document.getElementById('bioSetupBtn').style.display = 'flex';
+                if (bioCredId) {
+                    document.getElementById('bioSetupBtn').classList.add('enabled');
+                    document.getElementById('bioSetupBtn').innerHTML = '<i class="fa-solid fa-check"></i> বায়োমেট্রিক চালু';
+                }
             } else {
                 document.getElementById('navModerators').style.display = 'none';
+                document.getElementById('bioSetupBtn').style.display = 'none';
             }
         }
 
@@ -716,7 +724,6 @@
             return !!(currentPermissions[moduleName] && currentPermissions[moduleName].edit);
         }
 
-        /* ===== NAVIGATION ===== */
         let currentView = 'dashboard';
         const viewTitles = {
             dashboard: 'ড্যাশবোর্ড', orders: 'অর্ডারসমূহ', aiChat: 'AI Chat', aiCalling: 'AI Calling',
@@ -757,7 +764,6 @@
             });
         }
 
-        /* ===== LANGUAGE ===== */
         function setLang(lang) {
             currentLang = lang;
             localStorage.setItem('zf_lang', lang);
@@ -767,7 +773,6 @@
             loadOrders();
         }
 
-        /* ===== SETTINGS ===== */
         async function loadSettings() {
             const { data } = await supabaseClient.from('settings').select('*').eq('id', 1).single();
             if (data) settings = data;
@@ -802,7 +807,6 @@
             alert('✅ সেটিংস সেভ হয়েছে!');
         }
 
-        /* ===== TELEGRAM ALERT ===== */
         async function sendTelegramAlert(order) {
             const token = settings.telegram_bot_token;
             const chatId = settings.telegram_chat_id;
@@ -811,20 +815,14 @@
             const msg = `🛒 নতুন অর্ডার #ZF${order.id}\n👤 ${order.customer_name}\n📞 ${order.phone}\n📍 ${order.address}\n📦 ${itemsText}\n💰 মোট: ৳${order.total}\n🔗 https://zivellefoods.com/admin.html`;
             try {
                 await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
+                    method: 'POST', headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ chat_id: chatId, text: msg })
                 });
             } catch (e) { console.log('Telegram err', e); }
         }
 
-        /* ===== LOAD ALL ===== */
         let ordersData = [], productsData = [];
-
-        async function loadAll() {
-            await loadOrders();
-            await loadProducts();
-        }
+        async function loadAll() { await loadOrders(); await loadProducts(); }
 
         async function loadOrders() {
             const { data, error } = await supabaseClient.from('orders').select('*').is('deleted_at', null).order('id', { ascending: false });
@@ -839,7 +837,6 @@
             const monthSales = monthOrders.reduce((s,o) => s + Number(o.total || 0), 0);
             const monthCost = monthOrders.reduce((s,o) => s + Number(o.cost_price || 0) + Number(o.courier_cost || settings.courier_cost || 60) + Number(o.packaging_cost || settings.packaging_cost || 10) + Number(o.cod_charge || settings.cod_charge || 15), 0);
             const monthProfit = monthSales - monthCost;
-
             const pending = ordersData.filter(o => !o.status || o.status === 'Pending').length;
 
             document.getElementById('stMonthSales').innerText = '৳' + fmtNum(monthSales);
@@ -871,12 +868,7 @@
                 days.push({ label, total });
             }
             const max = Math.max(...days.map(d => d.total), 1);
-            box.innerHTML = days.map(d => `
-                <div class="bar-col">
-                    <div class="bar"><div class="bar-fill" style="height:${Math.round(d.total/max*100)}%;"></div></div>
-                    ${d.label}
-                </div>
-            `).join('');
+            box.innerHTML = days.map(d => `<div class="bar-col"><div class="bar"><div class="bar-fill" style="height:${Math.round(d.total/max*100)}%;"></div></div>${d.label}</div>`).join('');
         }
 
         function statusBadge(s) {
@@ -951,7 +943,6 @@
             `).join('');
         }
 
-        /* ===== ORDER DETAIL MODAL ===== */
         function openOrderDetail(id) {
             const o = ordersData.find(x => x.id === id);
             if (!o) return;
@@ -997,7 +988,6 @@
                     <p>${Array.isArray(o.items) ? o.items.map(i => `${i.name} × ${i.qty}`).join('<br>') : ''}</p>
                     <hr>
                     <h3>মোট: ৳${o.total}</h3>
-                    <p>ধন্যবাদ!</p>
                     <script>window.print();<\/script>
                 </body></html>
             `);
@@ -1012,29 +1002,22 @@
         }
 
         async function deleteOrder(id) {
-            if (!confirm('ট্র্যাশে পাঠাবেন? ৩০ দিন পর স্থায়ীভাবে মুছে যাবে।')) return;
+            if (!confirm('ট্র্যাশে পাঠাবেন?')) return;
             await supabaseClient.from('orders').update({ deleted_at: new Date().toISOString() }).eq('id', id);
             loadOrders();
         }
 
-        /* ===== CSV DOWNLOAD ===== */
         function downloadOrdersCSV() {
             const rows = [['Order ID','Name','Phone','Address','Status','Total','Items']];
             ordersData.forEach(o => {
-                rows.push([
-                    '#ZF'+o.id, o.customer_name, o.phone, o.address, o.status||'Pending', o.total,
-                    Array.isArray(o.items) ? o.items.map(i => `${i.name} x${i.qty}`).join('; ') : (o.items_text||'')
-                ]);
+                rows.push(['#ZF'+o.id, o.customer_name, o.phone, o.address, o.status||'Pending', o.total,
+                    Array.isArray(o.items) ? o.items.map(i => `${i.name} x${i.qty}`).join('; ') : (o.items_text||'')]);
             });
             const csv = rows.map(r => r.map(c => `"${String(c||'').replace(/"/g,'""')}"`).join(',')).join('\n');
             const blob = new Blob(["\uFEFF"+csv], { type: 'text/csv;charset=utf-8;' });
-            const a = document.createElement('a');
-            a.href = URL.createObjectURL(blob);
-            a.download = 'zivelle_orders.csv';
-            a.click();
+            const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'zivelle_orders.csv'; a.click();
         }
 
-        /* ===== MANUAL ORDER ===== */
         function openManualOrderModal() { document.getElementById('manualOrderModal').classList.add('active'); }
         async function saveManualOrder() {
             const name = document.getElementById('moName').value.trim();
@@ -1043,13 +1026,11 @@
             const itemsText = document.getElementById('moItems').value.trim();
             const total = Number(document.getElementById('moTotal').value);
             if (!name || !phone || !total) { alert('সব তথ্য দিন!'); return; }
-
             const { data, error } = await supabaseClient.from('orders').insert([{
                 customer_name: name, phone, address,
                 items: [{ name: itemsText, qty: 1, price: total }],
                 total, status: 'Pending', source: 'manual'
             }]).select();
-
             if (error) { alert(error.message); return; }
             if (data && data[0]) sendTelegramAlert(data[0]);
             alert('✅ অর্ডার যোগ হয়েছে!');
@@ -1057,7 +1038,6 @@
             loadOrders();
         }
 
-        /* ===== FRAUD CHECKER ===== */
         function renderFraudChecker() {
             const total = ordersData.length;
             const delivered = ordersData.filter(o => o.status === 'Delivered').length;
@@ -1103,12 +1083,9 @@
             const can = matched.filter(o => o.status === 'Cancelled' || o.status === 'Returned').length;
             const color = can > del ? 'var(--red)' : (del > 0 ? 'var(--green)' : 'var(--yellow)');
             const label = can > del ? 'ঝুঁকিপূর্ণ' : (del > 0 ? 'নিরাপদ' : 'সাবধান');
-            box.innerHTML = `<div class="panel" style="border-left:4px solid ${color};">
-                <strong>${label}</strong> — মোট ${fmtNum(matched.length)} অর্ডার | ডেলিভারি: ${fmtNum(del)} | ফেরত: ${fmtNum(can)}
-            </div>`;
+            box.innerHTML = `<div class="panel" style="border-left:4px solid ${color};"><strong>${label}</strong> — মোট ${fmtNum(matched.length)} অর্ডার | ডেলিভারি: ${fmtNum(del)} | ফেরত: ${fmtNum(can)}</div>`;
         }
 
-        /* ===== COURIER BOOKING ===== */
         async function bookCourier(orderId) {
             const key = settings.steadfast_api_key, secret = settings.steadfast_secret_key;
             if (!key || !secret) { alert('সেটিংসে Steadfast API Key ও Secret Key দিন।'); return; }
@@ -1119,12 +1096,9 @@
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json', 'Api-Key': key, 'Secret-Key': secret },
                     body: JSON.stringify({
-                        invoice: 'ZF' + o.id,
-                        recipient_name: o.customer_name,
-                        recipient_phone: o.phone,
-                        recipient_address: o.address,
-                        cod_amount: o.total,
-                        note: o.note || ''
+                        invoice: 'ZF' + o.id, recipient_name: o.customer_name,
+                        recipient_phone: o.phone, recipient_address: o.address,
+                        cod_amount: o.total, note: o.note || ''
                     })
                 });
                 const data = await res.json();
@@ -1132,13 +1106,10 @@
                     await supabaseClient.from('orders').update({ courier_name: 'Steadfast', tracking_code: data.consignment.id, status: 'Shipped' }).eq('id', orderId);
                     alert('✅ Steadfast-এ বুকিং হয়েছে! Tracking: ' + data.consignment.tracking_code);
                     loadOrders();
-                } else {
-                    alert('বুকিং ব্যর্থ: ' + (data.message || JSON.stringify(data)));
-                }
+                } else alert('বুকিং ব্যর্থ: ' + (data.message || JSON.stringify(data)));
             } catch (e) { alert('নেটওয়ার্ক সমস্যা: ' + e.message); }
         }
 
-        /* ===== LANDING PAGES ===== */
         function renderLandingPages() {
             const tbody = document.getElementById('landingTableBody');
             if (!tbody) return;
@@ -1150,7 +1121,6 @@
             }).join('');
         }
 
-        /* ===== AI CHAT LIST ===== */
         function renderChatList() {
             const box = document.getElementById('chatListBox');
             if (!box) return;
@@ -1164,7 +1134,6 @@
             `).join('');
         }
 
-        /* ===== PRODUCTS & STOCK ===== */
         async function loadProducts() {
             const { data, error } = await supabaseClient.from('products').select('*').order('id', { ascending: false });
             if (error) return;
@@ -1174,7 +1143,6 @@
             const editAllowed = canEdit('products');
             document.getElementById('addProdPanel').style.display = editAllowed ? 'block' : 'none';
             if (!productsData.length) { box.innerHTML = '<p style="color:gray;">কোনো পণ্য নেই।</p>'; renderLowStock(); return; }
-
             box.innerHTML = productsData.map(p => {
                 const cost = Number(p.cost_price || 0), sell = Number(p.price || 0);
                 const profit = sell - cost;
@@ -1241,7 +1209,6 @@
             loadProducts();
         }
 
-        /* ===== BANNERS ===== */
         async function loadBanners() {
             const { data } = await supabaseClient.from('banners').select('*').order('id', { ascending: false });
             const box = document.getElementById('bannerList');
@@ -1281,7 +1248,6 @@
             loadBanners();
         }
 
-        /* ===== CUSTOMERS ===== */
         function renderCustomers() {
             const body = document.getElementById('customerTableBody');
             if (!body) return;
@@ -1330,7 +1296,6 @@
             document.getElementById('historyModal').classList.add('active');
         }
 
-        /* ===== INCOMPLETE ===== */
         async function loadIncomplete() {
             const { data } = await supabaseClient.from('incomplete_orders').select('*').order('id', { ascending: false });
             const box = document.getElementById('incompleteList');
@@ -1348,16 +1313,9 @@
                 </div>
             `).join('');
         }
-        async function markContacted(id) {
-            await supabaseClient.from('incomplete_orders').update({ contacted: true }).eq('id', id);
-            loadIncomplete();
-        }
-        async function deleteIncomplete(id) {
-            await supabaseClient.from('incomplete_orders').delete().eq('id', id);
-            loadIncomplete();
-        }
+        async function markContacted(id) { await supabaseClient.from('incomplete_orders').update({ contacted: true }).eq('id', id); loadIncomplete(); }
+        async function deleteIncomplete(id) { await supabaseClient.from('incomplete_orders').delete().eq('id', id); loadIncomplete(); }
 
-        /* ===== EXPENSES & P/L ===== */
         let expensesData = [];
         async function loadExpenses() {
             const { data } = await supabaseClient.from('expenses').select('*').order('id', { ascending: false });
@@ -1405,7 +1363,6 @@
             loadExpenses();
         }
 
-        /* ===== TRASH ===== */
         async function loadTrash() {
             const { data } = await supabaseClient.from('orders').select('*').not('deleted_at', 'is', null).order('id', { ascending: false });
             const box = document.getElementById('trashList');
@@ -1413,7 +1370,7 @@
             box.innerHTML = data.map(o => `
                 <div class="order-item-card">
                     <strong>#ZF${o.id} - ${o.customer_name}</strong> (৳${fmtNum(o.total)})<br>
-                    <span style="font-size:0.8rem;color:gray;">মুছে ফেলা হয়েছে: ${o.deleted_at ? new Date(o.deleted_at).toLocaleDateString() : ''}</span>
+                    <span style="font-size:0.8rem;color:gray;">মুছে ফেলা: ${o.deleted_at ? new Date(o.deleted_at).toLocaleDateString() : ''}</span>
                     <div style="margin-top:6px;">
                         <button class="btn btn-sm" onclick="restoreOrder(${o.id})">♻️ রিস্টোর</button>
                         <button class="btn btn-sm btn-danger" onclick="permanentDeleteOrder(${o.id})">স্থায়ীভাবে মুছুন</button>
@@ -1421,24 +1378,16 @@
                 </div>
             `).join('');
         }
-        async function restoreOrder(id) {
-            await supabaseClient.from('orders').update({ deleted_at: null }).eq('id', id);
-            loadTrash(); loadOrders();
-        }
-        async function permanentDeleteOrder(id) {
-            if (!confirm('স্থায়ীভাবে মুছে ফেলবেন?')) return;
-            await supabaseClient.from('orders').delete().eq('id', id);
-            loadTrash();
-        }
+        async function restoreOrder(id) { await supabaseClient.from('orders').update({ deleted_at: null }).eq('id', id); loadTrash(); loadOrders(); }
+        async function permanentDeleteOrder(id) { if (!confirm('স্থায়ীভাবে মুছে ফেলবেন?')) return; await supabaseClient.from('orders').delete().eq('id', id); loadTrash(); }
 
-        /* ===== COUPONS ===== */
         async function loadCoupons() {
             const { data } = await supabaseClient.from('coupons').select('*').order('id', { ascending: false });
             const box = document.getElementById('couponList');
             if (!data || !data.length) { box.innerHTML = '<p style="color:gray;">কোনো কুপন নেই।</p>'; return; }
             box.innerHTML = data.map(c => `
                 <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid #eee;">
-                    <div><strong>${c.code}</strong> — ${fmtNum(c.discount_percent)}% ছাড় | মিন: ৳${fmtNum(c.min_order)} | ব্যবহার: ${fmtNum(c.used_count)}/${fmtNum(c.max_uses)}</div>
+                    <div><strong>${c.code}</strong> — ${fmtNum(c.discount_percent)}% | মিন: ৳${fmtNum(c.min_order)} | ${fmtNum(c.used_count)}/${fmtNum(c.max_uses)}</div>
                     <button class="btn btn-sm btn-danger" onclick="deleteCoupon(${c.id})">মুছুন</button>
                 </div>
             `).join('');
@@ -1455,13 +1404,8 @@
             document.getElementById('cpCode').value = '';
             loadCoupons();
         }
-        async function deleteCoupon(id) {
-            if (!confirm('মুছবেন?')) return;
-            await supabaseClient.from('coupons').delete().eq('id', id);
-            loadCoupons();
-        }
+        async function deleteCoupon(id) { if (!confirm('মুছবেন?')) return; await supabaseClient.from('coupons').delete().eq('id', id); loadCoupons(); }
 
-        /* ===== MODERATORS ===== */
         function renderPermGrid() {
             const grid = document.getElementById('permGrid');
             grid.innerHTML = MODULES.map(m => `
@@ -1501,20 +1445,15 @@
             if (!box) return;
             if (error || !data || !data.length) { box.innerHTML = '<p style="color:gray;">কোনো স্টাফ নেই।</p>'; return; }
             box.innerHTML = data.map(m => `
-                <div class="mod-card" style="border:1px solid #eee;padding:8px;border-radius:8px;margin-bottom:7px;">
+                <div style="border:1px solid #eee;padding:8px;border-radius:8px;margin-bottom:7px;">
                     <strong>${m.name}</strong> <code>${m.email}</code><br>
                     <span style="font-size:0.78rem;color:#475569;">${Object.keys(m.permissions||{}).map(k => `${k}:${m.permissions[k].edit?'Edit':'View'}`).join(', ') || 'পারমিশন নেই'}</span><br>
                     <button class="btn btn-sm btn-danger" style="margin-top:5px;" onclick="deleteModerator(${m.id})">মুছুন</button>
                 </div>
             `).join('');
         }
-        async function deleteModerator(id) {
-            if (!confirm('মুছে ফেলবেন?')) return;
-            await supabaseClient.from('moderators').delete().eq('id', id);
-            loadModerators();
-        }
+        async function deleteModerator(id) { if (!confirm('মুছে ফেলবেন?')) return; await supabaseClient.from('moderators').delete().eq('id', id); loadModerators(); }
 
-        /* ===== BACKUP ===== */
         function downloadBackup() {
             const data = { exported_at: new Date().toISOString(), orders: ordersData, products: productsData };
             const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
