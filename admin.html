@@ -243,7 +243,7 @@
 
             <div class="content">
 
-                <!-- 1. DASHBOARD -->
+                <!-- DASHBOARD -->
                 <div class="view active" id="view-dashboard">
                     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; flex-wrap:wrap; gap:8px;">
                         <button class="btn btn-outline btn-sm" onclick="loadAll()">🔄 রিফ্রেশ</button>
@@ -255,28 +255,17 @@
                         <div class="stat-card"><div class="stat-icon bg-yellow"><i class="fa-solid fa-clock"></i></div><div class="stat-info"><span>কনফার্ম বাকি</span><strong id="stPending">০</strong></div></div>
                         <div class="stat-card"><div class="stat-icon bg-blue"><i class="fa-solid fa-boxes-stacked"></i></div><div class="stat-info"><span>কম স্টক পণ্য</span><strong id="stLowStock">০</strong></div></div>
                     </div>
-
                     <div class="two-col">
-                        <div class="panel">
-                            <h3>গত ৭ দিনের বিক্রি (গ্রাফ)</h3>
-                            <div class="bars" id="chartBars"></div>
-                        </div>
-                        <div class="panel">
-                            <h3>⚠️ কম স্টকের পণ্য</h3>
-                            <div id="lowStockList" style="font-size:0.85rem; color:var(--gray);">লোড হচ্ছে...</div>
-                        </div>
+                        <div class="panel"><h3>গত ৭ দিনের বিক্রি (গ্রাফ)</h3><div class="bars" id="chartBars"></div></div>
+                        <div class="panel"><h3>⚠️ কম স্টকের পণ্য</h3><div id="lowStockList" style="font-size:0.85rem; color:var(--gray);">লোড হচ্ছে...</div></div>
                     </div>
-
                     <h3 style="margin-bottom:6px;">সাম্প্রতিক অর্ডার</h3>
                     <div class="table-wrap">
-                        <table>
-                            <thead><tr><th>ORDER</th><th>CUSTOMER</th><th>STATUS</th><th>AMOUNT</th><th>ACTION</th></tr></thead>
-                            <tbody id="recentCallsBody"></tbody>
-                        </table>
+                        <table><thead><tr><th>ORDER</th><th>CUSTOMER</th><th>STATUS</th><th>AMOUNT</th><th>ACTION</th></tr></thead><tbody id="recentCallsBody"></tbody></table>
                     </div>
                 </div>
 
-                <!-- 2. ORDERS -->
+                <!-- ORDERS -->
                 <div class="view" id="view-orders">
                     <div class="panel">
                         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
@@ -290,33 +279,24 @@
                             <input type="text" id="orderSearch" placeholder="নম্বর, ফোন বা নাম দিয়ে খুঁজুন..." oninput="renderFullOrders()" style="flex:1; min-width:180px; margin:0;">
                             <select id="orderStatusFilter" onchange="renderFullOrders()" style="width:auto; margin:0;">
                                 <option value="all">সব স্ট্যাটাস</option>
-                                <option value="Pending">Pending</option>
-                                <option value="Ready to ship">Ready to ship</option>
-                                <option value="Hold">Hold</option>
-                                <option value="Shipped">Shipped</option>
-                                <option value="Delivered">Delivered</option>
-                                <option value="Cancelled">Cancelled</option>
-                                <option value="Returned">Returned</option>
+                                <option value="Pending">Pending</option><option value="Confirmed">Confirmed</option>
+                                <option value="Ready to ship">Ready to ship</option><option value="Hold">Hold</option>
+                                <option value="Shipped">Shipped</option><option value="Delivered">Delivered</option>
+                                <option value="Cancelled">Cancelled</option><option value="Returned">Returned</option>
                             </select>
                         </div>
                         <div id="fullOrdersList"></div>
                     </div>
                 </div>
 
-                <!-- 3. AI CALLING -->
+                <!-- AI CALLING -->
                 <div class="view" id="view-aiCalling">
-                    <div class="panel">
-                        <h3>AI Calling Queue</h3>
-                        <div class="table-wrap">
-                            <table>
-                                <thead><tr><th>ORDER</th><th>CUSTOMER</th><th>STATUS</th><th>ITEMS</th><th>ACTION</th></tr></thead>
-                                <tbody id="callingTableBody"></tbody>
-                            </table>
-                        </div>
+                    <div class="panel"><h3>AI Calling Queue</h3>
+                        <div class="table-wrap"><table><thead><tr><th>ORDER</th><th>CUSTOMER</th><th>STATUS</th><th>ITEMS</th><th>ACTION</th></tr></thead><tbody id="callingTableBody"></tbody></table></div>
                     </div>
                 </div>
 
-                <!-- 4. FRAUD CHECKER -->
+                <!-- FRAUD -->
                 <div class="view" id="view-fraud">
                     <div class="stats-grid">
                         <div class="stat-card"><div class="stat-info"><span>Avg. delivered rate</span><strong id="fraudAvgRate">০%</strong></div></div>
@@ -329,12 +309,7 @@
                         <button class="btn" onclick="checkFraud()">Recheck</button>
                     </div>
                     <div class="two-col">
-                        <div class="table-wrap">
-                            <table>
-                                <thead><tr><th>STATUS</th><th>TOTAL</th><th>SUCCESS</th><th>CANCEL</th><th>RATE</th></tr></thead>
-                                <tbody id="fraudTableBody"></tbody>
-                            </table>
-                        </div>
+                        <div class="table-wrap"><table><thead><tr><th>STATUS</th><th>TOTAL</th><th>SUCCESS</th><th>CANCEL</th><th>RATE</th></tr></thead><tbody id="fraudTableBody"></tbody></table></div>
                         <div class="panel gauge-box">
                             <div class="gauge-circle" id="fraudGauge"><div class="gauge-inner"><strong id="gaugePercent">০%</strong><span style="font-size:0.72rem;">Delivered</span></div></div>
                             <p style="color:green; font-weight:bold;" id="gaugeDeliveredText">০%</p>
@@ -344,28 +319,19 @@
                     <div id="fraudUserResult" style="margin-top:8px;"></div>
                 </div>
 
-                <!-- 5. LANDING PAGES -->
+                <!-- LANDING -->
                 <div class="view" id="view-landing">
-                    <div class="panel">
-                        <h3>ল্যান্ডিং পেজ ও অ্যাডস পেজ</h3>
-                        <div class="table-wrap">
-                            <table>
-                                <thead><tr><th>ID</th><th>PRODUCT</th><th>SLUG / URL</th><th>STATUS</th><th>ORDERS</th></tr></thead>
-                                <tbody id="landingTableBody"></tbody>
-                            </table>
-                        </div>
+                    <div class="panel"><h3>ল্যান্ডিং পেজ ও অ্যাডস পেজ</h3>
+                        <div class="table-wrap"><table><thead><tr><th>ID</th><th>PRODUCT</th><th>SLUG / URL</th><th>STATUS</th><th>ORDERS</th></tr></thead><tbody id="landingTableBody"></tbody></table></div>
                     </div>
                 </div>
 
-                <!-- 6. AI CHAT -->
+                <!-- AI CHAT -->
                 <div class="view" id="view-aiChat">
-                    <div class="panel">
-                        <h3>AI Chat / কাস্টমার মেসেজ</h3>
-                        <div id="chatListBox" style="margin-top:10px;"></div>
-                    </div>
+                    <div class="panel"><h3>AI Chat / কাস্টমার মেসেজ</h3><div id="chatListBox" style="margin-top:10px;"></div></div>
                 </div>
 
-                <!-- 7. PRODUCTS & STOCK -->
+                <!-- PRODUCTS -->
                 <div class="view" id="view-products">
                     <div class="two-col">
                         <div class="panel" id="addProdPanel">
@@ -374,8 +340,7 @@
                             <label>ক্যাটাগরি *</label>
                             <select id="prodCategory">
                                 <option value="খেজুর">খেজুর</option><option value="মধু">মধু</option>
-                                <option value="গুড়">গুড়</option><option value="বাদাম">বাদাম</option>
-                                <option value="তেল">তেল ও ঘি</option>
+                                <option value="গুড়">গুড়</option><option value="বাদাম">বাদাম</option><option value="তেল">তেল ও ঘি</option>
                             </select>
                             <label>বিক্রয় মূল্য *</label><input type="number" id="prodPrice">
                             <label>কেনা দাম (লাভ হিসাবের জন্য)</label><input type="number" id="prodCost" placeholder="যেমন: 1000">
@@ -385,14 +350,11 @@
                             <label>ছবি আপলোড</label><input type="file" id="prodImageFile" accept="image/*">
                             <button class="btn" style="width:100%;" onclick="addProduct()">পণ্য যোগ করুন</button>
                         </div>
-                        <div class="panel">
-                            <h3>📋 পণ্য ও স্টক</h3>
-                            <div id="prodList"></div>
-                        </div>
+                        <div class="panel"><h3>📋 পণ্য ও স্টক</h3><div id="prodList"></div></div>
                     </div>
                 </div>
 
-                <!-- 8. BANNERS -->
+                <!-- BANNERS -->
                 <div class="view" id="view-banners">
                     <div class="two-col">
                         <div class="panel" id="addBanPanel">
@@ -401,35 +363,23 @@
                             <label>লিংক (ঐচ্ছিক)</label><input type="text" id="banLink" placeholder="https://...">
                             <button class="btn" style="width:100%;" onclick="addBanner()">ব্যানার যোগ করুন</button>
                         </div>
-                        <div class="panel">
-                            <h3>📋 ব্যানার লিস্ট</h3>
-                            <div id="bannerList"></div>
-                        </div>
+                        <div class="panel"><h3>📋 ব্যানার লিস্ট</h3><div id="bannerList"></div></div>
                     </div>
                 </div>
 
-                <!-- 9. CUSTOMERS -->
+                <!-- CUSTOMERS -->
                 <div class="view" id="view-customers">
-                    <div class="panel">
-                        <h3>👥 কাস্টমার তালিকা</h3>
-                        <div class="table-wrap">
-                            <table>
-                                <thead><tr><th>নাম</th><th>ফোন</th><th>মোট অর্ডার</th><th>ডেলিভারি</th><th>ফেরত</th><th>মোট কেনাকাটা</th><th>শেষ অর্ডার</th><th>Action</th></tr></thead>
-                                <tbody id="customerTableBody"></tbody>
-                            </table>
-                        </div>
+                    <div class="panel"><h3>👥 কাস্টমার তালিকা</h3>
+                        <div class="table-wrap"><table><thead><tr><th>নাম</th><th>ফোন</th><th>মোট অর্ডার</th><th>ডেলিভারি</th><th>ফেরত</th><th>মোট কেনাকাটা</th><th>শেষ অর্ডার</th><th>Action</th></tr></thead><tbody id="customerTableBody"></tbody></table></div>
                     </div>
                 </div>
 
-                <!-- 10. INCOMPLETE -->
+                <!-- INCOMPLETE -->
                 <div class="view" id="view-incomplete">
-                    <div class="panel">
-                        <h3>⏳ ইনকমপ্লিট অর্ডার</h3>
-                        <div id="incompleteList"></div>
-                    </div>
+                    <div class="panel"><h3>⏳ ইনকমপ্লিট অর্ডার</h3><div id="incompleteList"></div></div>
                 </div>
 
-                <!-- 11. EXPENSES -->
+                <!-- EXPENSES -->
                 <div class="view" id="view-expenses">
                     <div class="two-col">
                         <div class="panel">
@@ -455,15 +405,12 @@
                     </div>
                 </div>
 
-                <!-- 12. TRASH -->
+                <!-- TRASH -->
                 <div class="view" id="view-trash">
-                    <div class="panel">
-                        <h3>🗑️ ট্র্যাশ (৩০ দিন)</h3>
-                        <div id="trashList"></div>
-                    </div>
+                    <div class="panel"><h3>🗑️ ট্র্যাশ (৩০ দিন)</h3><div id="trashList"></div></div>
                 </div>
 
-                <!-- 13. COUPONS -->
+                <!-- COUPONS -->
                 <div class="view" id="view-coupons">
                     <div class="two-col">
                         <div class="panel">
@@ -474,14 +421,11 @@
                             <label>ব্যবহারের সীমা</label><input type="number" id="cpMaxUses" placeholder="100">
                             <button class="btn" style="width:100%;" onclick="addCoupon()">কুপন তৈরি করুন</button>
                         </div>
-                        <div class="panel">
-                            <h3>📋 কুপন তালিকা</h3>
-                            <div id="couponList"></div>
-                        </div>
+                        <div class="panel"><h3>📋 কুপন তালিকা</h3><div id="couponList"></div></div>
                     </div>
                 </div>
 
-                <!-- 14. MODERATORS -->
+                <!-- MODERATORS -->
                 <div class="view" id="view-moderators">
                     <div class="two-col">
                         <div class="panel">
@@ -492,14 +436,11 @@
                             <div class="perm-grid" id="permGrid"></div>
                             <button class="btn" style="width:100%;" onclick="createModerator()">স্টাফ তৈরি করুন</button>
                         </div>
-                        <div class="panel">
-                            <h3>📋 স্টাফ তালিকা</h3>
-                            <div id="modList"></div>
-                        </div>
+                        <div class="panel"><h3>📋 স্টাফ তালিকা</h3><div id="modList"></div></div>
                     </div>
                 </div>
 
-                <!-- 15. SETTINGS -->
+                <!-- SETTINGS -->
                 <div class="view" id="view-settings">
                     <div class="two-col">
                         <div class="panel">
@@ -523,7 +464,7 @@
                     </div>
                 </div>
 
-                <!-- 16. GUIDE -->
+                <!-- GUIDE -->
                 <div class="view" id="view-guide">
                     <div class="panel">
                         <h3>📖 ব্যবহারবিধি</h3>
@@ -543,12 +484,8 @@
 
     <!-- MODALS -->
     <div class="modal-overlay" id="historyModal">
-        <div class="modal-box">
-            <button class="modal-close" onclick="closeModal('historyModal')">&times;</button>
-            <div id="historyModalContent"></div>
-        </div>
+        <div class="modal-box"><button class="modal-close" onclick="closeModal('historyModal')">&times;</button><div id="historyModalContent"></div></div>
     </div>
-
     <div class="modal-overlay" id="manualOrderModal">
         <div class="modal-box">
             <button class="modal-close" onclick="closeModal('manualOrderModal')">&times;</button>
@@ -578,7 +515,7 @@
         let currentPermissions = {};
         let settings = { delivery_dhaka:70, delivery_sub:100, delivery_out:120, telegram_bot_token:'', telegram_chat_id:'', phone:'01560015111' };
 
-        /* ===== BIOMETRIC (WebAuthn) ===== */
+        /* ===== BIOMETRIC + AUTO SESSION FIX ===== */
         let bioCredId = localStorage.getItem('zf_bio_cred');
 
         function b64ToBuf(b64) {
@@ -591,7 +528,6 @@
             return btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
         }
 
-        // লগইন স্ক্রিনে বায়োমেট্রিক বাটন দেখানো
         if (bioCredId) document.getElementById('bioLoginBtn').classList.add('visible');
 
         async function biometricLogin() {
@@ -608,11 +544,17 @@
                     }
                 });
                 if (assertion) {
-                    const { data: { session } } = await supabaseClient.auth.getSession();
-                    if (session) {
-                        await initRole(session);
+                    const savedEmail = localStorage.getItem('zf_bio_email');
+                    const savedPass = localStorage.getItem('zf_bio_pass');
+                    if (savedEmail && savedPass) {
+                        const { data, error } = await supabaseClient.auth.signInWithPassword({ email: savedEmail, password: savedPass });
+                        if (error) {
+                            document.getElementById('loginError').innerText = 'সেশন মেয়াদোত্তীর্ণ। আবার পাসওয়ার্ড দিয়ে লগইন করুন।';
+                            return;
+                        }
+                        await initRole(data.session);
                     } else {
-                        document.getElementById('loginError').innerText = 'বায়োমেট্রিক সফল, তবে সেশন নেই। ইমেইল-পাসওয়ার্ড দিয়ে লগইন করুন।';
+                        document.getElementById('loginError').innerText = 'আগে একবার পাসওয়ার্ড দিয়ে লগইন করে বায়োমেট্রিক চালু করুন।';
                     }
                 }
             } catch (e) {
@@ -622,6 +564,9 @@
 
         async function enableBiometric() {
             if (!window.PublicKeyCredential) { alert('এই ডিভাইস/ব্রাউজারে বায়োমেট্রিক সাপোর্ট নেই।'); return; }
+            const email = document.getElementById('adminEmailLabel').innerText.trim();
+            const pass = prompt('নিরাপত্তার জন্য বর্তমান পাসওয়ার্ডটি দিন (শুধু একবার সেভ হবে):');
+            if (!pass) { alert('পাসওয়ার্ড ছাড়া চালু করা যাবে না।'); return; }
             try {
                 const challenge = new Uint8Array(32);
                 crypto.getRandomValues(challenge);
@@ -631,7 +576,7 @@
                     publicKey: {
                         challenge,
                         rp: { name: 'Zivelle Foods Admin' },
-                        user: { id: userId, name: document.getElementById('adminEmailLabel').innerText, displayName: 'Admin' },
+                        user: { id: userId, name: email, displayName: 'Admin' },
                         pubKeyCredParams: [{ type: 'public-key', alg: -7 }, { type: 'public-key', alg: -257 }],
                         authenticatorSelection: { authenticatorAttachment: 'platform', userVerification: 'required' },
                         timeout: 60000
@@ -640,11 +585,13 @@
                 if (cred) {
                     const id = bufToB64(cred.rawId);
                     localStorage.setItem('zf_bio_cred', id);
+                    localStorage.setItem('zf_bio_email', email);
+                    localStorage.setItem('zf_bio_pass', pass);
                     bioCredId = id;
                     document.getElementById('bioLoginBtn').classList.add('visible');
                     document.getElementById('bioSetupBtn').classList.add('enabled');
                     document.getElementById('bioSetupBtn').innerHTML = '<i class="fa-solid fa-check"></i> বায়োমেট্রিক চালু';
-                    alert('✅ বায়োমেট্রিক লগইন চালু হয়েছে! লগআউট করে ফিঙ্গারপ্রিন্ট/ফেস দিয়ে ঢুকতে পারবেন।');
+                    alert('✅ বায়োমেট্রিক লগইন চালু হয়েছে!');
                 }
             } catch (e) {
                 alert('বায়োমেট্রিক চালু করা যায়নি: ' + e.message);
@@ -812,7 +759,7 @@
             const chatId = settings.telegram_chat_id;
             if (!token || !chatId) return;
             const itemsText = Array.isArray(order.items) ? order.items.map(i => `${i.name} × ${i.qty}`).join(', ') : (order.items_text || '');
-            const msg = `🛒 নতুন অর্ডার #ZF${order.id}\n👤 ${order.customer_name}\n📞 ${order.phone}\n📍 ${order.address}\n📦 ${itemsText}\n💰 মোট: ৳${order.total}\n🔗 https://zivellefoods.com/admin.html`;
+            const msg = `🛒 নতুন অর্ডার #ZF${order.id}\n👤 ${order.customer_name}\n📞 ${order.phone}\n📍 ${order.address}\n📦 ${itemsText}\n💰 মোট: ৳${order.total}`;
             try {
                 await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
                     method: 'POST', headers: { 'Content-Type': 'application/json' },
@@ -843,16 +790,9 @@
             document.getElementById('stMonthProfit').innerText = '৳' + fmtNum(monthProfit);
             document.getElementById('stPending').innerText = fmtNum(pending);
 
-            renderChart();
-            renderRecentCalls();
-            renderFullOrders();
-            renderCallingQueue();
-            renderCustomers();
-            renderChatList();
-            renderFraudChecker();
-            renderLandingPages();
-            renderLowStock();
-            renderTrash();
+            renderChart(); renderRecentCalls(); renderFullOrders(); renderCallingQueue();
+            renderCustomers(); renderChatList(); renderFraudChecker(); renderLandingPages();
+            renderLowStock(); renderTrash();
         }
 
         function renderChart() {
@@ -908,8 +848,7 @@
                 <div class="order-item-card">
                     <div class="order-head">
                         <strong>#ZF${o.id} - ${o.customer_name}</strong>
-                        ${editAllowed ? `
-                        <select onchange="updateOrderStatus(${o.id}, this.value)">
+                        ${editAllowed ? `<select onchange="updateOrderStatus(${o.id}, this.value)">
                             ${['Pending','Confirmed','Ready to ship','Hold','Shipped','Delivered','Cancelled','Returned'].map(s => `<option value="${s}" ${st===s?'selected':''}>${s}</option>`).join('')}
                         </select>` : statusBadge(st)}
                     </div>
@@ -933,13 +872,9 @@
             const body = document.getElementById('callingTableBody');
             if (!body) return;
             body.innerHTML = ordersData.slice(0, 15).map(o => `
-                <tr>
-                    <td>#ZF${o.id}</td>
-                    <td>${o.customer_name}<br>${o.phone}</td>
-                    <td>${statusBadge(o.status)}</td>
-                    <td>${Array.isArray(o.items) ? o.items.map(i => i.name).join(', ') : ''}</td>
-                    <td><button class="btn btn-sm btn-outline" onclick="openOrderDetail(${o.id})">Update</button></td>
-                </tr>
+                <tr><td>#ZF${o.id}</td><td>${o.customer_name}<br>${o.phone}</td><td>${statusBadge(o.status)}</td>
+                <td>${Array.isArray(o.items) ? o.items.map(i => i.name).join(', ') : ''}</td>
+                <td><button class="btn btn-sm btn-outline" onclick="openOrderDetail(${o.id})">Update</button></td></tr>
             `).join('');
         }
 
@@ -970,27 +905,18 @@
         async function saveOrderNote(id) {
             const note = document.getElementById('orderNoteInput').value;
             await supabaseClient.from('orders').update({ note }).eq('id', id);
-            alert('✅ নোট সেভ হয়েছে!');
-            loadOrders();
+            alert('✅ নোট সেভ হয়েছে!'); loadOrders();
         }
 
         async function printInvoice(id) {
             const o = ordersData.find(x => x.id === id);
             if (!o) return;
             const win = window.open('', '_blank');
-            win.document.write(`
-                <html><head><title>Invoice #ZF${o.id}</title></head>
-                <body style="font-family:sans-serif; padding:20px;">
-                    <h2>Zivelle Foods</h2>
-                    <p>ইনভয়েস #ZF${o.id}</p>
-                    <p><strong>${o.customer_name}</strong><br>${o.phone}<br>${o.address}</p>
-                    <hr>
-                    <p>${Array.isArray(o.items) ? o.items.map(i => `${i.name} × ${i.qty}`).join('<br>') : ''}</p>
-                    <hr>
-                    <h3>মোট: ৳${o.total}</h3>
-                    <script>window.print();<\/script>
-                </body></html>
-            `);
+            win.document.write(`<html><head><title>Invoice #ZF${o.id}</title></head><body style="font-family:sans-serif; padding:20px;">
+                <h2>Zivelle Foods</h2><p>ইনভয়েস #ZF${o.id}</p>
+                <p><strong>${o.customer_name}</strong><br>${o.phone}<br>${o.address}</p><hr>
+                <p>${Array.isArray(o.items) ? o.items.map(i => `${i.name} × ${i.qty}`).join('<br>') : ''}</p><hr>
+                <h3>মোট: ৳${o.total}</h3><script>window.print();<\/script></body></html>`);
             win.document.close();
         }
 
@@ -1075,10 +1001,7 @@
             const box = document.getElementById('fraudUserResult');
             if (!ph) { alert('নম্বর দিন!'); return; }
             const matched = ordersData.filter(o => String(o.phone).includes(ph));
-            if (!matched.length) {
-                box.innerHTML = `<div class="panel" style="border-left:4px solid var(--red);"><strong>⚠️ ঝুঁকিপূর্ণ/নতুন:</strong> এই নম্বরে কোনো অর্ডার নেই।</div>`;
-                return;
-            }
+            if (!matched.length) { box.innerHTML = `<div class="panel" style="border-left:4px solid var(--red);"><strong>⚠️ ঝুঁকিপূর্ণ/নতুন:</strong> এই নম্বরে কোনো অর্ডার নেই।</div>`; return; }
             const del = matched.filter(o => o.status === 'Delivered').length;
             const can = matched.filter(o => o.status === 'Cancelled' || o.status === 'Returned').length;
             const color = can > del ? 'var(--red)' : (del > 0 ? 'var(--green)' : 'var(--yellow)');
@@ -1093,13 +1016,8 @@
             if (!o) return;
             try {
                 const res = await fetch('https://portal.packzy.com/api/v1/create_order', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json', 'Api-Key': key, 'Secret-Key': secret },
-                    body: JSON.stringify({
-                        invoice: 'ZF' + o.id, recipient_name: o.customer_name,
-                        recipient_phone: o.phone, recipient_address: o.address,
-                        cod_amount: o.total, note: o.note || ''
-                    })
+                    method: 'POST', headers: { 'Content-Type': 'application/json', 'Api-Key': key, 'Secret-Key': secret },
+                    body: JSON.stringify({ invoice: 'ZF' + o.id, recipient_name: o.customer_name, recipient_phone: o.phone, recipient_address: o.address, cod_amount: o.total, note: o.note || '' })
                 });
                 const data = await res.json();
                 if (data.consignment) {
@@ -1265,11 +1183,8 @@
                 ? '<tr><td colspan="8" style="text-align:center;">কোনো কাস্টমার নেই।</td></tr>'
                 : list.map(c => `
                     <tr>
-                        <td><strong>${c.name}</strong></td>
-                        <td>${c.phone}</td>
-                        <td>${fmtNum(c.count)}</td>
-                        <td>${fmtNum(c.delivered)}</td>
-                        <td>${fmtNum(c.returned)}</td>
+                        <td><strong>${c.name}</strong></td><td>${c.phone}</td>
+                        <td>${fmtNum(c.count)}</td><td>${fmtNum(c.delivered)}</td><td>${fmtNum(c.returned)}</td>
                         <td><strong>৳${fmtNum(c.totalSpent)}</strong></td>
                         <td>${c.last ? new Date(c.last).toLocaleDateString('bn-BD') : '-'}</td>
                         <td><button class="btn btn-sm btn-outline" onclick="openCustomerHistory('${c.phone}')">History</button></td>
