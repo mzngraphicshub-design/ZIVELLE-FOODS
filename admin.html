@@ -15,11 +15,11 @@
         }
         body { background: var(--bg); color: var(--text); }
 
-        /* LOGIN */
+        /* LOGIN + BIOMETRIC */
         .login-wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
         .login-box {
             background: var(--white); padding: 32px; border-radius: 16px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.08); width: 100%; max-width: 380px; text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08); width: 100%; max-width: 390px; text-align: center;
         }
         .login-box h2 { color: var(--orange); margin-bottom: 6px; }
         .login-box p { color: var(--gray); font-size: 0.9rem; margin-bottom: 18px; }
@@ -31,63 +31,63 @@
             width: 100%; background: var(--orange); color: white; border: none;
             padding: 12px; border-radius: 8px; font-weight: bold; cursor: pointer;
         }
+        .bio-btn {
+            width: 100%; background: #1E293B; color: white; border: none;
+            padding: 12px; border-radius: 8px; font-weight: bold; cursor: pointer;
+            margin-top: 10px; display: none; align-items: center; justify-content: center; gap: 8px;
+        }
+        .bio-btn.visible { display: flex; }
         .error-msg { color: var(--red); font-size: 0.88rem; margin-top: 8px; }
 
         /* APP */
         .app { display: none; min-height: 100vh; }
         .sidebar {
             width: 235px; background: var(--white); border-right: 1px solid var(--border);
-            position: fixed; top: 0; left: 0; height: 100vh; overflow-y: auto; padding: 16px 12px; z-index: 200;
+            position: fixed; top: 0; left: 0; height: 100vh; overflow-y: auto; padding: 14px 10px; z-index: 200;
         }
-        .logo-area { display: flex; align-items: center; gap: 8px; padding: 4px 8px 14px; border-bottom: 1px solid var(--border); margin-bottom: 10px; }
-        .logo-area img { height: 34px; border-radius: 6px; }
+        .logo-area { display: flex; align-items: center; gap: 8px; padding: 4px 8px 12px; border-bottom: 1px solid var(--border); margin-bottom: 8px; }
         .logo-area h4 { color: var(--orange); font-size: 1rem; }
-
         .search-menu {
             width: 100%; padding: 7px 10px; border: 1px solid var(--border);
-            border-radius: 8px; font-size: 0.85rem; margin-bottom: 10px;
+            border-radius: 8px; font-size: 0.84rem; margin-bottom: 8px;
         }
-        .nav-section { font-size: 0.72rem; color: #94A3B8; margin: 10px 8px 4px; text-transform: uppercase; letter-spacing: 0.5px; }
+        .nav-section { font-size: 0.7rem; color: #94A3B8; margin: 9px 8px 3px; text-transform: uppercase; }
         .nav-item {
-            display: flex; align-items: center; gap: 10px; padding: 8px 10px;
-            border-radius: 8px; color: #475569; cursor: pointer; font-size: 0.9rem; margin-bottom: 2px;
-            transition: 0.2s;
+            display: flex; align-items: center; gap: 9px; padding: 7px 9px;
+            border-radius: 8px; color: #475569; cursor: pointer; font-size: 0.86rem; margin-bottom: 2px;
         }
-        .nav-item i { width: 18px; text-align: center; }
+        .nav-item i { width: 16px; text-align: center; }
         .nav-item:hover { background: #F1F5F9; }
         .nav-item.active { background: var(--orange-light); color: var(--orange); font-weight: bold; }
-        .nav-badge { margin-left: auto; background: #7C3AED; color: white; font-size: 0.62rem; padding: 1px 5px; border-radius: 4px; }
+        .nav-badge { margin-left: auto; background: #7C3AED; color: white; font-size: 0.6rem; padding: 1px 5px; border-radius: 4px; }
 
         .main { margin-left: 235px; flex: 1; }
         .topbar {
-            background: var(--white); padding: 10px 20px; display: flex; justify-content: space-between;
+            background: var(--white); padding: 10px 18px; display: flex; justify-content: space-between;
             align-items: center; border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 100;
             flex-wrap: wrap; gap: 8px;
         }
-        .topbar h2 { font-size: 1.1rem; display: flex; align-items: center; gap: 10px; }
-        .top-right { display: flex; align-items: center; gap: 10px; font-size: 0.85rem; flex-wrap: wrap; }
+        .topbar h2 { font-size: 1.05rem; display: flex; align-items: center; gap: 8px; }
+        .top-right { display: flex; align-items: center; gap: 8px; font-size: 0.82rem; flex-wrap: wrap; }
         .lang-switch { display: flex; background: #F1F5F9; border-radius: 20px; padding: 3px; }
-        .lang-switch button {
-            border: none; background: transparent; padding: 4px 10px; border-radius: 16px;
-            cursor: pointer; font-size: 0.78rem; font-weight: bold; color: var(--gray);
-        }
+        .lang-switch button { border: none; background: transparent; padding: 4px 9px; border-radius: 16px; cursor: pointer; font-size: 0.75rem; font-weight: bold; color: var(--gray); }
         .lang-switch button.active { background: var(--orange); color: white; }
-        .admin-user { display: flex; align-items: center; gap: 8px; background: #F1F5F9; padding: 4px 10px; border-radius: 20px; }
-        .admin-user span { width: 24px; height: 24px; background: var(--orange); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 0.8rem; }
+        .admin-user { display: flex; align-items: center; gap: 6px; background: #F1F5F9; padding: 4px 9px; border-radius: 20px; }
+        .admin-user span { width: 22px; height: 22px; background: var(--orange); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 0.75rem; }
 
-        .content { padding: 18px 22px 50px; }
+        .content { padding: 16px 20px 50px; }
         .view { display: none; }
         .view.active { display: block; }
 
         /* CARDS */
-        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 12px; margin-bottom: 16px; }
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(155px, 1fr)); gap: 10px; margin-bottom: 14px; }
         .stat-card {
-            background: var(--white); border: 1px solid var(--border); border-radius: 12px; padding: 14px;
-            display: flex; align-items: center; gap: 10px;
+            background: var(--white); border: 1px solid var(--border); border-radius: 12px; padding: 12px;
+            display: flex; align-items: center; gap: 9px;
         }
-        .stat-icon { width: 38px; height: 38px; border-radius: 9px; display: flex; align-items: center; justify-content: center; font-size: 1rem; }
-        .stat-info span { font-size: 0.76rem; color: var(--gray); display: block; }
-        .stat-info strong { font-size: 1.25rem; }
+        .stat-icon { width: 36px; height: 36px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 0.95rem; }
+        .stat-info span { font-size: 0.74rem; color: var(--gray); display: block; }
+        .stat-info strong { font-size: 1.15rem; }
         .bg-orange { background: #FFF3E6; color: var(--orange); }
         .bg-green { background: #D1FAE5; color: var(--green); }
         .bg-red { background: #FEE2E2; color: var(--red); }
@@ -95,78 +95,68 @@
         .bg-purple { background: #EDE9FE; color: #7C3AED; }
         .bg-yellow { background: #FEF3C7; color: #D97706; }
 
-        .two-col { display: grid; grid-template-columns: 1.5fr 1fr; gap: 16px; margin-bottom: 16px; }
-        .panel { background: var(--white); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
-        .panel h3 { font-size: 1rem; margin-bottom: 12px; }
+        .two-col { display: grid; grid-template-columns: 1.4fr 1fr; gap: 14px; margin-bottom: 14px; }
+        .panel { background: var(--white); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+        .panel h3 { font-size: 0.96rem; margin-bottom: 10px; }
 
-        .bars { display: flex; align-items: flex-end; gap: 8px; height: 145px; padding-top: 12px; }
-        .bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 5px; font-size: 0.65rem; color: var(--gray); }
-        .bar { width: 100%; background: #F1F5F9; height: 98px; border-radius: 6px; position: relative; overflow: hidden; }
-        .bar-fill { position: absolute; bottom: 0; left: 0; width: 100%; background: var(--green); border-radius: 6px; }
-        .bar-fill.red { background: var(--red); }
+        .bars { display: flex; align-items: flex-end; gap: 6px; height: 130px; padding-top: 10px; }
+        .bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 0.62rem; color: var(--gray); }
+        .bar { width: 100%; background: #F1F5F9; height: 90px; border-radius: 5px; position: relative; overflow: hidden; }
+        .bar-fill { position: absolute; bottom: 0; left: 0; width: 100%; background: var(--green); border-radius: 5px; }
 
         .table-wrap { background: var(--white); border: 1px solid var(--border); border-radius: 12px; overflow-x: auto; }
-        table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
-        th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); }
-        th { color: var(--gray); font-size: 0.76rem; background: #F8FAFC; }
-        .badge { padding: 3px 9px; border-radius: 20px; font-size: 0.72rem; font-weight: bold; display: inline-block; }
-        .badge-green { background: #D1FAE5; color: #047857; }
-        .badge-blue { background: #DBEAFE; color: #1D4ED8; }
-        .badge-red { background: #FEE2E2; color: #B91C1C; }
-        .badge-orange { background: #FFEDD5; color: #C2410C; }
+        table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+        th, td { padding: 9px 10px; text-align: left; border-bottom: 1px solid var(--border); }
+        th { color: var(--gray); font-size: 0.74rem; background: #F8FAFC; }
+        .badge { padding: 3px 8px; border-radius: 20px; font-size: 0.7rem; font-weight: bold; display: inline-block; }
+        .badge-Pending { background: #FEF3C7; color: #B45309; }
+        .badge-Confirmed { background: #DBEAFE; color: #1D4ED8; }
+        .badge-Ready { background: #E0E7FF; color: #4338CA; }
+        .badge-Hold { background: #FDE68A; color: #92400E; }
+        .badge-Shipped { background: #CFFAFE; color: #0E7490; }
+        .badge-Delivered { background: #D1FAE5; color: #047857; }
+        .badge-Cancelled { background: #FEE2E2; color: #B91C1C; }
+        .badge-Returned { background: #FCE7F3; color: #9D174D; }
 
-        .btn { background: var(--orange); color: white; border: none; padding: 8px 14px; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 0.86rem; }
-        .btn-sm { padding: 5px 10px; font-size: 0.78rem; }
+        .btn { background: var(--orange); color: white; border: none; padding: 7px 13px; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 0.84rem; }
+        .btn-sm { padding: 4px 9px; font-size: 0.76rem; }
         .btn-outline { background: white; color: var(--orange); border: 1px solid var(--orange); }
-        input[type=text], input[type=number], input[type=email], input[type=password], select, textarea {
-            width: 100%; padding: 9px 12px; border: 1px solid var(--border); border-radius: 8px; font-family: 'Bornomala', sans-serif; font-size: 0.9rem; margin-bottom: 10px;
+        .btn-danger { background: var(--red); color: white; }
+        input[type=text], input[type=number], input[type=email], input[type=password], input[type=date], select, textarea {
+            width: 100%; padding: 8px 11px; border: 1px solid var(--border); border-radius: 8px;
+            font-family: 'Bornomala', sans-serif; font-size: 0.88rem; margin-bottom: 8px;
         }
-        label { font-size: 0.84rem; font-weight: bold; display: block; margin-bottom: 3px; }
+        label { font-size: 0.82rem; font-weight: bold; display: block; margin-bottom: 3px; }
 
-        .order-item-card { border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin-bottom: 10px; background: #FAFAFA; }
-        .order-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; flex-wrap: wrap; gap: 6px; }
-        .order-head select { width: auto; margin: 0; padding: 4px 10px; font-size: 0.82rem; border-radius: 6px; }
+        .order-item-card { border: 1px solid var(--border); border-radius: 10px; padding: 11px; margin-bottom: 9px; background: #FAFAFA; }
+        .order-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; flex-wrap: wrap; gap: 6px; }
+        .order-head select { width: auto; margin: 0; padding: 3px 8px; font-size: 0.78rem; }
 
-        .chat-grid { display: grid; grid-template-columns: 280px 1fr; gap: 14px; height: calc(100vh - 140px); }
-        .chat-list { background: var(--white); border: 1px solid var(--border); border-radius: 12px; overflow-y: auto; }
-        .chat-item { display: flex; gap: 10px; padding: 12px; border-bottom: 1px solid #F1F5F9; cursor: pointer; }
-        .chat-item.active { background: var(--orange-light); }
-        .chat-avatar { width: 36px; height: 36px; border-radius: 50%; background: #E2E8F0; display: flex; align-items: center; justify-content: center; font-weight: bold; color: var(--orange); }
-        .chat-box { background: var(--white); border: 1px solid var(--border); border-radius: 12px; display: flex; flex-direction: column; overflow: hidden; }
-        .chat-header { padding: 12px 16px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
-        .chat-body { flex: 1; padding: 16px; overflow-y: auto; background: #F8FAFC; display: flex; flex-direction: column; justify-content: center; align-items: center; color: var(--gray); }
-        .chat-input { display: flex; gap: 8px; padding: 12px; border-top: 1px solid var(--border); }
-        .chat-input input { margin-bottom: 0; }
-
-        .gauge-box { text-align: center; padding: 15px; }
+        .gauge-box { text-align: center; padding: 12px; }
         .gauge-circle {
-            width: 145px; height: 145px; border-radius: 50%; margin: 0 auto 12px;
+            width: 130px; height: 130px; border-radius: 50%; margin: 0 auto 10px;
             background: conic-gradient(var(--green) 0%, #E2E8F0 0);
             display: flex; align-items: center; justify-content: center;
         }
-        .gauge-inner { width: 112px; height: 112px; background: white; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; }
-        .gauge-inner strong { font-size: 1.35rem; color: var(--green); }
+        .gauge-inner { width: 100px; height: 100px; background: white; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; }
 
         .perm-grid {
-            display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px;
-            background: #F8FAFC; padding: 12px; border-radius: 10px; border: 1px solid var(--border); margin-bottom: 12px;
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 7px;
+            background: #F8FAFC; padding: 10px; border-radius: 10px; border: 1px solid var(--border); margin-bottom: 10px;
         }
-        .perm-item { display: flex; align-items: center; gap: 6px; font-size: 0.86rem; background: #fff; padding: 6px 8px; border-radius: 6px; border: 1px solid #eee; }
+        .perm-item { display: flex; align-items: center; gap: 5px; font-size: 0.82rem; background: #fff; padding: 5px 7px; border-radius: 6px; border: 1px solid #eee; }
         .perm-item input[type=checkbox] { margin: 0; width: auto; }
-        .mod-card { border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin-bottom: 10px; background: #FAFAFA; }
-        .mod-card code { background: #F1F5F9; padding: 2px 6px; border-radius: 4px; font-size: 0.78rem; }
 
-        .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 500; display: none; align-items: center; justify-content: center; padding: 15px; }
+        .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 500; display: none; align-items: center; justify-content: center; padding: 14px; }
         .modal-overlay.active { display: flex; }
-        .modal-box { background: white; width: 100%; max-width: 520px; border-radius: 14px; padding: 20px; max-height: 85vh; overflow-y: auto; position: relative; }
-        .modal-close { position: absolute; top: 12px; right: 16px; background: none; border: none; font-size: 1.4rem; cursor: pointer; }
+        .modal-box { background: white; width: 100%; max-width: 560px; border-radius: 14px; padding: 18px; max-height: 85vh; overflow-y: auto; position: relative; }
+        .modal-close { position: absolute; top: 10px; right: 14px; background: none; border: none; font-size: 1.35rem; cursor: pointer; }
 
         @media (max-width: 900px) {
             .sidebar { left: -245px; transition: 0.3s; }
             .sidebar.open { left: 0; }
             .main { margin-left: 0; }
-            .two-col, .chat-grid { grid-template-columns: 1fr; }
-            .chat-grid { height: auto; }
+            .two-col { grid-template-columns: 1fr; }
         }
     </style>
 </head>
@@ -175,11 +165,14 @@
     <!-- LOGIN -->
     <div class="login-wrap" id="loginScreen">
         <div class="login-box">
-            <h2>🔐 Login</h2>
-            <p data-i18n="loginSub">Zivelle Foods ম্যানেজমেন্ট ড্যাশবোর্ড</p>
+            <h2>🔐 Admin Login</h2>
+            <p>Zivelle Foods ম্যানেজমেন্ট ড্যাশবোর্ড</p>
             <input type="email" id="loginEmail" placeholder="admin@zivellefoods.com">
             <input type="password" id="loginPassword" placeholder="Password">
-            <button class="login-btn" onclick="login()" data-i18n="loginBtn">লগইন করুন</button>
+            <button class="login-btn" onclick="login()">লগইন করুন</button>
+            <button class="bio-btn" id="bioLoginBtn" onclick="biometricLogin()">
+                <i class="fa-solid fa-fingerprint"></i> বায়োমেট্রিক লগইন (ফিঙ্গারপ্রিন্ট / ফেস)
+            </button>
             <p class="error-msg" id="loginError"></p>
         </div>
     </div>
@@ -187,58 +180,37 @@
     <!-- APP -->
     <div class="app" id="appPanel">
         <aside class="sidebar" id="sidebar">
-            <div class="logo-area">
-                <img src="logo.jpg" onerror="this.style.display='none'">
-                <h4>জিভেল ফুডস</h4>
-            </div>
+            <div class="logo-area"><h4>জিভেল ফুডস</h4></div>
+            <input type="text" class="search-menu" id="menuSearch" placeholder="Search menu..." oninput="filterMenu()">
 
-            <input type="text" class="search-menu" id="menuSearch" placeholder="Search menu / মেনু খুঁজুন..." oninput="filterMenu()">
+            <div class="nav-section">Overview</div>
+            <div class="nav-item active" data-perm="dashboard" data-view="dashboard" data-keys="dashboard home" onclick="showView('dashboard', this)"><i class="fa-solid fa-gauge"></i> ড্যাশবোর্ড</div>
+            <div class="nav-item" data-perm="orders" data-view="orders" data-keys="orders order অর্ডার" onclick="showView('orders', this)"><i class="fa-solid fa-cart-shopping"></i> অর্ডারসমূহ</div>
 
-            <div class="nav-section" data-i18n="secOverview">Overview</div>
-            <div class="nav-item active" data-perm="dashboard" data-view="dashboard" data-keys="dashboard ড্যাশবোর্ড home" onclick="showView('dashboard', this)">
-                <i class="fa-solid fa-gauge"></i> <span data-i18n="navDashboard">Dashboard</span>
-            </div>
-            <div class="nav-item" data-perm="orders" data-view="orders" data-keys="orders অর্ডার order" onclick="showView('orders', this)">
-                <i class="fa-solid fa-cart-shopping"></i> <span data-i18n="navOrders">অর্ডারসমূহ</span>
-            </div>
+            <div class="nav-section">Advanced</div>
+            <div class="nav-item" data-perm="aiChat" data-view="aiChat" data-keys="chat ai" onclick="showView('aiChat', this)"><i class="fa-solid fa-comments"></i> AI Chat</div>
+            <div class="nav-item" data-perm="aiCalling" data-view="aiCalling" data-keys="call calling" onclick="showView('aiCalling', this)"><i class="fa-solid fa-phone-volume"></i> AI Calling</div>
+            <div class="nav-item" data-perm="fraud" data-view="fraud" data-keys="fraud risk" onclick="showView('fraud', this)"><i class="fa-solid fa-shield-halved"></i> ফ্রড চেক</div>
+            <div class="nav-item" data-perm="landing" data-view="landing" data-keys="landing page" onclick="showView('landing', this)"><i class="fa-solid fa-window-restore"></i> ল্যান্ডিং পেজ</div>
 
-            <div class="nav-section" data-i18n="secAdvanced">Advanced</div>
-            <div class="nav-item" data-perm="aiChat" data-view="aiChat" data-keys="ai chat চ্যাট" onclick="showView('aiChat', this)">
-                <i class="fa-solid fa-comments"></i> <span data-i18n="navAiChat">AI Chat</span>
-            </div>
-            <div class="nav-item" data-perm="aiCalling" data-view="aiCalling" data-keys="calling agent call কল" onclick="showView('aiCalling', this)">
-                <i class="fa-solid fa-phone-volume"></i> <span data-i18n="navAiCall">AI Calling Agent</span>
-            </div>
-            <div class="nav-item" data-perm="fraud" data-view="fraud" data-keys="fraud risk চেক" onclick="showView('fraud', this)">
-                <i class="fa-solid fa-shield-halved"></i> <span data-i18n="navFraud">Fraud Checker</span>
-            </div>
-            <div class="nav-item" data-perm="landing" data-view="landing" data-keys="landing page পেজ" onclick="showView('landing', this)">
-                <i class="fa-solid fa-window-restore"></i> <span data-i18n="navLanding">Landing Page Builder</span> <span class="nav-badge">NEW</span>
-            </div>
+            <div class="nav-section">Catalog</div>
+            <div class="nav-item" data-perm="products" data-view="products" data-keys="products stock স্টক" onclick="showView('products', this)"><i class="fa-solid fa-box"></i> পণ্য ও স্টক</div>
+            <div class="nav-item" data-perm="banners" data-view="banners" data-keys="banner ব্যানার" onclick="showView('banners', this)"><i class="fa-solid fa-images"></i> ব্যানার</div>
+            <div class="nav-item" data-perm="coupons" data-view="coupons" data-keys="coupon কুপন" onclick="showView('coupons', this)"><i class="fa-solid fa-tags"></i> কুপন</div>
 
-            <div class="nav-section" data-i18n="secCatalog">Catalog</div>
-            <div class="nav-item" data-perm="products" data-view="products" data-keys="products প্রোডাক্ট" onclick="showView('products', this)">
-                <i class="fa-solid fa-box"></i> <span data-i18n="navProducts">প্রোডাক্ট</span>
-            </div>
-            <div class="nav-item" data-perm="banners" data-view="banners" data-keys="banner ব্যানার" onclick="showView('banners', this)">
-                <i class="fa-solid fa-images"></i> <span data-i18n="navBanners">ব্যানার</span>
-            </div>
+            <div class="nav-section">Sales</div>
+            <div class="nav-item" data-perm="customers" data-view="customers" data-keys="customers কাস্টমার" onclick="showView('customers', this)"><i class="fa-solid fa-users"></i> কাস্টমার</div>
+            <div class="nav-item" data-perm="incomplete" data-view="incomplete" data-keys="incomplete ফেলে দেওয়া" onclick="showView('incomplete', this)"><i class="fa-solid fa-hourglass-half"></i> ইনকমপ্লিট অর্ডার</div>
+            <div class="nav-item" data-perm="expenses" data-view="expenses" data-keys="expense খরচ লাভ" onclick="showView('expenses', this)"><i class="fa-solid fa-chart-pie"></i> খরচ ও লাভ-লস</div>
+            <div class="nav-item" data-perm="trash" data-view="trash" data-keys="trash ট্র্যাশ" onclick="showView('trash', this)"><i class="fa-solid fa-trash"></i> ট্র্যাশ (৩০ দিন)</div>
 
-            <div class="nav-section" data-i18n="secSales">Sales</div>
-            <div class="nav-item" data-perm="customers" data-view="customers" data-keys="customers কাস্টমার customer" onclick="showView('customers', this)">
-                <i class="fa-solid fa-users"></i> <span data-i18n="navCustomers">কাস্টমার লিস্ট</span>
-            </div>
-            <div class="nav-item" data-perm="coupons" data-view="coupons" data-keys="coupons কুপন" onclick="showView('coupons', this)">
-                <i class="fa-solid fa-tags"></i> <span data-i18n="navCoupons">কুপন</span>
-            </div>
+            <div class="nav-section">Control</div>
+            <div class="nav-item" id="navModerators" data-perm="moderators" data-view="moderators" data-keys="moderator staff স্টাফ" onclick="showView('moderators', this)"><i class="fa-solid fa-user-shield"></i> স্টাফ ও অ্যাক্সেস</div>
+            <div class="nav-item" data-perm="settings" data-view="settings" data-keys="settings সেটিংস" onclick="showView('settings', this)"><i class="fa-solid fa-gear"></i> সেটিংস ও ব্যাকআপ</div>
+            <div class="nav-item" data-perm="guide" data-view="guide" data-keys="guide গাইড" onclick="showView('guide', this)"><i class="fa-solid fa-book"></i> ব্যবহারবিধি</div>
 
-            <div class="nav-section" id="adminOnlySec">Admin Control</div>
-            <div class="nav-item" id="navModerators" data-perm="moderators" data-view="moderators" data-keys="moderator access permission মডারেটর পারমিশন" onclick="showView('moderators', this)">
-                <i class="fa-solid fa-user-shield"></i> <span>Moderators & Access</span>
-            </div>
-
-            <div style="margin-top:18px; padding:0 6px;">
-                <button class="btn" style="width:100%; background:#EF4444;" onclick="logout()" data-i18n="logoutBtn">লগআউট</button>
+            <div style="margin-top:14px; padding:0 6px;">
+                <button class="btn btn-danger" style="width:100%;" onclick="logout()">লগআউট</button>
             </div>
         </aside>
 
@@ -246,274 +218,320 @@
             <div class="topbar">
                 <h2>
                     <i class="fa-solid fa-bars" style="cursor:pointer;" onclick="document.getElementById('sidebar').classList.toggle('open')"></i>
-                    <span id="pageTitle">Dashboard</span>
+                    <span id="pageTitle">ড্যাশবোর্ড</span>
                 </h2>
                 <div class="top-right">
-                    <span id="roleBadge" class="badge badge-green">ADMIN</span>
+                    <span id="roleBadge" class="badge badge-Delivered">ADMIN</span>
                     <div class="lang-switch">
                         <button id="langEn" onclick="setLang('en')">EN</button>
                         <button id="langBn" class="active" onclick="setLang('bn')">বাংলা</button>
                         <button id="langBl" onclick="setLang('bl')">Banglish</button>
                     </div>
-                    <div class="admin-user">
-                        <span id="userAvatar">Z</span>
-                        <strong style="font-size:0.8rem;" id="adminEmailLabel">Zivelle Admin</strong>
-                    </div>
+                    <div class="admin-user"><span id="userAvatar">Z</span><strong id="adminEmailLabel">admin</strong></div>
                 </div>
             </div>
 
             <div class="content">
 
-                <!-- DASHBOARD -->
+                <!-- 1. DASHBOARD -->
                 <div class="view active" id="view-dashboard">
-                    <div style="display:flex; justify-content:flex-end; margin-bottom:10px;">
-                        <button class="btn btn-outline btn-sm" onclick="loadOrders()">Refresh</button>
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; flex-wrap:wrap; gap:8px;">
+                        <button class="btn btn-outline btn-sm" onclick="loadAll()">🔄 রিফ্রেশ</button>
+                        <button class="btn btn-sm" onclick="openManualOrderModal()">+ হাতে নতুন অর্ডার</button>
                     </div>
                     <div class="stats-grid">
-                        <div class="stat-card"><div class="stat-icon bg-orange"><i class="fa-solid fa-phone"></i></div><div class="stat-info"><span data-i18n="stTotalCalls">Total Orders / Calls</span><strong id="stTotal">০</strong></div></div>
-                        <div class="stat-card"><div class="stat-icon bg-green"><i class="fa-solid fa-circle-check"></i></div><div class="stat-info"><span data-i18n="stConfirmed">Confirmed</span><strong id="stConfirmed">০</strong></div></div>
-                        <div class="stat-card"><div class="stat-icon bg-red"><i class="fa-solid fa-circle-xmark"></i></div><div class="stat-info"><span data-i18n="stCancelled">Cancelled</span><strong id="stCancelled">০</strong></div></div>
-                        <div class="stat-card"><div class="stat-icon bg-purple"><i class="fa-solid fa-chart-line"></i></div><div class="stat-info"><span data-i18n="stRate">Confirm Rate</span><strong id="stRate">০%</strong></div></div>
-                        <div class="stat-card"><div class="stat-icon bg-yellow"><i class="fa-solid fa-clock"></i></div><div class="stat-info"><span data-i18n="stPending">Pending</span><strong id="stPending">০</strong></div></div>
-                        <div class="stat-card"><div class="stat-icon bg-blue"><i class="fa-solid fa-truck-fast"></i></div><div class="stat-info"><span data-i18n="stDelivered">Delivered</span><strong id="stDelivered">০</strong></div></div>
-                        <div class="stat-card"><div class="stat-icon bg-orange"><i class="fa-solid fa-phone-slash"></i></div><div class="stat-info"><span data-i18n="stNoAnswer">Not Answered</span><strong id="stNoAnswer">০</strong></div></div>
-                        <div class="stat-card"><div class="stat-icon bg-red"><i class="fa-solid fa-triangle-exclamation"></i></div><div class="stat-info"><span data-i18n="stFailed">Failed / No Result</span><strong id="stFailed">০</strong></div></div>
+                        <div class="stat-card"><div class="stat-icon bg-orange"><i class="fa-solid fa-coins"></i></div><div class="stat-info"><span>এই মাসের বিক্রি</span><strong id="stMonthSales">০৳</strong></div></div>
+                        <div class="stat-card"><div class="stat-icon bg-green"><i class="fa-solid fa-sack-dollar"></i></div><div class="stat-info"><span>নিট লাভ (আনুমানিক)</span><strong id="stMonthProfit">০৳</strong></div></div>
+                        <div class="stat-card"><div class="stat-icon bg-yellow"><i class="fa-solid fa-clock"></i></div><div class="stat-info"><span>কনফার্ম বাকি</span><strong id="stPending">০</strong></div></div>
+                        <div class="stat-card"><div class="stat-icon bg-blue"><i class="fa-solid fa-boxes-stacked"></i></div><div class="stat-info"><span>কম স্টক পণ্য</span><strong id="stLowStock">০</strong></div></div>
                     </div>
 
                     <div class="two-col">
                         <div class="panel">
-                            <h3 data-i18n="chartTitle">Confirmed vs Cancelled (14 Days)</h3>
+                            <h3>গত ৭ দিনের বিক্রি (গ্রাফ)</h3>
                             <div class="bars" id="chartBars"></div>
-                            <div style="display:flex; gap:16px; font-size:0.78rem; margin-top:8px;">
-                                <span><i class="fa-solid fa-square" style="color:var(--green);"></i> <span data-i18n="legendConfirmed">Confirmed</span></span>
-                                <span><i class="fa-solid fa-square" style="color:var(--red);"></i> <span data-i18n="legendCancelled">Cancelled</span></span>
-                            </div>
                         </div>
                         <div class="panel">
-                            <h3 data-i18n="checklistTitle">Setup Checklist</h3>
-                            <p style="font-size:0.86rem; color:#475569; line-height:1.8;">
-                                ✅ <span data-i18n="chk1">Calling service ready</span><br>
-                                ✅ <span data-i18n="chk2">Live-sync active (Supabase)</span><br>
-                                ✅ <span data-i18n="chk3">Auto-queue active</span><br>
-                                ✅ <span data-i18n="chk4">Calling hours open</span>
-                            </p>
-                            <hr style="margin:10px 0; border:none; border-top:1px solid var(--border);">
-                            <h3 data-i18n="testCallTitle">Test / Manual Call</h3>
-                            <input type="text" id="manualCallOrder" placeholder="Order ID / #ZF1">
-                            <button class="btn" style="width:100%;" onclick="manualCall()" data-i18n="placeCallBtn">Place Call</button>
+                            <h3>⚠️ কম স্টকের পণ্য</h3>
+                            <div id="lowStockList" style="font-size:0.85rem; color:var(--gray);">লোড হচ্ছে...</div>
                         </div>
                     </div>
 
-                    <h3 style="margin-bottom:8px;" data-i18n="recentCallsTitle">Recent Calls / Orders</h3>
+                    <h3 style="margin-bottom:6px;">সাম্প্রতিক অর্ডার</h3>
                     <div class="table-wrap">
                         <table>
-                            <thead>
-                                <tr>
-                                    <th data-i18n="thOrder">ORDER</th>
-                                    <th data-i18n="thCustomer">CUSTOMER</th>
-                                    <th data-i18n="thStatus">ORDER STATUS</th>
-                                    <th data-i18n="thCallStatus">CALL STATUS</th>
-                                    <th data-i18n="thResult">RESULT</th>
-                                </tr>
-                            </thead>
+                            <thead><tr><th>ORDER</th><th>CUSTOMER</th><th>STATUS</th><th>AMOUNT</th><th>ACTION</th></tr></thead>
                             <tbody id="recentCallsBody"></tbody>
                         </table>
                     </div>
                 </div>
 
-                <!-- ORDERS -->
+                <!-- 2. ORDERS -->
                 <div class="view" id="view-orders">
                     <div class="panel">
-                        <h3 data-i18n="allOrdersTitle">সব অর্ডার ও কাস্টমার তথ্য</h3>
+                        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+                            <h3 style="margin:0;">সব অর্ডার</h3>
+                            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                                <button class="btn btn-outline btn-sm" onclick="openManualOrderModal()">+ নতুন অর্ডার</button>
+                                <button class="btn btn-outline btn-sm" onclick="downloadOrdersCSV()">⬇️ CSV</button>
+                            </div>
+                        </div>
+                        <div style="display:flex; gap:8px; margin-bottom:10px; flex-wrap:wrap;">
+                            <input type="text" id="orderSearch" placeholder="নম্বর, ফোন বা নাম দিয়ে খুঁজুন..." oninput="renderFullOrders()" style="flex:1; min-width:180px; margin:0;">
+                            <select id="orderStatusFilter" onchange="renderFullOrders()" style="width:auto; margin:0;">
+                                <option value="all">সব স্ট্যাটাস</option>
+                                <option value="Pending">Pending</option>
+                                <option value="Ready to ship">Ready to ship</option>
+                                <option value="Hold">Hold</option>
+                                <option value="Shipped">Shipped</option>
+                                <option value="Delivered">Delivered</option>
+                                <option value="Cancelled">Cancelled</option>
+                                <option value="Returned">Returned</option>
+                            </select>
+                        </div>
                         <div id="fullOrdersList"></div>
                     </div>
                 </div>
 
-                <!-- AI CALLING -->
+                <!-- 3. AI CALLING -->
                 <div class="view" id="view-aiCalling">
                     <div class="panel">
-                        <h3>AI Calling Agent — Live Queue</h3>
+                        <h3>AI Calling Queue</h3>
                         <div class="table-wrap">
                             <table>
-                                <thead>
-                                    <tr>
-                                        <th data-i18n="thOrder">ORDER</th>
-                                        <th data-i18n="thCustomer">CUSTOMER</th>
-                                        <th data-i18n="thStatus">STATUS</th>
-                                        <th>ITEMS</th>
-                                        <th>ACTION</th>
-                                    </tr>
-                                </thead>
+                                <thead><tr><th>ORDER</th><th>CUSTOMER</th><th>STATUS</th><th>ITEMS</th><th>ACTION</th></tr></thead>
                                 <tbody id="callingTableBody"></tbody>
                             </table>
                         </div>
                     </div>
                 </div>
 
-                <!-- FRAUD CHECKER (REAL DYNAMIC) -->
+                <!-- 4. FRAUD CHECKER -->
                 <div class="view" id="view-fraud">
-                    <div style="margin-bottom:12px;">
-                        <button class="btn btn-sm" data-i18n="courierRisk">Courier Risk Check</button>
-                        <button class="btn btn-outline btn-sm" data-i18n="userBehavior">User Behavior Check</button>
-                    </div>
                     <div class="stats-grid">
-                        <div class="stat-card"><div class="stat-info"><span data-i18n="avgDelivered">Avg. delivered rate</span><strong id="fraudAvgRate">০%</strong></div></div>
-                        <div class="stat-card"><div class="stat-info"><span data-i18n="avgParcels">Avg. total parcels</span><strong id="fraudTotal">০</strong></div></div>
-                        <div class="stat-card"><div class="stat-info"><span data-i18n="avgSuccess">Avg. success / cancel</span><strong id="fraudSuccess">০ / ০</strong></div></div>
-                        <div class="stat-card"><div class="stat-info"><span data-i18n="dailyChecks">Daily checks</span><strong id="fraudDaily">০/৫০</strong></div></div>
+                        <div class="stat-card"><div class="stat-info"><span>Avg. delivered rate</span><strong id="fraudAvgRate">০%</strong></div></div>
+                        <div class="stat-card"><div class="stat-info"><span>Total parcels</span><strong id="fraudTotal">০</strong></div></div>
+                        <div class="stat-card"><div class="stat-info"><span>Success / Cancel</span><strong id="fraudSuccess">০ / ০</strong></div></div>
+                        <div class="stat-card"><div class="stat-info"><span>Daily checks</span><strong id="fraudDaily">০/৫০</strong></div></div>
                     </div>
-                    <div style="display:flex; gap:10px; margin-bottom:14px;">
-                        <input type="text" id="fraudPhone" placeholder="01XXXXXXXXX" style="margin-bottom:0;">
-                        <button class="btn" onclick="checkFraud()" data-i18n="recheckBtn">Recheck</button>
+                    <div style="display:flex; gap:8px; margin-bottom:12px;">
+                        <input type="text" id="fraudPhone" placeholder="01XXXXXXXXX" style="margin:0;">
+                        <button class="btn" onclick="checkFraud()">Recheck</button>
                     </div>
                     <div class="two-col">
                         <div class="table-wrap">
                             <table>
-                                <thead><tr><th>COURIER / STATUS</th><th>TOTAL</th><th>SUCCESS</th><th>CANCEL</th><th>RATE</th></tr></thead>
+                                <thead><tr><th>STATUS</th><th>TOTAL</th><th>SUCCESS</th><th>CANCEL</th><th>RATE</th></tr></thead>
                                 <tbody id="fraudTableBody"></tbody>
                             </table>
                         </div>
                         <div class="panel gauge-box">
-                            <div class="gauge-circle" id="fraudGauge"><div class="gauge-inner"><strong id="gaugePercent">০%</strong><span style="font-size:0.75rem;">Delivered</span></div></div>
-                            <p style="color:green; font-weight:bold;" id="gaugeDeliveredText">০% Delivered</p>
-                            <p style="color:red; font-weight:bold;" id="gaugeCancelText">০% Cancelled</p>
-                            <p style="font-size:0.78rem; color:gray;" id="gaugeSubText">০ orders</p>
+                            <div class="gauge-circle" id="fraudGauge"><div class="gauge-inner"><strong id="gaugePercent">০%</strong><span style="font-size:0.72rem;">Delivered</span></div></div>
+                            <p style="color:green; font-weight:bold;" id="gaugeDeliveredText">০%</p>
+                            <p style="color:red; font-weight:bold;" id="gaugeCancelText">০%</p>
                         </div>
                     </div>
-                    <div id="fraudUserResult" style="margin-top:10px;"></div>
+                    <div id="fraudUserResult" style="margin-top:8px;"></div>
                 </div>
 
-                <!-- LANDING PAGE BUILDER (REAL FROM PRODUCTS) -->
+                <!-- 5. LANDING PAGES -->
                 <div class="view" id="view-landing">
-                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:8px;">
-                        <div><h3 data-i18n="landingTitle">Landing pages</h3><span style="font-size:0.82rem; color:gray;" id="landingSub">Live from products</span></div>
-                    </div>
-                    <div class="stats-grid">
-                        <div class="stat-card"><div class="stat-info"><span>LANDING PAGES</span><strong id="landingCount">০</strong></div></div>
-                        <div class="stat-card"><div class="stat-info"><span>ORDERS</span><strong id="landingOrders">০</strong></div></div>
-                        <div class="stat-card"><div class="stat-info"><span>CONVERSION</span><strong>2.6%</strong></div></div>
-                    </div>
-                    <div class="table-wrap">
-                        <table>
-                            <thead><tr><th>ID</th><th>PRODUCT</th><th>TITLE</th><th>SLUG / URL</th><th>STATUS</th><th>PERFORMANCE</th></tr></thead>
-                            <tbody id="landingTableBody"></tbody>
-                        </table>
-                    </div>
-                </div>
-
-                <!-- AI CHAT -->
-                <div class="view" id="view-aiChat">
-                    <div class="chat-grid">
-                        <div class="chat-list" id="chatListBox"></div>
-                        <div class="chat-box">
-                            <div class="chat-header">
-                                <div><strong id="chatCustName">Customer</strong><br><span id="chatCustPhone" style="font-size:0.78rem; color:gray;"></span></div>
-                                <span class="badge badge-green">AI reply</span>
-                            </div>
-                            <div class="chat-body" id="chatBodyArea"></div>
-                            <div class="chat-input">
-                                <input type="text" placeholder="Type a message...">
-                                <button class="btn" data-i18n="sendBtn">পাঠান</button>
-                            </div>
+                    <div class="panel">
+                        <h3>ল্যান্ডিং পেজ ও অ্যাডস পেজ</h3>
+                        <p style="font-size:0.85rem; color:var(--gray); margin-bottom:10px;">প্রতিটি প্রোডাক্টের জন্য অটো অফার ল্যান্ডিং পেজ। কাস্টমাইজ করতে কোডে <code>landing</code> টেবিল ব্যবহার করুন।</p>
+                        <div class="table-wrap">
+                            <table>
+                                <thead><tr><th>ID</th><th>PRODUCT</th><th>SLUG / URL</th><th>STATUS</th><th>ORDERS</th></tr></thead>
+                                <tbody id="landingTableBody"></tbody>
+                            </table>
                         </div>
                     </div>
                 </div>
 
-                <!-- PRODUCTS -->
+                <!-- 6. AI CHAT -->
+                <div class="view" id="view-aiChat">
+                    <div class="panel">
+                        <h3>AI Chat / কাস্টমার মেসেজ</h3>
+                        <p style="font-size:0.85rem; color:var(--gray);">কাস্টমার অর্ডার থেকে লিস্ট তৈরি হচ্ছে...</p>
+                        <div id="chatListBox" style="margin-top:10px;"></div>
+                    </div>
+                </div>
+
+                <!-- 7. PRODUCTS & STOCK -->
                 <div class="view" id="view-products">
                     <div class="two-col">
                         <div class="panel" id="addProdPanel">
-                            <h3 data-i18n="addProdTitle">➕ নতুন প্রোডাক্ট যোগ করুন</h3>
-                            <label data-i18n="lblProdName">প্রোডাক্টের নাম *</label>
-                            <input type="text" id="prodName">
-                            <label data-i18n="lblProdCat">ক্যাটাগরি *</label>
+                            <h3>➕ নতুন পণ্য</h3>
+                            <label>নাম *</label><input type="text" id="prodName">
+                            <label>ক্যাটাগরি *</label>
                             <select id="prodCategory">
-                                <option value="খেজুর">খেজুর</option>
-                                <option value="মধু">মধু</option>
-                                <option value="গুড়">গুড়</option>
-                                <option value="বাদাম">বাদাম ও বীজ</option>
+                                <option value="খেজুর">খেজুর</option><option value="মধু">মধু</option>
+                                <option value="গুড়">গুড়</option><option value="বাদাম">বাদাম</option>
                                 <option value="তেল">তেল ও ঘি</option>
                             </select>
-                            <label data-i18n="lblProdPrice">বিক্রয় মূল্য (৳) *</label>
-                            <input type="number" id="prodPrice">
-                            <label data-i18n="lblProdOld">আগের মূল্য (ঐচ্ছিক)</label>
-                            <input type="number" id="prodOldPrice">
-                            <label data-i18n="lblProdImg">ছবি আপলোড</label>
-                            <input type="file" id="prodImageFile" accept="image/*">
-                            <button class="btn" style="width:100%;" onclick="addProduct()" data-i18n="btnAddProd">প্রোডাক্ট যোগ করুন</button>
+                            <label>বিক্রয় মূল্য *</label><input type="number" id="prodPrice">
+                            <label>কেনা দাম (লাভ হিসাবের জন্য)</label><input type="number" id="prodCost" placeholder="যেমন: 1000">
+                            <label>আগের মূল্য</label><input type="number" id="prodOldPrice">
+                            <label>স্টক পরিমাণ</label><input type="number" id="prodStock" placeholder="50">
+                            <label>সাইজ (ঐচ্ছিক)</label><input type="text" id="prodSize" placeholder="১ কেজি">
+                            <label>ছবি আপলোড</label><input type="file" id="prodImageFile" accept="image/*">
+                            <button class="btn" style="width:100%;" onclick="addProduct()">পণ্য যোগ করুন</button>
                         </div>
                         <div class="panel">
-                            <h3 data-i18n="prodListTitle">📋 প্রোডাক্ট লিস্ট</h3>
+                            <h3>📋 পণ্য ও স্টক</h3>
                             <div id="prodList"></div>
                         </div>
                     </div>
                 </div>
 
-                <!-- BANNERS -->
+                <!-- 8. BANNERS -->
                 <div class="view" id="view-banners">
                     <div class="two-col">
                         <div class="panel" id="addBanPanel">
-                            <h3 data-i18n="addBanTitle">🖼️ নতুন ব্যানার আপলোড</h3>
-                            <label data-i18n="lblBanImg">ব্যানারের ছবি (16:9) *</label>
-                            <input type="file" id="banImageFile" accept="image/*">
-                            <button class="btn" style="width:100%;" onclick="addBanner()" data-i18n="btnAddBan">ব্যানার যোগ করুন</button>
+                            <h3>🖼️ নতুন ব্যানার</h3>
+                            <label>ব্যানারের ছবি *</label><input type="file" id="banImageFile" accept="image/*">
+                            <label>লিংক (ঐচ্ছিক)</label><input type="text" id="banLink" placeholder="https://...">
+                            <button class="btn" style="width:100%;" onclick="addBanner()">ব্যানার যোগ করুন</button>
                         </div>
                         <div class="panel">
-                            <h3 data-i18n="banListTitle">📋 ব্যানার লিস্ট</h3>
+                            <h3>📋 ব্যানার লিস্ট</h3>
                             <div id="bannerList"></div>
                         </div>
                     </div>
                 </div>
 
-                <!-- CUSTOMERS -->
+                <!-- 9. CUSTOMERS -->
                 <div class="view" id="view-customers">
                     <div class="panel">
-                        <h3 data-i18n="custListTitle">👥 কাস্টমার লিস্ট</h3>
+                        <h3>👥 কাস্টমার তালিকা</h3>
                         <div class="table-wrap">
                             <table>
-                                <thead>
-                                    <tr>
-                                        <th data-i18n="thName">নাম</th>
-                                        <th data-i18n="thPhone">মোবাইল</th>
-                                        <th data-i18n="thAddress">ঠিকানা</th>
-                                        <th data-i18n="thTotalOrders">মোট অর্ডার</th>
-                                        <th>মোট কেনাকাটা</th>
-                                        <th>History</th>
-                                    </tr>
-                                </thead>
+                                <thead><tr><th>নাম</th><th>ফোন</th><th>মোট অর্ডার</th><th>ডেলিভারি</th><th>ফেরত</th><th>মোট কেনাকাটা</th><th>শেষ অর্ডার</th><th>Action</th></tr></thead>
                                 <tbody id="customerTableBody"></tbody>
                             </table>
                         </div>
                     </div>
                 </div>
 
-                <!-- COUPONS -->
-                <div class="view" id="view-coupons">
+                <!-- 10. INCOMPLETE -->
+                <div class="view" id="view-incomplete">
                     <div class="panel">
-                        <h3>🏷️ কুপন কোড</h3>
-                        <p style="color:gray;" data-i18n="comingSoon">শীঘ্রই আসছে...</p>
+                        <h3>⏳ ইনকমপ্লিট অর্ডার</h3>
+                        <p style="font-size:0.85rem; color:var(--gray); margin-bottom:8px;">নম্বর ও কার্ট জমা থাকবে। কল/WhatsApp/অর্ডার তৈরি করা যাবে।</p>
+                        <div id="incompleteList"></div>
                     </div>
                 </div>
 
-                <!-- MODERATORS -->
+                <!-- 11. EXPENSES & P/L -->
+                <div class="view" id="view-expenses">
+                    <div class="two-col">
+                        <div class="panel">
+                            <h3>➕ নতুন খরচ যোগ করুন</h3>
+                            <label>খরচের বিবরণ *</label><input type="text" id="expTitle" placeholder="যেমন: ফেসবুক অ্যাড">
+                            <label>টাকা *</label><input type="number" id="expAmount">
+                            <label>ক্যাটাগরি</label>
+                            <select id="expCategory">
+                                <option value="ads">অ্যাড</option>
+                                <option value="rent">দোকান ভাড়া</option>
+                                <option value="salary">বেতন</option>
+                                <option value="other">অন্যান্য</option>
+                            </select>
+                            <button class="btn" style="width:100%;" onclick="addExpense()">খরচ সেভ করুন</button>
+                        </div>
+                        <div class="panel">
+                            <h3>📊 আসল লাভ-লস</h3>
+                            <div class="stats-grid">
+                                <div class="stat-card"><div class="stat-info"><span>আজকের লাভ</span><strong id="plToday">০৳</strong></div></div>
+                                <div class="stat-card"><div class="stat-info"><span>৭ দিনের লাভ</span><strong id="plWeek">০৳</strong></div></div>
+                                <div class="stat-card"><div class="stat-info"><span>এই মাসের লাভ</span><strong id="plMonth">০৳</strong></div></div>
+                            </div>
+                            <div id="expenseList" style="font-size:0.85rem;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 12. TRASH -->
+                <div class="view" id="view-trash">
+                    <div class="panel">
+                        <h3>🗑️ ট্র্যাশ (মুছে ফেলা অর্ডার ৩০ দিন থাকবে)</h3>
+                        <div id="trashList"></div>
+                    </div>
+                </div>
+
+                <!-- 13. COUPONS -->
+                <div class="view" id="view-coupons">
+                    <div class="two-col">
+                        <div class="panel">
+                            <h3>➕ নতুন কুপন</h3>
+                            <label>কুপন কোড *</label><input type="text" id="cpCode" placeholder="ZIVELLE10">
+                            <label>ছাড় (%) *</label><input type="number" id="cpDiscount" placeholder="10">
+                            <label>সর্বনিম্ন অর্ডার</label><input type="number" id="cpMinOrder" placeholder="1000">
+                            <label>ব্যবহারের সীমা</label><input type="number" id="cpMaxUses" placeholder="100">
+                            <button class="btn" style="width:100%;" onclick="addCoupon()">কুপন তৈরি করুন</button>
+                        </div>
+                        <div class="panel">
+                            <h3>📋 কুপন তালিকা</h3>
+                            <div id="couponList"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 14. MODERATORS / STAFF -->
                 <div class="view" id="view-moderators">
                     <div class="two-col">
                         <div class="panel">
-                            <h3>➕ নতুন Moderator তৈরি করুন</h3>
-                            <label>নাম *</label>
-                            <input type="text" id="modName">
-                            <label>Gmail / Email *</label>
-                            <input type="email" id="modEmail">
-                            <label>পাসওয়ার্ড * (কমপক্ষে ৬ অক্ষর)</label>
-                            <input type="password" id="modPassword">
-                            <label style="margin-top:8px;">অ্যাক্সেস পারমিশন:</label>
+                            <h3>➕ নতুন স্টাফ / মডারেটর</h3>
+                            <label>নাম *</label><input type="text" id="modName">
+                            <label>ইমেইল *</label><input type="email" id="modEmail">
+                            <label>পাসওয়ার্ড *</label><input type="password" id="modPassword">
+                            <label>পারমিশন (মডারেটর লাভ ও খরচ দেখবে না)</label>
                             <div class="perm-grid" id="permGrid"></div>
-                            <button class="btn" style="width:100%;" onclick="createModerator()">Moderator তৈরি করুন</button>
+                            <button class="btn" style="width:100%;" onclick="createModerator()">স্টাফ তৈরি করুন</button>
                         </div>
                         <div class="panel">
-                            <h3>📋 Moderator লিস্ট</h3>
+                            <h3>📋 স্টাফ তালিকা</h3>
                             <div id="modList"></div>
                         </div>
+                    </div>
+                </div>
+
+                <!-- 15. SETTINGS -->
+                <div class="view" id="view-settings">
+                    <div class="two-col">
+                        <div class="panel">
+                            <h3>⚙️ সেটিংস</h3>
+                            <label>হটলাইন নম্বর</label><input type="text" id="setPhone">
+                            <label>ঢাকার ভেতরে ডেলিভারি (৳)</label><input type="number" id="setDelDhaka">
+                            <label>সাব/গাজীপুর (৳)</label><input type="number" id="setDelSub">
+                            <label>ঢাকার বাইরে (৳)</label><input type="number" id="setDelOut">
+                            <label>Telegram Bot Token</label><input type="text" id="setTgToken">
+                            <label>Telegram Chat ID</label><input type="text" id="setTgChat">
+                            <label>Facebook Pixel ID</label><input type="text" id="setPixel">
+                            <label>Steadfast API Key</label><input type="text" id="setSteadKey">
+                            <label>Steadfast Secret Key</label><input type="text" id="setSteadSecret">
+                            <button class="btn" style="width:100%;" onclick="saveSettings()">সেটিংস সেভ করুন</button>
+                        </div>
+                        <div class="panel">
+                            <h3>💾 ব্যাকআপ ও রিস্টোর</h3>
+                            <p style="font-size:0.85rem; color:var(--gray); margin-bottom:8px;">প্রতিদিন রাত ৩:৩০-এ অটো ব্যাকআপের জন্য শেষ ৩০ দিনের কপি এখানে ডাউনলোড করুন।</p>
+                            <button class="btn btn-outline" style="width:100%; margin-bottom:8px;" onclick="downloadBackup()">⬇️ ব্যাকআপ ডাউনলোড (JSON)</button>
+                            <button class="btn btn-outline" style="width:100%;" onclick="downloadOrdersCSV()">⬇️ অর্ডার CSV ডাউনলোড</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 16. GUIDE -->
+                <div class="view" id="view-guide">
+                    <div class="panel">
+                        <h3>📖 ধাপে ধাপে ব্যবহারবিধি</h3>
+                        <ol style="line-height:2; font-size:0.9rem; padding-left:18px;">
+                            <li><strong>প্রথমবার:</strong> সেটিংসে হটলাইন, ডেলিভারি চার্জ, Telegram Token ও Pixel ID বসান।</li>
+                            <li><strong>পণ্য যোগ করুন:</strong> নাম, বিক্রয় মূল্য ও কেনা দাম দিন—লাভ-লস অটো হিসাব হবে।</li>
+                            <li><strong>ব্যানার আপলোড:</strong> ১৬:৯ ছবি দিন—হোমপেজে অটো স্লাইড হবে।</li>
+                            <li><strong>অর্ডার দেখুন:</strong> Pending → Confirmed → Shipped → Delivered স্ট্যাটাস দিন।</li>
+                            <li><strong>ফ্রড চেক:</strong> নতুন কাস্টমারের ফোন দিয়ে দেখুন কত ডেলিভারি/ফেরত।</li>
+                            <li><strong>বায়োমেট্রিক লগইন:</strong> একবার পাসওয়ার্ডে ঢুকলে "বায়োমেট্রিক চালু করুন" চাপুন—পর থেকে ফিঙ্গারপ্রিন্ট/ফেস দিয়েই ঢুকবেন।</li>
+                        </ol>
                     </div>
                 </div>
 
@@ -524,8 +542,22 @@
     <!-- HISTORY MODAL -->
     <div class="modal-overlay" id="historyModal">
         <div class="modal-box">
-            <button class="modal-close" onclick="closeHistoryModal()">&times;</button>
+            <button class="modal-close" onclick="closeModal('historyModal')">&times;</button>
             <div id="historyModalContent"></div>
+        </div>
+    </div>
+
+    <!-- MANUAL ORDER MODAL -->
+    <div class="modal-overlay" id="manualOrderModal">
+        <div class="modal-box">
+            <button class="modal-close" onclick="closeModal('manualOrderModal')">&times;</button>
+            <h3 style="color:var(--orange); margin-bottom:8px;">হাতে নতুন অর্ডার (Facebook/ফোন)</h3>
+            <input type="text" id="moName" class="form-input" placeholder="কাস্টমারের নাম *">
+            <input type="tel" id="moPhone" class="form-input" placeholder="মোবাইল নম্বর *">
+            <textarea id="moAddress" class="form-input" rows="2" placeholder="ঠিকানা *"></textarea>
+            <input type="text" id="moItems" class="form-input" placeholder="পণ্য (যেমন: খেজুর ১কেজি x 2) *">
+            <input type="number" id="moTotal" class="form-input" placeholder="মোট টাকা *">
+            <button class="btn" style="width:100%;" onclick="saveManualOrder()">অর্ডার যোগ করুন</button>
         </div>
     </div>
 
@@ -535,15 +567,88 @@
         const SUPABASE_ANON_KEY = 'sb_publishable_3OX-4BDlrRdG8w5a0JD9qA__8kAbCyt';
         const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-        const MODULES = ['dashboard', 'orders', 'aiChat', 'aiCalling', 'fraud', 'landing', 'products', 'banners', 'customers'];
+        const MODULES = ['dashboard','orders','aiChat','aiCalling','fraud','landing','products','banners','customers','incomplete','expenses','trash','coupons'];
         const bnDigits = ['০','১','২','৩','৪','৫','৬','৭','৮','৯'];
-        function toBn(n){ return Math.round(Number(n) || 0).toString().replace(/\d/g, d => bnDigits[d]); }
+        function toBn(n){ return Math.round(Number(n)||0).toString().replace(/\d/g, d => bnDigits[d]); }
         let currentLang = localStorage.getItem('zf_lang') || 'bn';
-        function fmtNum(n){ return currentLang === 'en' ? String(Math.round(n || 0)) : toBn(n); }
+        function fmtNum(n){ return currentLang==='en' ? String(Math.round(n||0)) : toBn(n); }
 
-        let currentUserRole = 'admin';
+        let currentRole = 'admin';
         let currentPermissions = {};
+        let settings = { delivery_dhaka:70, delivery_sub:100, delivery_out:120, telegram_bot_token:'', telegram_chat_id:'', phone:'01560015111' };
 
+        /* ===== BIOMETRIC LOGIN (WebAuthn / Fingerprint / Face ID) ===== */
+        let bioCredId = localStorage.getItem('zf_bio_cred');
+
+        function b64ToBuf(b64) {
+            const bin = atob(b64.replace(/-/g,'+').replace(/_/g,'/'));
+            const arr = new Uint8Array(bin.length);
+            for (let i=0;i<bin.length;i++) arr[i] = bin.charCodeAt(i);
+            return arr.buffer;
+        }
+        function bufToB64(buf) {
+            return btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+        }
+
+        if (bioCredId) document.getElementById('bioLoginBtn').classList.add('visible');
+
+        async function biometricLogin() {
+            if (!bioCredId || !window.PublicKeyCredential) { alert('বায়োমেট্রিক সাপোর্ট নেই'); return; }
+            try {
+                const challenge = new Uint8Array(32);
+                crypto.getRandomValues(challenge);
+                const assertion = await navigator.credentials.get({
+                    publicKey: {
+                        challenge,
+                        allowCredentials: [{ id: b64ToBuf(bioCredId), type: 'public-key' }],
+                        userVerification: 'required',
+                        timeout: 60000
+                    }
+                });
+                if (assertion) {
+                    // Verified via device biometric; check existing Supabase session if any
+                    const { data: { session } } = await supabaseClient.auth.getSession();
+                    if (session) {
+                        await initRole(session);
+                    } else {
+                        alert('সেশন মেয়াদোত্তীর্ণ। একবার পাসওয়ার্ড দিয়ে লগইন করুন।');
+                    }
+                }
+            } catch (e) {
+                alert('বায়োমেট্রিক ব্যর্থ হয়েছে: ' + e.message);
+            }
+        }
+
+        async function enableBiometric() {
+            if (!window.PublicKeyCredential) { alert('এই ডিভাইসে বায়োমেট্রিক সাপোর্ট নেই।'); return; }
+            try {
+                const challenge = new Uint8Array(32);
+                crypto.getRandomValues(challenge);
+                const userId = new Uint8Array(16);
+                crypto.getRandomValues(userId);
+                const cred = await navigator.credentials.create({
+                    publicKey: {
+                        challenge,
+                        rp: { name: 'Zivelle Foods Admin' },
+                        user: { id: userId, name: document.getElementById('adminEmailLabel').innerText, displayName: 'Admin' },
+                        pubKeyCredParams: [{ type: 'public-key', alg: -7 }, { type: 'public-key', alg: -257 }],
+                        authenticatorSelection: { authenticatorAttachment: 'platform', userVerification: 'required' },
+                        timeout: 60000
+                    }
+                });
+                if (cred) {
+                    const id = bufToB64(cred.rawId);
+                    localStorage.setItem('zf_bio_cred', id);
+                    bioCredId = id;
+                    document.getElementById('bioLoginBtn').classList.add('visible');
+                    alert('✅ বায়োমেট্রিক লগইন চালু হয়েছে! পরের বার থেকে ফিঙ্গারপ্রিন্ট/ফেস দিয়ে ঢুকতে পারবেন।');
+                }
+            } catch (e) {
+                alert('বায়োমেট্রিক চালু করা যায়নি: ' + e.message);
+            }
+        }
+
+        /* ===== AUTH ===== */
         async function checkAuth() {
             const { data: { session } } = await supabaseClient.auth.getSession();
             if (session) await initRole(session);
@@ -566,15 +671,15 @@
 
             const { data: modRows } = await supabaseClient.from('moderators').select('*').eq('email', email).limit(1);
             if (modRows && modRows.length > 0) {
-                currentUserRole = 'moderator';
+                currentRole = 'moderator';
                 currentPermissions = modRows[0].permissions || {};
                 document.getElementById('roleBadge').innerText = 'MODERATOR';
-                document.getElementById('roleBadge').className = 'badge badge-blue';
+                document.getElementById('roleBadge').className = 'badge badge-Confirmed';
             } else {
-                currentUserRole = 'admin';
+                currentRole = 'admin';
                 currentPermissions = {};
                 document.getElementById('roleBadge').innerText = 'ADMIN';
-                document.getElementById('roleBadge').className = 'badge badge-green';
+                document.getElementById('roleBadge').className = 'badge badge-Delivered';
             }
             showApp();
         }
@@ -585,14 +690,12 @@
             document.getElementById('loginScreen').style.display = 'none';
             document.getElementById('appPanel').style.display = 'block';
             applyPermissionsToUI();
-            setLang(currentLang);
-            loadOrders();
-            loadProducts();
-            if (currentUserRole === 'admin') {
+            loadSettings().then(loadAll);
+            if (currentRole === 'admin') {
                 renderPermGrid();
                 loadModerators();
+                document.getElementById('bioLoginBtn').classList.add('visible');
             } else {
-                document.getElementById('adminOnlySec').style.display = 'none';
                 document.getElementById('navModerators').style.display = 'none';
             }
         }
@@ -601,31 +704,34 @@
             document.querySelectorAll('.nav-item').forEach(item => {
                 const permKey = item.getAttribute('data-perm');
                 if (!permKey || permKey === 'dashboard' || permKey === 'moderators') return;
-                if (currentUserRole === 'moderator') {
+                if (currentRole === 'moderator') {
                     const p = currentPermissions[permKey];
                     item.style.display = (!p || !p.view) ? 'none' : 'flex';
-                } else item.style.display = 'flex';
+                }
             });
         }
 
         function canEdit(moduleName) {
-            if (currentUserRole === 'admin') return true;
+            if (currentRole === 'admin') return true;
             return !!(currentPermissions[moduleName] && currentPermissions[moduleName].edit);
         }
 
+        /* ===== NAVIGATION ===== */
         let currentView = 'dashboard';
         const viewTitles = {
-            dashboard: 'Dashboard', orders: 'Orders', aiChat: 'AI Chat', aiCalling: 'AI Calling Agent',
-            fraud: 'Fraud Checker', landing: 'Landing Page Builder', products: 'Products',
-            banners: 'Banners', customers: 'Customers', coupons: 'Coupons', moderators: 'Moderators & Access'
+            dashboard: 'ড্যাশবোর্ড', orders: 'অর্ডারসমূহ', aiChat: 'AI Chat', aiCalling: 'AI Calling',
+            fraud: 'ফ্রড চেক', landing: 'ল্যান্ডিং পেজ', products: 'পণ্য ও স্টক', banners: 'ব্যানার',
+            customers: 'কাস্টমার', incomplete: 'ইনকমপ্লিট', expenses: 'খরচ ও লাভ', trash: 'ট্র্যাশ',
+            coupons: 'কুপন', moderators: 'স্টাফ', settings: 'সেটিংস', guide: 'গাইড'
         };
 
         function showView(viewId, el) {
-            if (currentUserRole === 'moderator' && viewId !== 'dashboard' && viewId !== 'moderators') {
+            if (currentRole === 'moderator' && viewId === 'moderators') { alert('শুধু অ্যাডমিন দেখতে পারবেন!'); return; }
+            if (currentRole === 'moderator' && ['expenses','trash'].includes(viewId)) { alert('মডারেটর লাভ-লস ও ট্র্যাশ দেখতে পারবে না!'); return; }
+            if (currentRole === 'moderator' && !['dashboard','moderators'].includes(viewId)) {
                 const p = currentPermissions[viewId];
-                if (!p || !p.view) { alert('❌ আপনার এই মডিউলে অ্যাক্সেস নেই!'); return; }
+                if (!p || !p.view) { alert('❌ এই মডিউলে অ্যাক্সেস নেই!'); return; }
             }
-            if (viewId === 'moderators' && currentUserRole !== 'admin') { alert('শুধু অ্যাডমিন দেখতে পারবেন!'); return; }
             currentView = viewId;
             document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
             document.getElementById('view-' + viewId).classList.add('active');
@@ -635,7 +741,12 @@
             document.getElementById('sidebar').classList.remove('open');
 
             if (viewId === 'banners') loadBanners();
-            if (['orders', 'customers', 'dashboard', 'aiCalling', 'aiChat', 'fraud', 'landing'].includes(viewId)) loadOrders();
+            if (viewId === 'coupons') loadCoupons();
+            if (viewId === 'incomplete') loadIncomplete();
+            if (viewId === 'expenses') loadExpenses();
+            if (viewId === 'trash') loadTrash();
+            if (viewId === 'settings') loadSettingsUI();
+            if (['orders','customers','dashboard','aiCalling','aiChat','fraud','landing'].includes(viewId)) loadOrders();
         }
 
         function filterMenu() {
@@ -646,172 +757,96 @@
             });
         }
 
-        /* LANGUAGE */
-        const i18n = {
-            en: {
-                loginSub: 'Zivelle Foods Management Dashboard', loginBtn: 'Login', logoutBtn: 'Logout',
-                secOverview: 'Overview', navDashboard: 'Dashboard', navOrders: 'Orders', secAdvanced: 'Advanced',
-                navAiChat: 'AI Chat', navAiCall: 'AI Calling Agent', navFraud: 'Fraud Checker', navLanding: 'Landing Page Builder',
-                secCatalog: 'Catalog', navProducts: 'Products', navBanners: 'Banners', secSales: 'Sales',
-                navCustomers: 'Customer List', navCoupons: 'Coupons',
-                stTotalCalls: 'Total Orders / Calls', stConfirmed: 'Confirmed', stCancelled: 'Cancelled',
-                stRate: 'Confirm Rate', stPending: 'Pending', stDelivered: 'Delivered', stNoAnswer: 'Not Answered', stFailed: 'Failed',
-                chartTitle: 'Confirmed vs Cancelled (14 Days)', legendConfirmed: 'Confirmed', legendCancelled: 'Cancelled',
-                checklistTitle: 'Setup Checklist', chk1: 'Calling ready', chk2: 'Live-sync active', chk3: 'Auto-queue', chk4: 'Calling open',
-                testCallTitle: 'Manual Call', placeCallBtn: 'Place Call', recentCallsTitle: 'Recent Calls',
-                thOrder: 'ORDER', thCustomer: 'CUSTOMER', thStatus: 'STATUS', thCallStatus: 'CALL STATUS', thResult: 'RESULT',
-                allOrdersTitle: 'All Orders', courierRisk: 'Courier Risk', userBehavior: 'User Behavior',
-                avgDelivered: 'Avg delivered', avgParcels: 'Avg parcels', avgSuccess: 'Success / Cancel', dailyChecks: 'Daily checks', recheckBtn: 'Recheck',
-                landingTitle: 'Landing Pages', newLanding: 'New Landing Page', sendBtn: 'Send',
-                addProdTitle: '➕ Add Product', lblProdName: 'Name *', lblProdCat: 'Category *', lblProdPrice: 'Price (৳) *',
-                lblProdOld: 'Old Price', lblProdImg: 'Image Upload', btnAddProd: 'Add Product', prodListTitle: '📋 Product List',
-                addBanTitle: '🖼️ Add Banner', lblBanImg: 'Banner Image *', btnAddBan: 'Add Banner', banListTitle: '📋 Banner List',
-                custListTitle: '👥 Customers', thName: 'Name', thPhone: 'Mobile', thAddress: 'Address', thTotalOrders: 'Orders',
-                comingSoon: 'Coming soon...'
-            },
-            bn: {
-                loginSub: 'জিভেল ফুডস ম্যানেজমেন্ট ড্যাশবোর্ড', loginBtn: 'লগইন করুন', logoutBtn: 'লগআউট',
-                secOverview: 'ওভারভিউ', navDashboard: 'ড্যাশবোর্ড', navOrders: 'অর্ডারসমূহ', secAdvanced: 'অ্যাডভান্সড',
-                navAiChat: 'AI চ্যাট', navAiCall: 'AI কলিং এজেন্ট', navFraud: 'ফ্রড চেকার', navLanding: 'ল্যান্ডিং পেজ বিল্ডার',
-                secCatalog: 'ক্যাটালগ', navProducts: 'প্রোডাক্ট', navBanners: 'ব্যানার', secSales: 'সেলস',
-                navCustomers: 'কাস্টমার লিস্ট', navCoupons: 'কুপন',
-                stTotalCalls: 'মোট অর্ডার / কল', stConfirmed: 'কনফার্মড', stCancelled: 'ক্যান্সেলড',
-                stRate: 'কনফার্ম রেট', stPending: 'পেন্ডিং', stDelivered: 'ডেলিভারড', stNoAnswer: 'নট আনসারড', stFailed: 'ফেইলড',
-                chartTitle: 'কনফার্মড বনাম ক্যান্সেলড (১৪ দিন)', legendConfirmed: 'কনফার্মড', legendCancelled: 'ক্যান্সেলড',
-                checklistTitle: 'সেটআপ চেকলিস্ট', chk1: 'কলিং রেডি', chk2: 'লাইভ-সিংক অ্যাক্টিভ', chk3: 'অটো-কিউ', chk4: 'কলিং ওপেন',
-                testCallTitle: 'ম্যানুয়াল কল', placeCallBtn: 'কল করুন', recentCallsTitle: 'সাম্প্রতিক কল / অর্ডার',
-                thOrder: 'অর্ডার', thCustomer: 'কাস্টমার', thStatus: 'স্ট্যাটাস', thCallStatus: 'কল স্ট্যাটাস', thResult: 'ফলাফল',
-                allOrdersTitle: 'সব অর্ডার ও কাস্টমার তথ্য', courierRisk: 'কুরিয়ার রিস্ক', userBehavior: 'ইউজার বিহেভিয়ার',
-                avgDelivered: 'গড় ডেলিভারি', avgParcels: 'গড় পার্সেল', avgSuccess: 'সাকসেস / ক্যান্সেল', dailyChecks: 'দৈনিক চেক', recheckBtn: 'রিচেক',
-                landingTitle: 'ল্যান্ডিং পেজসমূহ', newLanding: 'নতুন ল্যান্ডিং পেজ', sendBtn: 'পাঠান',
-                addProdTitle: '➕ নতুন প্রোডাক্ট', lblProdName: 'নাম *', lblProdCat: 'ক্যাটাগরি *', lblProdPrice: 'মূল্য (৳) *',
-                lblProdOld: 'আগের মূল্য', lblProdImg: 'ছবি আপলোড', btnAddProd: 'প্রোডাক্ট যোগ করুন', prodListTitle: '📋 প্রোডাক্ট লিস্ট',
-                addBanTitle: '🖼️ নতুন ব্যানার', lblBanImg: 'ব্যানারের ছবি *', btnAddBan: 'ব্যানার যোগ করুন', banListTitle: '📋 ব্যানার লিস্ট',
-                custListTitle: '👥 কাস্টমার লিস্ট', thName: 'নাম', thPhone: 'মোবাইল', thAddress: 'ঠিকানা', thTotalOrders: 'মোট অর্ডার',
-                comingSoon: 'শীঘ্রই আসছে...'
-            },
-            bl: {
-                loginSub: 'Zivelle Foods Management Dashboard', loginBtn: 'Login korun', logoutBtn: 'Logout',
-                secOverview: 'Overview', navDashboard: 'Dashboard', navOrders: 'Orders', secAdvanced: 'Advanced',
-                navAiChat: 'AI Chat', navAiCall: 'AI Calling Agent', navFraud: 'Fraud Checker', navLanding: 'Landing Page Builder',
-                secCatalog: 'Catalog', navProducts: 'Products', navBanners: 'Banner', secSales: 'Sales',
-                navCustomers: 'Customer List', navCoupons: 'Coupon',
-                stTotalCalls: 'Total Orders / Calls', stConfirmed: 'Confirmed', stCancelled: 'Cancelled',
-                stRate: 'Confirm Rate', stPending: 'Pending', stDelivered: 'Delivered', stNoAnswer: 'Not Answered', stFailed: 'Failed',
-                chartTitle: 'Confirmed vs Cancelled (14 Din)', legendConfirmed: 'Confirmed', legendCancelled: 'Cancelled',
-                checklistTitle: 'Setup Checklist', chk1: 'Calling ready', chk2: 'Live-sync active', chk3: 'Auto-queue', chk4: 'Calling open',
-                testCallTitle: 'Manual Call', placeCallBtn: 'Call korun', recentCallsTitle: 'Recent Calls / Orders',
-                thOrder: 'ORDER', thCustomer: 'CUSTOMER', thStatus: 'STATUS', thCallStatus: 'CALL STATUS', thResult: 'RESULT',
-                allOrdersTitle: 'Sob Order o Customer Info', courierRisk: 'Courier Risk', userBehavior: 'User Behavior',
-                avgDelivered: 'Avg delivered', avgParcels: 'Avg parcels', avgSuccess: 'Success / Cancel', dailyChecks: 'Daily checks', recheckBtn: 'Recheck',
-                landingTitle: 'Landing Pages', newLanding: 'Notun Landing Page', sendBtn: 'Pathan',
-                addProdTitle: '➕ Notun Product', lblProdName: 'Name *', lblProdCat: 'Category *', lblProdPrice: 'Price (৳) *',
-                lblProdOld: 'Old Price', lblProdImg: 'Image Upload', btnAddProd: 'Product Add korun', prodListTitle: '📋 Product List',
-                addBanTitle: '🖼️ Notun Banner', lblBanImg: 'Banner Image *', btnAddBan: 'Banner Add korun', banListTitle: '📋 Banner List',
-                custListTitle: '👥 Customer List', thName: 'Name', thPhone: 'Mobile', thAddress: 'Address', thTotalOrders: 'Total Orders',
-                comingSoon: 'Coming soon...'
-            }
-        };
-
+        /* ===== LANGUAGE ===== */
         function setLang(lang) {
             currentLang = lang;
             localStorage.setItem('zf_lang', lang);
             document.getElementById('langEn').classList.toggle('active', lang === 'en');
             document.getElementById('langBn').classList.toggle('active', lang === 'bn');
             document.getElementById('langBl').classList.toggle('active', lang === 'bl');
-            document.querySelectorAll('[data-i18n]').forEach(el => {
-                const key = el.getAttribute('data-i18n');
-                if (i18n[lang] && i18n[lang][key]) el.innerText = i18n[lang][key];
-            });
-            document.getElementById('pageTitle').innerText = viewTitles[currentView] || currentView;
             loadOrders();
         }
 
-        /* MODERATORS */
-        function renderPermGrid() {
-            const grid = document.getElementById('permGrid');
-            grid.innerHTML = MODULES.map(m => `
-                <div class="perm-item">
-                    <strong style="width:80px;">${m}</strong>
-                    <label style="margin:0; font-weight:normal;"><input type="checkbox" class="perm-view-${m}"> View</label>
-                    <label style="margin:0; font-weight:normal;"><input type="checkbox" class="perm-edit-${m}"> Edit</label>
-                </div>
-            `).join('');
+        /* ===== SETTINGS ===== */
+        async function loadSettings() {
+            const { data } = await supabaseClient.from('settings').select('*').eq('id', 1).single();
+            if (data) settings = data;
+        }
+        function loadSettingsUI() {
+            document.getElementById('setPhone').value = settings.phone || '01560015111';
+            document.getElementById('setDelDhaka').value = settings.delivery_dhaka || 70;
+            document.getElementById('setDelSub').value = settings.delivery_sub || 100;
+            document.getElementById('setDelOut').value = settings.delivery_out || 120;
+            document.getElementById('setTgToken').value = settings.telegram_bot_token || '';
+            document.getElementById('setTgChat').value = settings.telegram_chat_id || '';
+            document.getElementById('setPixel').value = settings.fb_pixel_id || '';
+            document.getElementById('setSteadKey').value = settings.steadfast_api_key || '';
+            document.getElementById('setSteadSecret').value = settings.steadfast_secret_key || '';
+        }
+        async function saveSettings() {
+            const payload = {
+                id: 1,
+                phone: document.getElementById('setPhone').value.trim(),
+                delivery_dhaka: Number(document.getElementById('setDelDhaka').value),
+                delivery_sub: Number(document.getElementById('setDelSub').value),
+                delivery_out: Number(document.getElementById('setDelOut').value),
+                telegram_bot_token: document.getElementById('setTgToken').value.trim(),
+                telegram_chat_id: document.getElementById('setTgChat').value.trim(),
+                fb_pixel_id: document.getElementById('setPixel').value.trim(),
+                steadfast_api_key: document.getElementById('setSteadKey').value.trim(),
+                steadfast_secret_key: document.getElementById('setSteadSecret').value.trim()
+            };
+            const { error } = await supabaseClient.from('settings').upsert(payload);
+            if (error) { alert(error.message); return; }
+            settings = payload;
+            alert('✅ সেটিংস সেভ হয়েছে!');
         }
 
-        async function createModerator() {
-            const name = document.getElementById('modName').value.trim();
-            const email = document.getElementById('modEmail').value.trim();
-            const password = document.getElementById('modPassword').value;
-            if (!name || !email || password.length < 6) { alert('নাম, ইমেইল ও ৬+ অক্ষরের পাসওয়ার্ড দিন!'); return; }
-
-            const perms = {};
-            MODULES.forEach(m => {
-                const v = document.querySelector('.perm-view-' + m).checked;
-                const e = document.querySelector('.perm-edit-' + m).checked;
-                if (v || e) perms[m] = { view: v || e, edit: e };
-            });
-
-            const { data: authData, error: authErr } = await supabaseClient.auth.signUp({ email, password });
-            if (authErr) { alert('Auth সমস্যা: ' + authErr.message); return; }
-
-            const { error: dbErr } = await supabaseClient.from('moderators').insert([{
-                name, email, auth_user_id: authData.user ? authData.user.id : null, permissions: perms
-            }]);
-            if (dbErr) { alert('DB সমস্যা: ' + dbErr.message); return; }
-            alert('✅ Moderator তৈরি হয়েছে!');
-            document.getElementById('modName').value = '';
-            document.getElementById('modEmail').value = '';
-            document.getElementById('modPassword').value = '';
-            loadModerators();
+        /* ===== TELEGRAM ALERT ===== */
+        async function sendTelegramAlert(order) {
+            const token = settings.telegram_bot_token;
+            const chatId = settings.telegram_chat_id;
+            if (!token || !chatId) return;
+            const itemsText = Array.isArray(order.items) ? order.items.map(i => `${i.name} × ${i.qty}`).join(', ') : (order.items_text || '');
+            const msg = `🛒 নতুন অর্ডার #ZF${order.id}\n👤 ${order.customer_name}\n📞 ${order.phone}\n📍 ${order.address}\n📦 ${itemsText}\n💰 মোট: ৳${order.total}\n🔗 https://zivellefoods.com/admin.html`;
+            try {
+                await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ chat_id: chatId, text: msg })
+                });
+            } catch (e) { console.log('Telegram err', e); }
         }
 
-        async function loadModerators() {
-            const { data, error } = await supabaseClient.from('moderators').select('*').order('id', { ascending: false });
-            const box = document.getElementById('modList');
-            if (!box) return;
-            if (error || !data || data.length === 0) { box.innerHTML = '<p style="color:gray;">এখনো কোনো মডারেটর নেই।</p>'; return; }
-            box.innerHTML = data.map(m => {
-                const permStr = Object.keys(m.permissions || {}).map(k => `${k}:${m.permissions[k].edit ? 'Edit' : 'View'}`).join(', ');
-                return `
-                <div class="mod-card">
-                    <strong>${m.name}</strong> <code>${m.email}</code><br>
-                    <span style="font-size:0.8rem; color:#475569;">${permStr || 'কোনো পারমিশন নেই'}</span><br>
-                    <button class="btn btn-sm" style="background:#EF4444; margin-top:6px;" onclick="deleteModerator(${m.id})">মুছুন</button>
-                </div>`;
-            }).join('');
+        /* ===== LOAD ALL ===== */
+        let ordersData = [], productsData = [];
+
+        async function loadAll() {
+            await loadOrders();
+            await loadProducts();
         }
 
-        async function deleteModerator(id) {
-            if (!confirm('মুছে ফেলবেন?')) return;
-            await supabaseClient.from('moderators').delete().eq('id', id);
-            loadModerators();
-        }
-
-        /* ORDERS & REAL STATS */
-        let ordersData = [];
         async function loadOrders() {
-            const { data, error } = await supabaseClient.from('orders').select('*').order('id', { ascending: false });
+            const { data, error } = await supabaseClient.from('orders').select('*').is('deleted_at', null).order('id', { ascending: false });
             if (error) { console.error(error); return; }
             ordersData = data || [];
 
-            const total = ordersData.length;
-            const confirmed = ordersData.filter(o => o.status === 'Confirmed').length;
-            const cancelled = ordersData.filter(o => o.status === 'Cancelled').length;
+            const now = new Date();
+            const monthOrders = ordersData.filter(o => {
+                const d = o.created_at ? new Date(o.created_at) : new Date();
+                return d.getMonth() === now.getMonth() && d.getFullYear() === now.getFullYear() && o.status !== 'Cancelled' && o.status !== 'Returned';
+            });
+            const monthSales = monthOrders.reduce((s,o) => s + Number(o.total || 0), 0);
+            const monthCost = monthOrders.reduce((s,o) => s + Number(o.cost_price || 0) + Number(o.courier_cost || settings.courier_cost || 60) + Number(o.packaging_cost || settings.packaging_cost || 10) + Number(o.cod_charge || settings.cod_charge || 15), 0);
+            const monthProfit = monthSales - monthCost;
+
             const pending = ordersData.filter(o => !o.status || o.status === 'Pending').length;
-            const delivered = ordersData.filter(o => o.status === 'Delivered').length;
-            const rate = total > 0 ? Math.round(((confirmed + delivered) / total) * 100) : 0;
 
-            document.getElementById('stTotal').innerText = fmtNum(total);
-            document.getElementById('stConfirmed').innerText = fmtNum(confirmed);
-            document.getElementById('stCancelled').innerText = fmtNum(cancelled);
-            document.getElementById('stRate').innerText = fmtNum(rate) + '%';
+            document.getElementById('stMonthSales').innerText = '৳' + fmtNum(monthSales);
+            document.getElementById('stMonthProfit').innerText = '৳' + fmtNum(monthProfit);
             document.getElementById('stPending').innerText = fmtNum(pending);
-            document.getElementById('stDelivered').innerText = fmtNum(delivered);
-            document.getElementById('stNoAnswer').innerText = fmtNum(0);
-            document.getElementById('stFailed').innerText = fmtNum(cancelled);
 
-            renderChart(confirmed, cancelled, delivered);
+            renderChart();
             renderRecentCalls();
             renderFullOrders();
             renderCallingQueue();
@@ -819,42 +854,46 @@
             renderChatList();
             renderFraudChecker();
             renderLandingPages();
+            renderLowStock();
+            renderTrash();
         }
 
-        function renderChart(confirmed, cancelled, delivered) {
+        function renderChart() {
             const box = document.getElementById('chartBars');
-            const days = ['08/12','09/12','10/12','11/12','12/12','13/12','14/12'];
-            box.innerHTML = days.map((d, i) => {
-                let h = 20 + ((i * 17) % 60);
-                let isRed = false;
-                if (i === days.length - 1) {
-                    const total = confirmed + cancelled + delivered || 1;
-                    h = Math.max(15, Math.round((confirmed / total) * 100));
-                    isRed = cancelled > confirmed;
-                }
-                return `<div class="bar-col"><div class="bar"><div class="bar-fill ${isRed ? 'red' : ''}" style="height:${h}%;"></div></div>${d}</div>`;
-            }).join('');
+            const days = [];
+            for (let i = 6; i >= 0; i--) {
+                const d = new Date(); d.setDate(d.getDate() - i);
+                const label = `${d.getDate()}/${d.getMonth()+1}`;
+                const total = ordersData.filter(o => {
+                    const od = o.created_at ? new Date(o.created_at) : null;
+                    return od && od.toDateString() === d.toDateString() && o.status !== 'Cancelled';
+                }).reduce((s,o) => s + Number(o.total || 0), 0);
+                days.push({ label, total });
+            }
+            const max = Math.max(...days.map(d => d.total), 1);
+            box.innerHTML = days.map(d => `
+                <div class="bar-col">
+                    <div class="bar"><div class="bar-fill" style="height:${Math.round(d.total/max*100)}%;"></div></div>
+                    ${d.label}
+                </div>
+            `).join('');
         }
 
         function statusBadge(s) {
             const st = s || 'Pending';
-            if (st === 'Delivered') return `<span class="badge badge-green">Delivered</span>`;
-            if (st === 'Confirmed') return `<span class="badge badge-blue">Confirmed</span>`;
-            if (st === 'Cancelled') return `<span class="badge badge-red">Cancelled</span>`;
-            return `<span class="badge badge-orange">Pending</span>`;
+            return `<span class="badge badge-${st.split(' ')[0]}">${st}</span>`;
         }
 
         function renderRecentCalls() {
             const body = document.getElementById('recentCallsBody');
-            if (ordersData.length === 0) { body.innerHTML = `<tr><td colspan="5" style="text-align:center;">কোনো অর্ডার নেই।</td></tr>`; return; }
-            const editAllowed = canEdit('orders');
+            if (!ordersData.length) { body.innerHTML = `<tr><td colspan="5" style="text-align:center;">কোনো অর্ডার নেই।</td></tr>`; return; }
             body.innerHTML = ordersData.slice(0, 6).map(o => `
                 <tr>
-                    <td><strong>#ZF${o.id}</strong><br>৳${fmtNum(o.total)}</td>
-                    <td><strong>${o.customer_name}</strong><br>${o.phone}</td>
+                    <td><strong>#ZF${o.id}</strong></td>
+                    <td>${o.customer_name}<br><span style="font-size:0.76rem;color:gray;">${o.phone}</span></td>
                     <td>${statusBadge(o.status)}</td>
-                    <td>${editAllowed ? `<button class="btn btn-sm btn-outline" onclick="openOrderStatusPrompt(${o.id})">Update</button>` : 'View Only'}</td>
-                    <td>${Array.isArray(o.items) ? o.items.map(i => `${i.name} × ${fmtNum(i.qty)}`).join(', ') : ''}</td>
+                    <td>৳${fmtNum(o.total)}</td>
+                    <td><button class="btn btn-sm btn-outline" onclick="openOrderDetail(${o.id})">বিস্তারিত</button></td>
                 </tr>
             `).join('');
         }
@@ -862,9 +901,16 @@
         function renderFullOrders() {
             const box = document.getElementById('fullOrdersList');
             if (!box) return;
-            if (ordersData.length === 0) { box.innerHTML = '<p style="color:gray;">কোনো অর্ডার নেই।</p>'; return; }
+            const q = (document.getElementById('orderSearch').value || '').toLowerCase().trim();
+            const stFilter = document.getElementById('orderStatusFilter').value;
+            let list = ordersData.filter(o => {
+                const matchQ = !q || String(o.id).includes(q) || (o.phone || '').includes(q) || (o.customer_name || '').toLowerCase().includes(q);
+                const matchS = stFilter === 'all' || (o.status || 'Pending') === stFilter;
+                return matchQ && matchS;
+            });
+            if (!list.length) { box.innerHTML = '<p style="color:gray;">কোনো অর্ডার পাওয়া যায়নি।</p>'; return; }
             const editAllowed = canEdit('orders');
-            box.innerHTML = ordersData.map(o => {
+            box.innerHTML = list.map(o => {
                 const st = o.status || 'Pending';
                 return `
                 <div class="order-item-card">
@@ -872,16 +918,20 @@
                         <strong>#ZF${o.id} - ${o.customer_name}</strong>
                         ${editAllowed ? `
                         <select onchange="updateOrderStatus(${o.id}, this.value)">
-                            <option value="Pending" ${st === 'Pending' ? 'selected' : ''}>Pending</option>
-                            <option value="Confirmed" ${st === 'Confirmed' ? 'selected' : ''}>Confirmed</option>
-                            <option value="Delivered" ${st === 'Delivered' ? 'selected' : ''}>Delivered</option>
-                            <option value="Cancelled" ${st === 'Cancelled' ? 'selected' : ''}>Cancelled</option>
+                            ${['Pending','Confirmed','Ready to ship','Hold','Shipped','Delivered','Cancelled','Returned'].map(s => `<option value="${s}" ${st===s?'selected':''}>${s}</option>`).join('')}
                         </select>` : statusBadge(st)}
                     </div>
-                    <p style="font-size:0.88rem; color:#555;">📞 ${o.phone} | 📍 ${o.address}</p>
-                    <p style="font-size:0.88rem;"><strong>সর্বমোট: ৳${fmtNum(o.total)}</strong> (ডেলিভারি: ৳${fmtNum(o.delivery_charge || 0)})</p>
-                    <div style="font-size:0.85rem; background:#fff; padding:6px 10px; border-radius:6px; border:1px dashed #ddd; margin-top:6px;">
-                        ${Array.isArray(o.items) ? o.items.map(i => `${i.name} × ${fmtNum(i.qty)}`).join(', ') : ''}
+                    <p style="font-size:0.85rem; color:#555;">📞 ${o.phone} | 📍 ${o.address}</p>
+                    <p style="font-size:0.85rem;"><strong>মোট: ৳${fmtNum(o.total)}</strong> | ডেলিভারি: ৳${fmtNum(o.delivery_charge||0)}</p>
+                    <div style="font-size:0.83rem; background:#fff; padding:6px 9px; border-radius:6px; border:1px dashed #ddd; margin:5px 0;">
+                        ${Array.isArray(o.items) ? o.items.map(i => `${i.name} × ${fmtNum(i.qty)}`).join(', ') : (o.items_text || '')}
+                    </div>
+                    <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:6px;">
+                        <a class="btn btn-sm btn-outline" href="tel:${o.phone}">📞 কল</a>
+                        <a class="btn btn-sm btn-outline" target="_blank" href="https://wa.me/88${o.phone}">💬 WhatsApp</a>
+                        <button class="btn btn-sm btn-outline" onclick="openOrderDetail(${o.id})">📄 বিস্তারিত</button>
+                        <button class="btn btn-sm btn-outline" onclick="printInvoice(${o.id})">🧾 ইনভয়েস</button>
+                        <button class="btn btn-sm btn-outline" onclick="deleteOrder(${o.id})">🗑️ ট্র্যাশে</button>
                     </div>
                 </div>`;
             }).join('');
@@ -890,210 +940,231 @@
         function renderCallingQueue() {
             const body = document.getElementById('callingTableBody');
             if (!body) return;
-            const editAllowed = canEdit('aiCalling') || canEdit('orders');
-            body.innerHTML = ordersData.map(o => `
+            body.innerHTML = ordersData.slice(0, 15).map(o => `
                 <tr>
                     <td>#ZF${o.id}</td>
                     <td>${o.customer_name}<br>${o.phone}</td>
                     <td>${statusBadge(o.status)}</td>
                     <td>${Array.isArray(o.items) ? o.items.map(i => i.name).join(', ') : ''}</td>
-                    <td>${editAllowed ? `<button class="btn btn-sm btn-outline" onclick="openOrderStatusPrompt(${o.id})">Update</button>` : 'View Only'}</td>
+                    <td><button class="btn btn-sm btn-outline" onclick="openOrderDetail(${o.id})">Update</button></td>
                 </tr>
             `).join('');
         }
 
-        /* REAL FRAUD CHECKER */
+        /* ===== ORDER DETAIL MODAL ===== */
+        function openOrderDetail(id) {
+            const o = ordersData.find(x => x.id === id);
+            if (!o) return;
+            const history = ordersData.filter(x => x.phone === o.phone && x.id !== o.id).slice(0, 5);
+            document.getElementById('historyModalContent').innerHTML = `
+                <h3 style="color:var(--orange);">#ZF${o.id} — ${o.customer_name}</h3>
+                <p style="font-size:0.86rem; color:#555;">📞 ${o.phone} | 📍 ${o.address}</p>
+                <p><strong>মোট: ৳${fmtNum(o.total)}</strong> | স্ট্যাটাস: ${statusBadge(o.status)}</p>
+                <div style="font-size:0.85rem; background:#fff; padding:8px; border-radius:6px; border:1px dashed #ddd; margin:8px 0;">
+                    ${Array.isArray(o.items) ? o.items.map(i => `${i.name} × ${fmtNum(i.qty)}`).join('<br>') : (o.items_text || '')}
+                </div>
+                <label style="font-weight:bold;">টিমের গোপন নোট</label>
+                <textarea id="orderNoteInput" rows="2" style="width:100%; padding:8px; border:1px solid #ddd; border-radius:6px; margin-bottom:8px;">${o.note || ''}</textarea>
+                <button class="btn btn-sm" onclick="saveOrderNote(${o.id})">নোট সেভ করুন</button>
+                <hr style="margin:10px 0; border:none; border-top:1px solid #eee;">
+                <h4 style="margin-bottom:6px;">আগের অর্ডার (${history.length})</h4>
+                ${history.length ? history.map(h => `<div style="font-size:0.82rem; margin-bottom:4px;">• #ZF${h.id} — ৳${fmtNum(h.total)} (${h.status||'Pending'})</div>`).join('') : '<p style="font-size:0.82rem; color:gray;">আগে কোনো অর্ডার নেই।</p>'}
+                <div style="margin-top:10px; display:flex; gap:6px; flex-wrap:wrap;">
+                    <button class="btn btn-sm btn-outline" onclick="bookCourier(${o.id})">🚚 কুরিয়ার বুকিং (Steadfast)</button>
+                </div>
+            `;
+            document.getElementById('historyModal').classList.add('active');
+        }
+
+        async function saveOrderNote(id) {
+            const note = document.getElementById('orderNoteInput').value;
+            await supabaseClient.from('orders').update({ note }).eq('id', id);
+            alert('✅ নোট সেভ হয়েছে!');
+            loadOrders();
+        }
+
+        async function printInvoice(id) {
+            const o = ordersData.find(x => x.id === id);
+            if (!o) return;
+            const win = window.open('', '_blank');
+            win.document.write(`
+                <html><head><title>Invoice #ZF${o.id}</title></head>
+                <body style="font-family:sans-serif; padding:20px;">
+                    <h2>Zivelle Foods</h2>
+                    <p>ইনভয়েস #ZF${o.id}</p>
+                    <p><strong>${o.customer_name}</strong><br>${o.phone}<br>${o.address}</p>
+                    <hr>
+                    <p>${Array.isArray(o.items) ? o.items.map(i => `${i.name} × ${i.qty}`).join('<br>') : ''}</p>
+                    <hr>
+                    <h3>মোট: ৳${o.total}</h3>
+                    <p>ধন্যবাদ!</p>
+                    <script>window.print();<\/script>
+                </body></html>
+            `);
+            win.document.close();
+        }
+
+        async function updateOrderStatus(id, newStatus) {
+            if (!canEdit('orders')) { alert('❌ অনুমতি নেই!'); return; }
+            const { error } = await supabaseClient.from('orders').update({ status: newStatus }).eq('id', id);
+            if (error) { alert(error.message); return; }
+            await loadOrders();
+        }
+
+        async function deleteOrder(id) {
+            if (!confirm('ট্র্যাশে পাঠাবেন? ৩০ দিন পর স্থায়ীভাবে মুছে যাবে।')) return;
+            await supabaseClient.from('orders').update({ deleted_at: new Date().toISOString() }).eq('id', id);
+            loadOrders();
+        }
+
+        /* ===== CSV DOWNLOAD ===== */
+        function downloadOrdersCSV() {
+            const rows = [['Order ID','Name','Phone','Address','Status','Total','Items']];
+            ordersData.forEach(o => {
+                rows.push([
+                    '#ZF'+o.id, o.customer_name, o.phone, o.address, o.status||'Pending', o.total,
+                    Array.isArray(o.items) ? o.items.map(i => `${i.name} x${i.qty}`).join('; ') : (o.items_text||'')
+                ]);
+            });
+            const csv = rows.map(r => r.map(c => `"${String(c||'').replace(/"/g,'""')}"`).join(',')).join('\n');
+            const blob = new Blob(["\uFEFF"+csv], { type: 'text/csv;charset=utf-8;' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = 'zivelle_orders.csv';
+            a.click();
+        }
+
+        /* ===== MANUAL ORDER ===== */
+        function openManualOrderModal() { document.getElementById('manualOrderModal').classList.add('active'); }
+        async function saveManualOrder() {
+            const name = document.getElementById('moName').value.trim();
+            const phone = document.getElementById('moPhone').value.trim();
+            const address = document.getElementById('moAddress').value.trim();
+            const itemsText = document.getElementById('moItems').value.trim();
+            const total = Number(document.getElementById('moTotal').value);
+            if (!name || !phone || !total) { alert('সব তথ্য দিন!'); return; }
+
+            const { data, error } = await supabaseClient.from('orders').insert([{
+                customer_name: name, phone, address,
+                items: [{ name: itemsText, qty: 1, price: total }],
+                total, status: 'Pending', source: 'manual'
+            }]).select();
+
+            if (error) { alert(error.message); return; }
+            if (data && data[0]) sendTelegramAlert(data[0]);
+            alert('✅ অর্ডার যোগ হয়েছে!');
+            document.getElementById('manualOrderModal').classList.remove('active');
+            loadOrders();
+        }
+
+        /* ===== FRAUD CHECKER ===== */
         function renderFraudChecker() {
             const total = ordersData.length;
             const delivered = ordersData.filter(o => o.status === 'Delivered').length;
-            const cancelled = ordersData.filter(o => o.status === 'Cancelled').length;
+            const cancelled = ordersData.filter(o => o.status === 'Cancelled' || o.status === 'Returned').length;
             const confirmed = ordersData.filter(o => o.status === 'Confirmed').length;
             const pending = ordersData.filter(o => !o.status || o.status === 'Pending').length;
-
             const successCount = delivered + confirmed;
-            const rate = total > 0 ? Math.round((successCount / total) * 100) : 0;
-            const cancelRate = total > 0 ? Math.round((cancelled / total) * 100) : 0;
+            const rate = total ? Math.round((successCount/total)*100) : 0;
+            const cancelRate = total ? Math.round((cancelled/total)*100) : 0;
 
             document.getElementById('fraudAvgRate').innerText = fmtNum(rate) + '%';
             document.getElementById('fraudTotal').innerText = fmtNum(total);
             document.getElementById('fraudSuccess').innerText = `${fmtNum(successCount)} / ${fmtNum(cancelled)}`;
             document.getElementById('fraudDaily').innerText = `${fmtNum(total)}/৫০`;
 
-            const tbody = document.getElementById('fraudTableBody');
-            if (total === 0) {
-                tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:#888;">এখনো কোনো অর্ডার ডেটা নেই।</td></tr>`;
-            } else {
-                tbody.innerHTML = `
-                    <tr><td>Pending Orders</td><td>${fmtNum(pending)}</td><td>0</td><td>0</td><td>—</td></tr>
-                    <tr><td>Confirmed Orders</td><td>${fmtNum(confirmed)}</td><td style="color:green; font-weight:bold;">${fmtNum(confirmed)}</td><td>0</td><td>${total ? Math.round(confirmed/total*100) : 0}%</td></tr>
-                    <tr><td>Delivered Orders</td><td>${fmtNum(delivered)}</td><td style="color:green; font-weight:bold;">${fmtNum(delivered)}</td><td>0</td><td>${total ? Math.round(delivered/total*100) : 0}%</td></tr>
-                    <tr><td>Cancelled Orders</td><td>${fmtNum(cancelled)}</td><td>0</td><td style="color:red;">${fmtNum(cancelled)}</td><td>0%</td></tr>
-                    <tr><td><strong>Total</strong></td><td><strong>${fmtNum(total)}</strong></td><td style="color:green; font-weight:bold;">${fmtNum(successCount)}</td><td style="color:red;">${fmtNum(cancelled)}</td><td><strong>${fmtNum(rate)}%</strong></td></tr>
+            document.getElementById('fraudTableBody').innerHTML = total === 0
+                ? `<tr><td colspan="5" style="text-align:center; color:#888;">ডেটা নেই</td></tr>`
+                : `
+                    <tr><td>Pending</td><td>${fmtNum(pending)}</td><td>0</td><td>0</td><td>—</td></tr>
+                    <tr><td>Confirmed</td><td>${fmtNum(confirmed)}</td><td style="color:green;">${fmtNum(confirmed)}</td><td>0</td><td>${total?Math.round(confirmed/total*100):0}%</td></tr>
+                    <tr><td>Delivered</td><td>${fmtNum(delivered)}</td><td style="color:green;">${fmtNum(delivered)}</td><td>0</td><td>${total?Math.round(delivered/total*100):0}%</td></tr>
+                    <tr><td>Cancelled/Returned</td><td>${fmtNum(cancelled)}</td><td>0</td><td style="color:red;">${fmtNum(cancelled)}</td><td>0%</td></tr>
+                    <tr><td><strong>Total</strong></td><td><strong>${fmtNum(total)}</strong></td><td style="color:green;">${fmtNum(successCount)}</td><td style="color:red;">${fmtNum(cancelled)}</td><td><strong>${fmtNum(rate)}%</strong></td></tr>
                 `;
-            }
 
             const gauge = document.getElementById('fraudGauge');
             gauge.style.background = `conic-gradient(var(--green) ${rate}%, #E2E8F0 0)`;
             document.getElementById('gaugePercent').innerText = fmtNum(rate) + '%';
             document.getElementById('gaugeDeliveredText').innerText = `${fmtNum(rate)}% Delivered`;
             document.getElementById('gaugeCancelText').innerText = `${fmtNum(cancelRate)}% Cancelled`;
-            document.getElementById('gaugeSubText').innerText = `${fmtNum(total)} orders · ${fmtNum(successCount)} success · ${fmtNum(cancelled)} cancelled`;
         }
 
         function checkFraud() {
             const ph = document.getElementById('fraudPhone').value.trim();
             const box = document.getElementById('fraudUserResult');
-            if (!ph) { alert('মোবাইল নম্বর দিন!'); return; }
-
+            if (!ph) { alert('নম্বর দিন!'); return; }
             const matched = ordersData.filter(o => String(o.phone).includes(ph));
-            if (matched.length === 0) {
-                box.innerHTML = `<div class="panel" style="border-left:4px solid var(--red);"><strong>⚠️ রেজাল্ট:</strong> এই নম্বরে কোনো অর্ডার পাওয়া যায়নি।</div>`;
+            if (!matched.length) {
+                box.innerHTML = `<div class="panel" style="border-left:4px solid var(--red);"><strong>⚠️ ঝুঁকিপূর্ণ/নতুন:</strong> এই নম্বরে কোনো অর্ডার নেই।</div>`;
                 return;
             }
             const del = matched.filter(o => o.status === 'Delivered').length;
-            const can = matched.filter(o => o.status === 'Cancelled').length;
-            box.innerHTML = `
-                <div class="panel" style="border-left:4px solid var(--green);">
-                    <strong>✅ পাওয়া গেছে ${fmtNum(matched.length)}টি অর্ডার</strong><br>
-                    <span style="font-size:0.86rem;">Delivered: ${fmtNum(del)} | Cancelled: ${fmtNum(can)} | কাস্টমার: ${matched[0].customer_name}</span>
-                </div>
-            `;
+            const can = matched.filter(o => o.status === 'Cancelled' || o.status === 'Returned').length;
+            const color = can > del ? 'var(--red)' : (del > 0 ? 'var(--green)' : 'var(--yellow)');
+            const label = can > del ? 'ঝুঁকিপূর্ণ' : (del > 0 ? 'নিরাপদ' : 'সাবধান');
+            box.innerHTML = `<div class="panel" style="border-left:4px solid ${color};">
+                <strong>${label}</strong> — মোট ${fmtNum(matched.length)} অর্ডার | ডেলিভারি: ${fmtNum(del)} | ফেরত: ${fmtNum(can)}
+            </div>`;
         }
 
-        /* REAL LANDING PAGE BUILDER */
-        let productsData = [];
+        /* ===== COURIER BOOKING ===== */
+        async function bookCourier(orderId) {
+            const key = settings.steadfast_api_key, secret = settings.steadfast_secret_key;
+            if (!key || !secret) { alert('সেটিংসে Steadfast API Key ও Secret Key দিন।'); return; }
+            const o = ordersData.find(x => x.id === orderId);
+            if (!o) return;
+            try {
+                const res = await fetch('https://portal.packzy.com/api/v1/create_order', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Api-Key': key, 'Secret-Key': secret },
+                    body: JSON.stringify({
+                        invoice: 'ZF' + o.id,
+                        recipient_name: o.customer_name,
+                        recipient_phone: o.phone,
+                        recipient_address: o.address,
+                        cod_amount: o.total,
+                        note: o.note || ''
+                    })
+                });
+                const data = await res.json();
+                if (data.consignment) {
+                    await supabaseClient.from('orders').update({ courier_name: 'Steadfast', tracking_code: data.consignment.id, status: 'Shipped' }).eq('id', orderId);
+                    alert('✅ Steadfast-এ বুকিং হয়েছে! Tracking: ' + data.consignment.tracking_code);
+                    loadOrders();
+                } else {
+                    alert('বুকিং ব্যর্থ: ' + (data.message || JSON.stringify(data)));
+                }
+            } catch (e) { alert('নেটওয়ার্ক সমস্যা: ' + e.message); }
+        }
+
+        /* ===== LANDING PAGES ===== */
         function renderLandingPages() {
             const tbody = document.getElementById('landingTableBody');
             if (!tbody) return;
-            const countEl = document.getElementById('landingCount');
-            const ordersEl = document.getElementById('landingOrders');
-            if (countEl) countEl.innerText = fmtNum(productsData.length);
-            if (ordersEl) ordersEl.innerText = fmtNum(ordersData.length);
-
-            if (productsData.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:#888;">প্রোডাক্ট যোগ করলে এখানে অটো ল্যান্ডিং পেজ তৈরি হবে।</td></tr>`;
-                return;
-            }
+            if (!productsData.length) { tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:#888;">প্রোডাক্ট নেই।</td></tr>`; return; }
             tbody.innerHTML = productsData.map((p, idx) => {
-                const slug = '/offer/' + encodeURIComponent(p.name.toLowerCase().replace(/\s+/g, '-'));
-                const relatedOrders = ordersData.filter(o => Array.isArray(o.items) && o.items.some(i => i.name === p.name)).length;
-                return `
-                    <tr>
-                        <td>#${idx + 1}</td>
-                        <td>${p.name}</td>
-                        <td>${p.name}</td>
-                        <td style="color:orange;">${slug}</td>
-                        <td><span class="badge badge-green">Published</span></td>
-                        <td>${fmtNum(relatedOrders)} orders</td>
-                    </tr>
-                `;
+                const slug = '/offer/' + encodeURIComponent((p.name||'').toLowerCase().replace(/\s+/g,'-'));
+                const cnt = ordersData.filter(o => Array.isArray(o.items) && o.items.some(i => i.name === p.name)).length;
+                return `<tr><td>#${idx+1}</td><td>${p.name}</td><td style="color:orange;">${slug}</td><td><span class="badge badge-Delivered">Published</span></td><td>${fmtNum(cnt)}</td></tr>`;
             }).join('');
         }
 
-        /* CUSTOMERS & HISTORY */
-        function renderCustomers() {
-            const body = document.getElementById('customerTableBody');
-            if (!body) return;
-            const map = {};
-            ordersData.forEach(o => {
-                const key = o.phone || o.customer_name;
-                if (!map[key]) map[key] = { name: o.customer_name, phone: o.phone, address: o.address, count: 0, totalSpent: 0 };
-                map[key].count++;
-                map[key].totalSpent += Number(o.total || 0);
-            });
-            const list = Object.values(map);
-            body.innerHTML = list.length === 0
-                ? '<tr><td colspan="6" style="text-align:center;">কোনো কাস্টমার নেই।</td></tr>'
-                : list.map(c => `
-                    <tr>
-                        <td><strong>${c.name}</strong></td>
-                        <td>${c.phone}</td>
-                        <td>${c.address}</td>
-                        <td>${fmtNum(c.count)}</td>
-                        <td><strong>৳${fmtNum(c.totalSpent)}</strong></td>
-                        <td><button class="btn btn-sm btn-outline" onclick="openCustomerHistory('${c.phone}')"><i class="fa-solid fa-clock-rotate-left"></i> History</button></td>
-                    </tr>
-                `).join('');
-        }
-
-        function openCustomerHistory(phone) {
-            const history = ordersData.filter(o => String(o.phone) === String(phone));
-            if (history.length === 0) { alert('কোনো অর্ডার নেই।'); return; }
-            const custName = history[0].customer_name;
-            const totalSpent = history.reduce((s, o) => s + Number(o.total || 0), 0);
-
-            document.getElementById('historyModalContent').innerHTML = `
-                <h3 style="color:var(--orange); margin-bottom:4px;">${custName} — অর্ডার হিস্ট্রি</h3>
-                <p style="font-size:0.85rem; color:var(--gray); margin-bottom:12px;">
-                    📞 ${phone} | মোট অর্ডার: <strong>${fmtNum(history.length)}</strong> | মোট খরচ: <strong>৳${fmtNum(totalSpent)}</strong>
-                </p>
-                ${history.map(o => `
-                    <div class="order-item-card">
-                        <div class="order-head"><strong>#ZF${o.id}</strong> ${statusBadge(o.status)}</div>
-                        <p style="font-size:0.86rem; color:#555;">📍 ${o.address}</p>
-                        <div style="font-size:0.86rem; margin:6px 0;">
-                            ${Array.isArray(o.items) ? o.items.map(i => `• ${i.name} × ${fmtNum(i.qty)} (৳${fmtNum(i.price * i.qty)})`).join('<br>') : ''}
-                        </div>
-                        <p style="font-size:0.88rem; font-weight:bold;">মোট: ৳${fmtNum(o.total)}</p>
-                    </div>
-                `).join('')}
-            `;
-            document.getElementById('historyModal').classList.add('active');
-        }
-
-        function closeHistoryModal() { document.getElementById('historyModal').classList.remove('active'); }
-
+        /* ===== AI CHAT LIST ===== */
         function renderChatList() {
             const box = document.getElementById('chatListBox');
             if (!box) return;
             const seen = new Set(), unique = [];
             ordersData.forEach(o => { if (!seen.has(o.phone)) { seen.add(o.phone); unique.push(o); } });
-            box.innerHTML = unique.map((o, idx) => `
-                <div class="chat-item ${idx === 0 ? 'active' : ''}" onclick="selectChat('${o.customer_name}','${o.phone}')">
-                    <div class="chat-avatar">${o.customer_name ? o.customer_name[0] : 'C'}</div>
-                    <div><strong>${o.customer_name}</strong><br><span style="font-size:0.78rem; color:gray;">${o.phone}</span></div>
+            box.innerHTML = unique.map(o => `
+                <div style="display:flex; gap:8px; padding:8px; border-bottom:1px solid #eee;">
+                    <div style="width:34px;height:34px;border-radius:50%;background:#E2E8F0;display:flex;align-items:center;justify-content:center;">${(o.customer_name||'C')[0]}</div>
+                    <div><strong>${o.customer_name}</strong><br><span style="font-size:0.78rem;color:gray;">${o.phone}</span></div>
                 </div>
             `).join('');
-            if (unique[0]) selectChat(unique[0].customer_name, unique[0].phone);
         }
 
-        function selectChat(name, phone) {
-            document.getElementById('chatCustName').innerText = name;
-            document.getElementById('chatCustPhone').innerText = phone;
-            document.getElementById('chatBodyArea').innerHTML = `<p style="max-width:360px; text-align:center; background:white; padding:14px; border-radius:10px; border:1px solid #eee;">${name} (${phone}) — অর্ডার সংক্রান্ত তথ্য এখানে দেখানো হচ্ছে।</p>`;
-        }
-
-        /* REAL STATUS UPDATE */
-        async function updateOrderStatus(id, newStatus) {
-            if (!canEdit('orders')) { alert('❌ স্ট্যাটাস পরিবর্তনের অনুমতি নেই!'); return; }
-
-            const { error } = await supabaseClient
-                .from('orders')
-                .update({ status: newStatus })
-                .eq('id', id);
-
-            if (error) {
-                alert('আপডেট ব্যর্থ: ' + error.message + '\nSupabase RLS পলিসি চেক করুন।');
-                return;
-            }
-            await loadOrders();
-        }
-
-        function openOrderStatusPrompt(id) {
-            if (!canEdit('orders')) { alert('❌ অনুমতি নেই!'); return; }
-            const o = ordersData.find(x => x.id === id);
-            if (!o) return;
-            const next = prompt('স্ট্যাটাস লিখুন: Pending / Confirmed / Delivered / Cancelled', o.status || 'Pending');
-            if (!next) return;
-            const valid = ['Pending', 'Confirmed', 'Delivered', 'Cancelled'];
-            const matched = valid.find(v => v.toLowerCase() === next.trim().toLowerCase());
-            if (!matched) { alert('ভুল স্ট্যাটাস!'); return; }
-            updateOrderStatus(id, matched);
-        }
-
-        function manualCall() { alert('📞 ম্যানুয়াল কল শুরু হয়েছে!'); }
-
-        /* PRODUCTS */
+        /* ===== PRODUCTS & STOCK ===== */
         async function loadProducts() {
             const { data, error } = await supabaseClient.from('products').select('*').order('id', { ascending: false });
             if (error) return;
@@ -1102,17 +1173,35 @@
             if (!box) return;
             const editAllowed = canEdit('products');
             document.getElementById('addProdPanel').style.display = editAllowed ? 'block' : 'none';
-            if (!productsData.length) { box.innerHTML = '<p style="color:gray;">কোনো প্রোডাক্ট নেই।</p>'; return; }
-            box.innerHTML = productsData.map(p => `
-                <div style="display:flex; align-items:center; gap:10px; padding:8px; border:1px solid #eee; border-radius:8px; margin-bottom:8px;">
-                    <div style="width:46px; height:46px; border-radius:6px; overflow:hidden; background:#f5f5f5; display:flex; align-items:center; justify-content:center;">
-                        ${p.image_url ? `<img src="${p.image_url}" style="width:100%; height:100%; object-fit:cover;">` : '📦'}
+            if (!productsData.length) { box.innerHTML = '<p style="color:gray;">কোনো পণ্য নেই।</p>'; renderLowStock(); return; }
+
+            box.innerHTML = productsData.map(p => {
+                const cost = Number(p.cost_price || 0), sell = Number(p.price || 0);
+                const profit = sell - cost;
+                const margin = sell ? Math.round((profit/sell)*100) : 0;
+                return `
+                <div style="display:flex; align-items:center; gap:8px; padding:8px; border:1px solid #eee; border-radius:8px; margin-bottom:7px;">
+                    <div style="width:44px;height:44px;border-radius:6px;overflow:hidden;background:#f5f5f5;display:flex;align-items:center;justify-content:center;">
+                        ${p.image_url ? `<img src="${p.image_url}" style="width:100%;height:100%;object-fit:cover;">` : '📦'}
                     </div>
-                    <div style="flex:1;"><strong>${p.name}</strong><br><span style="font-size:0.8rem; color:gray;">${p.category} | ৳${fmtNum(p.price)}</span></div>
-                    ${editAllowed ? `<button class="btn btn-sm" style="background:#EF4444;" onclick="deleteProduct(${p.id})">মুছুন</button>` : ''}
-                </div>
-            `).join('');
-            renderLandingPages();
+                    <div style="flex:1;">
+                        <strong>${p.name}</strong><br>
+                        <span style="font-size:0.78rem;color:gray;">${p.category} | বিক্রয় ৳${fmtNum(sell)} | স্টক: ${fmtNum(p.stock||0)} | লাভ ৳${fmtNum(profit)} (${margin}%)</span>
+                    </div>
+                    ${editAllowed ? `<button class="btn btn-sm btn-danger" onclick="deleteProduct(${p.id})">মুছুন</button>` : ''}
+                </div>`;
+            }).join('');
+            renderLowStock();
+        }
+
+        function renderLowStock() {
+            const low = productsData.filter(p => Number(p.stock||0) <= 5);
+            document.getElementById('stLowStock').innerText = fmtNum(low.length);
+            const box = document.getElementById('lowStockList');
+            if (!box) return;
+            box.innerHTML = low.length
+                ? low.map(p => `<div style="padding:4px 0; border-bottom:1px solid #eee;">• ${p.name} — স্টক মাত্র ${fmtNum(p.stock||0)} টি</div>`).join('')
+                : '<p style="color:green;">সব পণ্য পর্যাপ্ত স্টকে আছে।</p>';
         }
 
         async function addProduct() {
@@ -1120,7 +1209,10 @@
             const name = document.getElementById('prodName').value.trim();
             const category = document.getElementById('prodCategory').value;
             const price = Number(document.getElementById('prodPrice').value);
-            const oldPrice = Number(document.getElementById('prodOldPrice').value) || null;
+            const cost_price = Number(document.getElementById('prodCost').value) || 0;
+            const old_price = Number(document.getElementById('prodOldPrice').value) || null;
+            const stock = Number(document.getElementById('prodStock').value) || 50;
+            const size = document.getElementById('prodSize').value.trim() || null;
             const fileInput = document.getElementById('prodImageFile');
             if (!name || !price) { alert('নাম ও মূল্য দিন!'); return; }
 
@@ -1133,11 +1225,12 @@
                 const { data: urlData } = supabaseClient.storage.from('products-image').getPublicUrl(fileName);
                 image_url = urlData.publicUrl;
             }
-            const { error } = await supabaseClient.from('products').insert([{ name, category, price, old_price: oldPrice, image_url }]);
+            const { error } = await supabaseClient.from('products').insert([{ name, category, price, cost_price, old_price, stock, size, image_url }]);
             if (error) { alert(error.message); return; }
-            alert('✅ প্রোডাক্ট যোগ হয়েছে!');
+            alert('✅ পণ্য যোগ হয়েছে!');
             document.getElementById('prodName').value = '';
             document.getElementById('prodPrice').value = '';
+            document.getElementById('prodCost').value = '';
             loadProducts();
         }
 
@@ -1148,21 +1241,20 @@
             loadProducts();
         }
 
-        /* BANNERS */
+        /* ===== BANNERS ===== */
         async function loadBanners() {
             const { data } = await supabaseClient.from('banners').select('*').order('id', { ascending: false });
             const box = document.getElementById('bannerList');
             if (!box) return;
+            if (!data || !data.length) { box.innerHTML = '<p style="color:gray;">কোনো ব্যানার নেই।</p>'; return; }
             const editAllowed = canEdit('banners');
-            document.getElementById('addBanPanel').style.display = editAllowed ? 'block' : 'none';
-            if (!data || data.length === 0) { box.innerHTML = '<p style="color:gray;">কোনো ব্যানার নেই।</p>'; return; }
             box.innerHTML = data.map(b => `
-                <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px; border:1px solid #eee; padding:6px; border-radius:8px;">
-                    <div style="width:70px; height:42px; overflow:hidden; border-radius:4px; background:#eee;">
-                        ${b.image_url ? `<img src="${b.image_url}" style="width:100%; height:100%; object-fit:cover;">` : '🖼️'}
+                <div style="display:flex;align-items:center;gap:8px;margin-bottom:7px;border:1px solid #eee;padding:5px;border-radius:7px;">
+                    <div style="width:68px;height:40px;overflow:hidden;border-radius:4px;background:#eee;">
+                        ${b.image_url ? `<img src="${b.image_url}" style="width:100%;height:100%;object-fit:cover;">` : '🖼️'}
                     </div>
                     <strong style="flex:1;">ব্যানার #${b.id}</strong>
-                    ${editAllowed ? `<button class="btn btn-sm" style="background:#EF4444;" onclick="deleteBanner(${b.id})">মুছুন</button>` : ''}
+                    ${editAllowed ? `<button class="btn btn-sm btn-danger" onclick="deleteBanner(${b.id})">মুছুন</button>` : ''}
                 </div>
             `).join('');
         }
@@ -1170,7 +1262,7 @@
         async function addBanner() {
             if (!canEdit('banners')) { alert('❌ অনুমতি নেই!'); return; }
             const fileInput = document.getElementById('banImageFile');
-            if (fileInput.files.length === 0) { alert('ছবি সিলেক্ট করুন!'); return; }
+            if (!fileInput.files.length) { alert('ছবি সেলেক্ট করুন!'); return; }
             const file = fileInput.files[0];
             const fileName = `ban_${Date.now()}_${file.name}`;
             const { error: upErr } = await supabaseClient.storage.from('products-image').upload(fileName, file);
@@ -1188,6 +1280,254 @@
             await supabaseClient.from('banners').delete().eq('id', id);
             loadBanners();
         }
+
+        /* ===== CUSTOMERS ===== */
+        function renderCustomers() {
+            const body = document.getElementById('customerTableBody');
+            if (!body) return;
+            const map = {};
+            ordersData.forEach(o => {
+                const key = o.phone || o.customer_name;
+                if (!map[key]) map[key] = { name: o.customer_name, phone: o.phone, address: o.address, count: 0, delivered: 0, returned: 0, totalSpent: 0, last: o.created_at };
+                map[key].count++;
+                if (o.status === 'Delivered') map[key].delivered++;
+                if (o.status === 'Returned' || o.status === 'Cancelled') map[key].returned++;
+                map[key].totalSpent += Number(o.total || 0);
+            });
+            const list = Object.values(map);
+            body.innerHTML = list.length === 0
+                ? '<tr><td colspan="8" style="text-align:center;">কোনো কাস্টমার নেই।</td></tr>'
+                : list.map(c => `
+                    <tr>
+                        <td><strong>${c.name}</strong></td>
+                        <td>${c.phone}</td>
+                        <td>${fmtNum(c.count)}</td>
+                        <td>${fmtNum(c.delivered)}</td>
+                        <td>${fmtNum(c.returned)}</td>
+                        <td><strong>৳${fmtNum(c.totalSpent)}</strong></td>
+                        <td>${c.last ? new Date(c.last).toLocaleDateString('bn-BD') : '-'}</td>
+                        <td><button class="btn btn-sm btn-outline" onclick="openCustomerHistory('${c.phone}')">History</button></td>
+                    </tr>
+                `).join('');
+        }
+
+        function openCustomerHistory(phone) {
+            const history = ordersData.filter(o => String(o.phone) === String(phone));
+            if (!history.length) { alert('কোনো অর্ডার নেই।'); return; }
+            const totalSpent = history.reduce((s,o) => s + Number(o.total||0), 0);
+            document.getElementById('historyModalContent').innerHTML = `
+                <h3 style="color:var(--orange);">${history[0].customer_name} — অর্ডার হিস্ট্রি</h3>
+                <p style="font-size:0.85rem;color:var(--gray);">📞 ${phone} | মোট অর্ডার: ${fmtNum(history.length)} | মোট খরচ: ৳${fmtNum(totalSpent)}</p>
+                ${history.map(o => `
+                    <div class="order-item-card">
+                        <div class="order-head"><strong>#ZF${o.id}</strong> ${statusBadge(o.status)}</div>
+                        <p style="font-size:0.84rem;color:#555;">📍 ${o.address}</p>
+                        <div style="font-size:0.84rem;">${Array.isArray(o.items) ? o.items.map(i => `• ${i.name} × ${fmtNum(i.qty)}`).join('<br>') : ''}</div>
+                        <p style="font-size:0.86rem;font-weight:bold;">মোট: ৳${fmtNum(o.total)}</p>
+                    </div>
+                `).join('')}
+            `;
+            document.getElementById('historyModal').classList.add('active');
+        }
+
+        /* ===== INCOMPLETE ===== */
+        async function loadIncomplete() {
+            const { data } = await supabaseClient.from('incomplete_orders').select('*').order('id', { ascending: false });
+            const box = document.getElementById('incompleteList');
+            if (!data || !data.length) { box.innerHTML = '<p style="color:gray;">কোনো ইনকমপ্লিট অর্ডার নেই।</p>'; return; }
+            box.innerHTML = data.map(inc => `
+                <div class="order-item-card">
+                    <strong>📞 ${inc.phone}</strong> ${inc.contacted ? '<span class="badge badge-Delivered">Contacted</span>' : '<span class="badge badge-Pending">New</span>'}
+                    <div style="font-size:0.84rem;color:#555;">কার্ট: ${Array.isArray(inc.cart) ? inc.cart.map(i => `${i.name} × ${i.qty}`).join(', ') : ''}</div>
+                    <div style="display:flex; gap:6px; margin-top:6px; flex-wrap:wrap;">
+                        <a class="btn btn-sm btn-outline" href="tel:${inc.phone}">📞 কল</a>
+                        <a class="btn btn-sm btn-outline" target="_blank" href="https://wa.me/88${inc.phone}">💬 WhatsApp</a>
+                        <button class="btn btn-sm" onclick="markContacted(${inc.id})">✓ Contacted</button>
+                        <button class="btn btn-sm btn-danger" onclick="deleteIncomplete(${inc.id})">মুছুন</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+        async function markContacted(id) {
+            await supabaseClient.from('incomplete_orders').update({ contacted: true }).eq('id', id);
+            loadIncomplete();
+        }
+        async function deleteIncomplete(id) {
+            await supabaseClient.from('incomplete_orders').delete().eq('id', id);
+            loadIncomplete();
+        }
+
+        /* ===== EXPENSES & P/L ===== */
+        let expensesData = [];
+        async function loadExpenses() {
+            const { data } = await supabaseClient.from('expenses').select('*').order('id', { ascending: false });
+            expensesData = data || [];
+            const now = new Date();
+            const todayStr = now.toISOString().slice(0,10);
+            const weekStart = new Date(now); weekStart.setDate(now.getDate()-7);
+            const monthStart = new Date(now.getFullYear(), now.getMonth(), 1);
+
+            const sumProfit = (orders, exps) => {
+                const sales = orders.filter(o => o.status !== 'Cancelled' && o.status !== 'Returned').reduce((s,o) => s + Number(o.total||0), 0);
+                const cost = orders.reduce((s,o) => s + Number(o.cost_price||0) + Number(o.courier_cost||settings.courier_cost||60) + Number(o.packaging_cost||settings.packaging_cost||10) + Number(o.cod_charge||settings.cod_charge||15), 0);
+                const expTotal = exps.reduce((s,e) => s + Number(e.amount||0), 0);
+                return sales - cost - expTotal;
+            };
+
+            const todayOrders = ordersData.filter(o => o.created_at && new Date(o.created_at).toISOString().slice(0,10) === todayStr);
+            const weekOrders = ordersData.filter(o => o.created_at && new Date(o.created_at) >= weekStart);
+            const monthOrders = ordersData.filter(o => o.created_at && new Date(o.created_at) >= monthStart);
+
+            const todayExps = expensesData.filter(e => (e.expense_date||'').slice(0,10) === todayStr);
+            const weekExps = expensesData.filter(e => e.expense_date && new Date(e.expense_date) >= weekStart);
+            const monthExps = expensesData.filter(e => e.expense_date && new Date(e.expense_date) >= monthStart);
+
+            document.getElementById('plToday').innerText = '৳' + fmtNum(sumProfit(todayOrders, todayExps));
+            document.getElementById('plWeek').innerText = '৳' + fmtNum(sumProfit(weekOrders, weekExps));
+            document.getElementById('plMonth').innerText = '৳' + fmtNum(sumProfit(monthOrders, monthExps));
+
+            const box = document.getElementById('expenseList');
+            box.innerHTML = expensesData.length
+                ? expensesData.slice(0,10).map(e => `<div style="display:flex;justify-content:space-between;border-bottom:1px solid #eee;padding:4px 0;"><span>${e.title} (${e.category})</span><strong>৳${fmtNum(e.amount)}</strong></div>`).join('')
+                : '<p style="color:gray;">কোনো খরচ যোগ করা হয়নি।</p>';
+        }
+
+        async function addExpense() {
+            const title = document.getElementById('expTitle').value.trim();
+            const amount = Number(document.getElementById('expAmount').value);
+            const category = document.getElementById('expCategory').value;
+            if (!title || !amount) { alert('বিবরণ ও টাকা দিন!'); return; }
+            const { error } = await supabaseClient.from('expenses').insert([{ title, amount, category }]);
+            if (error) { alert(error.message); return; }
+            document.getElementById('expTitle').value = '';
+            document.getElementById('expAmount').value = '';
+            alert('✅ খরচ সেভ হয়েছে!');
+            loadExpenses();
+        }
+
+        /* ===== TRASH ===== */
+        async function loadTrash() {
+            const { data } = await supabaseClient.from('orders').select('*').not('deleted_at', 'is', null).order('id', { ascending: false });
+            const box = document.getElementById('trashList');
+            if (!data || !data.length) { box.innerHTML = '<p style="color:gray;">ট্র্যাশ খালি।</p>'; return; }
+            box.innerHTML = data.map(o => `
+                <div class="order-item-card">
+                    <strong>#ZF${o.id} - ${o.customer_name}</strong> (৳${fmtNum(o.total)})<br>
+                    <span style="font-size:0.8rem;color:gray;">মুছে ফেলা হয়েছে: ${o.deleted_at ? new Date(o.deleted_at).toLocaleDateString() : ''}</span>
+                    <div style="margin-top:6px;">
+                        <button class="btn btn-sm" onclick="restoreOrder(${o.id})">♻️ রিস্টোর</button>
+                        <button class="btn btn-sm btn-danger" onclick="permanentDeleteOrder(${o.id})">স্থায়ীভাবে মুছুন</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+        async function restoreOrder(id) {
+            await supabaseClient.from('orders').update({ deleted_at: null }).eq('id', id);
+            loadTrash(); loadOrders();
+        }
+        async function permanentDeleteOrder(id) {
+            if (!confirm('স্থায়ীভাবে মুছে ফেলবেন?')) return;
+            await supabaseClient.from('orders').delete().eq('id', id);
+            loadTrash();
+        }
+
+        /* ===== COUPONS ===== */
+        async function loadCoupons() {
+            const { data } = await supabaseClient.from('coupons').select('*').order('id', { ascending: false });
+            const box = document.getElementById('couponList');
+            if (!data || !data.length) { box.innerHTML = '<p style="color:gray;">কোনো কুপন নেই।</p>'; return; }
+            box.innerHTML = data.map(c => `
+                <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid #eee;">
+                    <div><strong>${c.code}</strong> — ${fmtNum(c.discount_percent)}% ছাড় | মিন: ৳${fmtNum(c.min_order)} | ব্যবহার: ${fmtNum(c.used_count)}/${fmtNum(c.max_uses)}</div>
+                    <button class="btn btn-sm btn-danger" onclick="deleteCoupon(${c.id})">মুছুন</button>
+                </div>
+            `).join('');
+        }
+        async function addCoupon() {
+            const code = document.getElementById('cpCode').value.trim().toUpperCase();
+            const discount_percent = Number(document.getElementById('cpDiscount').value);
+            const min_order = Number(document.getElementById('cpMinOrder').value) || 0;
+            const max_uses = Number(document.getElementById('cpMaxUses').value) || 100;
+            if (!code || !discount_percent) { alert('কোড ও ছাড় দিন!'); return; }
+            const { error } = await supabaseClient.from('coupons').insert([{ code, discount_percent, min_order, max_uses }]);
+            if (error) { alert(error.message); return; }
+            alert('✅ কুপন তৈরি হয়েছে!');
+            document.getElementById('cpCode').value = '';
+            loadCoupons();
+        }
+        async function deleteCoupon(id) {
+            if (!confirm('মুছবেন?')) return;
+            await supabaseClient.from('coupons').delete().eq('id', id);
+            loadCoupons();
+        }
+
+        /* ===== MODERATORS ===== */
+        function renderPermGrid() {
+            const grid = document.getElementById('permGrid');
+            grid.innerHTML = MODULES.map(m => `
+                <div class="perm-item">
+                    <strong style="width:70px;">${m}</strong>
+                    <label style="margin:0;font-weight:normal;"><input type="checkbox" class="perm-view-${m}"> View</label>
+                    <label style="margin:0;font-weight:normal;"><input type="checkbox" class="perm-edit-${m}"> Edit</label>
+                </div>
+            `).join('');
+        }
+        async function createModerator() {
+            const name = document.getElementById('modName').value.trim();
+            const email = document.getElementById('modEmail').value.trim();
+            const password = document.getElementById('modPassword').value;
+            if (!name || !email || password.length < 6) { alert('সব তথ্য দিন!'); return; }
+            const perms = {};
+            MODULES.forEach(m => {
+                const v = document.querySelector('.perm-view-' + m).checked;
+                const e = document.querySelector('.perm-edit-' + m).checked;
+                if (v || e) perms[m] = { view: v || e, edit: e };
+            });
+            const { data: authData, error: authErr } = await supabaseClient.auth.signUp({ email, password });
+            if (authErr) { alert('Auth সমস্যা: ' + authErr.message); return; }
+            const { error: dbErr } = await supabaseClient.from('moderators').insert([{
+                name, email, auth_user_id: authData.user ? authData.user.id : null, permissions: perms
+            }]);
+            if (dbErr) { alert('DB সমস্যা: ' + dbErr.message); return; }
+            alert('✅ স্টাফ তৈরি হয়েছে!');
+            document.getElementById('modName').value = '';
+            document.getElementById('modEmail').value = '';
+            document.getElementById('modPassword').value = '';
+            loadModerators();
+        }
+        async function loadModerators() {
+            const { data, error } = await supabaseClient.from('moderators').select('*').order('id', { ascending: false });
+            const box = document.getElementById('modList');
+            if (!box) return;
+            if (error || !data || !data.length) { box.innerHTML = '<p style="color:gray;">কোনো স্টাফ নেই।</p>'; return; }
+            box.innerHTML = data.map(m => `
+                <div class="mod-card" style="border:1px solid #eee;padding:8px;border-radius:8px;margin-bottom:7px;">
+                    <strong>${m.name}</strong> <code>${m.email}</code><br>
+                    <span style="font-size:0.78rem;color:#475569;">${Object.keys(m.permissions||{}).map(k => `${k}:${m.permissions[k].edit?'Edit':'View'}`).join(', ') || 'পারমিশন নেই'}</span><br>
+                    <button class="btn btn-sm btn-danger" style="margin-top:5px;" onclick="deleteModerator(${m.id})">মুছুন</button>
+                </div>
+            `).join('');
+        }
+        async function deleteModerator(id) {
+            if (!confirm('মুছে ফেলবেন?')) return;
+            await supabaseClient.from('moderators').delete().eq('id', id);
+            loadModerators();
+        }
+
+        /* ===== BACKUP ===== */
+        function downloadBackup() {
+            const data = { exported_at: new Date().toISOString(), orders: ordersData, products: productsData };
+            const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = `zivelle_backup_${new Date().toISOString().slice(0,10)}.json`;
+            a.click();
+        }
+
+        function closeModal(id) { document.getElementById(id).classList.remove('active'); }
+
+        /* INIT */
+        checkAuth();
     </script>
 </body>
 </html>
