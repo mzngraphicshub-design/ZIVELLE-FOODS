@@ -89,6 +89,7 @@
         .btn-sm { padding: 4px 9px; font-size: 0.76rem; }
         .btn-outline { background: white; color: var(--orange); border: 1px solid var(--orange); }
         .btn-danger { background: var(--red); color: white; }
+        .btn-blue { background: var(--blue); color: white; }
         input[type=text], input[type=number], input[type=email], input[type=password], input[type=date], select, textarea {
             width: 100%; padding: 8px 11px; border: 1px solid var(--border); border-radius: 8px;
             font-family: 'Bornomala', sans-serif; font-size: 0.88rem; margin-bottom: 8px;
@@ -283,11 +284,12 @@
                     <div class="panel"><h3>AI Chat / কাস্টমার মেসেজ</h3><div id="chatListBox" style="margin-top:10px;"></div></div>
                 </div>
 
-                <!-- PRODUCTS (WITH DESCRIPTION, SEO, CATEGORY QUICK ADD) -->
+                <!-- PRODUCTS WITH EDIT OPTION -->
                 <div class="view" id="view-products">
                     <div class="two-col">
                         <div class="panel" id="addProdPanel">
-                            <h3>➕ নতুন পণ্য</h3>
+                            <h3 id="prodFormTitle">➕ নতুন পণ্য</h3>
+                            <input type="hidden" id="editProdId">
 
                             <label>প্রোডাক্টের নাম *</label>
                             <input type="text" id="prodName" placeholder="যেমন: প্রিমিয়াম মেজদুল খেজুর ১ কেজি">
@@ -300,7 +302,7 @@
                             </div>
 
                             <label>প্রোডাক্টের বিবরণ (Description)</label>
-                            <textarea id="prodDesc" rows="3" placeholder="পণ্যের গুণাগুণ, উৎস, ব্যবহারের নিয়ম ইত্যাদি লিখুন..."></textarea>
+                            <textarea id="prodDesc" rows="4" placeholder="পণ্যের গুণাগুণ, উৎস, ব্যবহারের নিয়ম ইত্যাদি লিখুন..."></textarea>
 
                             <label>বিক্রয় মূল্য (৳) *</label>
                             <input type="number" id="prodPrice" placeholder="1450">
@@ -317,16 +319,17 @@
                             <label>সাইজ / ওজন (ঐচ্ছিক)</label>
                             <input type="text" id="prodSize" placeholder="১ কেজি / ৫০০ গ্রাম">
 
-                            <label>SEO টাইটেল (Google-এর জন্য, ঐচ্ছিক)</label>
-                            <input type="text" id="prodSeoTitle" placeholder="যেমন: সেরা মেজদুল খেজুর ১ কেজি | Zivelle Foods">
+                            <label>SEO টাইটেল (ঐচ্ছিক)</label>
+                            <input type="text" id="prodSeoTitle" placeholder="সেরা মেজদুল খেজুর ১ কেজি | Zivelle Foods">
 
-                            <label>সার্চ কীওয়ার্ড (কমা দিয়ে, ঐচ্ছিক)</label>
-                            <input type="text" id="prodKeywords" placeholder="মেজদুল খেজুর, medjool dates, খেজুর">
+                            <label>সার্চ কীওয়ার্ড (ঐচ্ছিক)</label>
+                            <input type="text" id="prodKeywords" placeholder="মেজদুল খেজুর, medjool dates">
 
-                            <label>ছবি আপলোড</label>
+                            <label>ছবি আপলোড (না দিলে আগের ছবি থাকবে)</label>
                             <input type="file" id="prodImageFile" accept="image/*">
 
-                            <button class="btn" style="width:100%;" onclick="addProduct()">পণ্য যোগ করুন</button>
+                            <button class="btn" style="width:100%;" id="prodSaveBtn" onclick="saveProduct()">পণ্য যোগ করুন</button>
+                            <button class="btn btn-outline" style="width:100%; margin-top:6px; display:none;" id="cancelEditBtn" onclick="cancelEditProduct()">বাতিল করুন</button>
                         </div>
 
                         <div class="panel">
@@ -341,18 +344,12 @@
                     <div class="two-col">
                         <div class="panel">
                             <h3>➕ নতুন ক্যাটাগরি যোগ করুন</h3>
-                            <label>ক্যাটাগরির নাম *</label>
-                            <input type="text" id="catName" placeholder="যেমন: বাদাম ও বীজ">
-                            <label>আইকন (ইমোজি)</label>
-                            <input type="text" id="catIcon" placeholder="🥜">
-                            <label>ক্রম (Sort Order)</label>
-                            <input type="number" id="catOrder" placeholder="10">
+                            <label>ক্যাটাগরির নাম *</label><input type="text" id="catName" placeholder="যেমন: বাদাম ও বীজ">
+                            <label>আইকন (ইমোজি)</label><input type="text" id="catIcon" placeholder="🥜">
+                            <label>ক্রম (Sort Order)</label><input type="number" id="catOrder" placeholder="10">
                             <button class="btn" style="width:100%;" onclick="addCategory()">ক্যাটাগরি সেভ করুন</button>
                         </div>
-                        <div class="panel">
-                            <h3>📋 ক্যাটাগরি তালিকা</h3>
-                            <div id="catList"></div>
-                        </div>
+                        <div class="panel"><h3>📋 ক্যাটাগরি তালিকা</h3><div id="catList"></div></div>
                     </div>
                 </div>
 
@@ -473,8 +470,8 @@
                         <ol style="line-height:2; font-size:0.9rem; padding-left:18px;">
                             <li>প্রথমে সেটিংসে হটলাইন, ডেলিভারি চার্জ ও API কী বসান।</li>
                             <li>পণ্য যোগ করুন (নাম, বিবরণ, বিক্রয় মূল্য, কেনা দাম, স্টক দিলে লাভ অটো হিসাব হবে)।</li>
+                            <li>প্রোডাক্টের পাশে "এডিট" চেপে যেকোনো তথ্য পরিবর্তন করুন।</li>
                             <li>ব্যানার আপলোড করুন (১৬:৯)।</li>
-                            <li>অর্ডার স্ট্যাটাস আপডেট করুন।</li>
                             <li>উপরে "বায়োমেট্রিক চালু করুন" চেপে ফিঙ্গারপ্রিন্ট/ফেস সেট করুন।</li>
                         </ol>
                     </div>
@@ -679,16 +676,14 @@
             loadOrders();
         }
 
-        /* ===== CATEGORIES SYSTEM ===== */
+        /* ===== CATEGORIES ===== */
         async function loadCategories() {
             const { data, error } = await supabaseClient.from('categories').select('*').order('sort_order', { ascending: true });
             if (!error && data) categoriesCache = data;
             else {
                 categoriesCache = [
-                    { id: 1, name: 'খেজুর', icon: '🌴' },
-                    { id: 2, name: 'মধু', icon: '🍯' },
-                    { id: 3, name: 'গুড়', icon: '🧆' },
-                    { id: 4, name: 'বাদাম ও বীজ', icon: '🥜' },
+                    { id: 1, name: 'খেজুর', icon: '🌴' }, { id: 2, name: 'মধু', icon: '🍯' },
+                    { id: 3, name: 'গুড়', icon: '🧆' }, { id: 4, name: 'বাদাম ও বীজ', icon: '🥜' },
                     { id: 5, name: 'তেল ও ঘি', icon: '🫗' }
                 ];
             }
@@ -1019,6 +1014,7 @@
             box.innerHTML = unique.map(o => `<div style="display:flex; gap:8px; padding:8px; border-bottom:1px solid #eee;"><div style="width:34px;height:34px;border-radius:50%;background:#E2E8F0;display:flex;align-items:center;justify-content:center;">${(o.customer_name||'C')[0]}</div><div><strong>${o.customer_name}</strong><br><span style="font-size:0.78rem;color:gray;">${o.phone}</span></div></div>`).join('');
         }
 
+        /* ===== PRODUCTS WITH EDIT ===== */
         async function loadProducts() {
             const { data, error } = await supabaseClient.from('products').select('*').order('id', { ascending: false });
             if (error) return;
@@ -1038,21 +1034,57 @@
                     <div style="flex:1;"><strong>${p.name}</strong><br>
                         <span style="font-size:0.78rem;color:gray;">${p.category} | বিক্রয় ৳${fmtNum(sell)} | স্টক: ${fmtNum(p.stock||0)} | লাভ ৳${fmtNum(profit)} (${margin}%)</span>
                     </div>
-                    ${editAllowed ? `<button class="btn btn-sm btn-danger" onclick="deleteProduct(${p.id})">মুছুন</button>` : ''}
+                    ${editAllowed ? `
+                    <button class="btn btn-sm btn-blue" onclick="editProduct(${p.id})">✏️ এডিট</button>
+                    <button class="btn btn-sm btn-danger" onclick="deleteProduct(${p.id})">মুছুন</button>` : ''}
                 </div>`;
             }).join('');
             renderLowStock();
         }
 
-        function renderLowStock() {
-            const low = productsData.filter(p => Number(p.stock||0) <= 5);
-            document.getElementById('stLowStock').innerText = fmtNum(low.length);
-            const box = document.getElementById('lowStockList'); if (!box) return;
-            box.innerHTML = low.length ? low.map(p => `<div style="padding:4px 0; border-bottom:1px solid #eee;">• ${p.name} — স্টক মাত্র ${fmtNum(p.stock||0)} টি</div>`).join('') : '<p style="color:green;">সব পণ্য পর্যাপ্ত স্টকে আছে।</p>';
+        function editProduct(id) {
+            const p = productsData.find(x => x.id === id);
+            if (!p) return;
+            document.getElementById('editProdId').value = p.id;
+            document.getElementById('prodName').value = p.name || '';
+            document.getElementById('prodCategory').value = p.category || '';
+            document.getElementById('prodDesc').value = p.description || '';
+            document.getElementById('prodPrice').value = p.price || '';
+            document.getElementById('prodCost').value = p.cost_price || '';
+            document.getElementById('prodOldPrice').value = p.old_price || '';
+            document.getElementById('prodStock').value = p.stock || '';
+            document.getElementById('prodSize').value = p.size || '';
+            document.getElementById('prodSeoTitle').value = p.seo_title || '';
+            document.getElementById('prodKeywords').value = p.search_keywords || '';
+            document.getElementById('prodImageFile').value = '';
+
+            document.getElementById('prodFormTitle').innerText = '✏️ পণ্য এডিট করুন';
+            document.getElementById('prodSaveBtn').innerText = 'পণ্য আপডেট করুন';
+            document.getElementById('cancelEditBtn').style.display = 'block';
+            document.getElementById('addProdPanel').scrollIntoView({ behavior: 'smooth' });
         }
 
-        async function addProduct() {
+        function cancelEditProduct() {
+            document.getElementById('editProdId').value = '';
+            document.getElementById('prodName').value = '';
+            document.getElementById('prodDesc').value = '';
+            document.getElementById('prodPrice').value = '';
+            document.getElementById('prodCost').value = '';
+            document.getElementById('prodOldPrice').value = '';
+            document.getElementById('prodStock').value = '';
+            document.getElementById('prodSize').value = '';
+            document.getElementById('prodSeoTitle').value = '';
+            document.getElementById('prodKeywords').value = '';
+            document.getElementById('prodImageFile').value = '';
+
+            document.getElementById('prodFormTitle').innerText = '➕ নতুন পণ্য';
+            document.getElementById('prodSaveBtn').innerText = 'পণ্য যোগ করুন';
+            document.getElementById('cancelEditBtn').style.display = 'none';
+        }
+
+        async function saveProduct() {
             if (!canEdit('products')) { alert('❌ অনুমতি নেই!'); return; }
+            const editId = document.getElementById('editProdId').value;
             const name = document.getElementById('prodName').value.trim();
             const category = document.getElementById('prodCategory').value;
             const description = document.getElementById('prodDesc').value.trim() || null;
@@ -1075,19 +1107,26 @@
                 const { data: urlData } = supabaseClient.storage.from('products-image').getPublicUrl(fileName);
                 image_url = urlData.publicUrl;
             }
-            const { error } = await supabaseClient.from('products').insert([{ name, category, description, price, cost_price, old_price, stock, size, seo_title, search_keywords, image_url }]);
-            if (error) { alert(error.message); return; }
-            alert('✅ পণ্য যোগ হয়েছে!');
-            document.getElementById('prodName').value = '';
-            document.getElementById('prodDesc').value = '';
-            document.getElementById('prodPrice').value = '';
-            document.getElementById('prodCost').value = '';
-            document.getElementById('prodOldPrice').value = '';
-            document.getElementById('prodStock').value = '';
-            document.getElementById('prodSize').value = '';
-            document.getElementById('prodSeoTitle').value = '';
-            document.getElementById('prodKeywords').value = '';
-            fileInput.value = '';
+
+            const payload = {
+                name, category, description, price, cost_price,
+                old_price, stock, size, seo_title, search_keywords
+            };
+            if (image_url) payload.image_url = image_url;
+
+            if (editId) {
+                // Update existing product
+                const { error } = await supabaseClient.from('products').update(payload).eq('id', Number(editId));
+                if (error) { alert('আপডেটে সমস্যা: ' + error.message); return; }
+                alert('✅ পণ্য আপডেট হয়েছে!');
+                cancelEditProduct();
+            } else {
+                // Insert new product
+                const { error } = await supabaseClient.from('products').insert([{ ...payload, image_url }]);
+                if (error) { alert(error.message); return; }
+                alert('✅ পণ্য যোগ হয়েছে!');
+                cancelEditProduct();
+            }
             loadProducts();
         }
 
@@ -1098,6 +1137,14 @@
             loadProducts();
         }
 
+        function renderLowStock() {
+            const low = productsData.filter(p => Number(p.stock||0) <= 5);
+            document.getElementById('stLowStock').innerText = fmtNum(low.length);
+            const box = document.getElementById('lowStockList'); if (!box) return;
+            box.innerHTML = low.length ? low.map(p => `<div style="padding:4px 0; border-bottom:1px solid #eee;">• ${p.name} — স্টক মাত্র ${fmtNum(p.stock||0)} টি</div>`).join('') : '<p style="color:green;">সব পণ্য পর্যাপ্ত স্টকে আছে।</p>';
+        }
+
+        /* BANNERS */
         async function loadBanners() {
             const { data } = await supabaseClient.from('banners').select('*').order('id', { ascending: false });
             const box = document.getElementById('bannerList'); if (!box) return;
