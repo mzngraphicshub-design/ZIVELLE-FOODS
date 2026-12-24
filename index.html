@@ -101,7 +101,8 @@
         body.dark-mode .grid-img { background: #2A2A2A; }
         .grid-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s; }
         .grid-img:hover img { transform: scale(1.06); }
-        .grid-card h4 { font-size: 0.92rem; font-weight: bold; margin-bottom: 5px; min-height: 36px; }
+        .grid-card h4 { font-size: 0.92rem; font-weight: bold; margin-bottom: 2px; min-height: 34px; }
+        .grid-code { font-size: 0.72rem; color: var(--primary-orange); font-weight: bold; margin-bottom: 4px; display: block; }
         .grid-price { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; font-size: 0.9rem; }
         .grid-price .now { color: #B86B11; font-weight: bold; }
         .grid-price .was { color: #999; text-decoration: line-through; font-size: 0.8rem; }
@@ -245,7 +246,7 @@
             <div class="brand-logo-text">ZIVELLE FOODS<small>PREMIUM ORGANIC</small></div>
         </a>
         <div class="search-bar">
-            <input type="text" id="searchInput" placeholder="Search in..." oninput="liveSearch()">
+            <input type="text" id="searchInput" placeholder="কোড বা নাম দিয়ে খুঁজুন..." oninput="liveSearch()">
             <button><i class="fa-solid fa-magnifying-glass"></i></button>
         </div>
         <div class="header-actions">
@@ -499,6 +500,7 @@
         function openDrawer() { document.getElementById('sideDrawer').classList.add('active'); document.getElementById('drawerOverlay').classList.add('active'); }
         function closeDrawer() { document.getElementById('sideDrawer').classList.remove('active'); document.getElementById('drawerOverlay').classList.remove('active'); }
 
+        /* BANNER SLIDER */
         let banners = [{ image_url: 'https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=900&q=80' }];
         let currentSlide = 0, slideInterval = null;
 
@@ -547,6 +549,10 @@
         let wishlist = JSON.parse(localStorage.getItem('zivelle_wishlist') || '[]');
         let loggedInCustomer = JSON.parse(localStorage.getItem('zivelle_customer') || 'null');
 
+        function getProdCode(p) {
+            return (p.code && String(p.code).trim()) ? String(p.code).trim() : ('ZF-' + p.id);
+        }
+
         async function loadProducts() {
             const { data, error } = await supabaseClient.from('products').select('*').order('id', { ascending: false });
             if (error) return;
@@ -570,11 +576,13 @@
             if (!p) return;
             const discount = p.old_price ? (p.old_price - p.price) : 0;
             const descText = p.description || `${p.category} ক্যাটাগরির ১০০% প্রাকৃতিক ও প্রিমিয়াম মানের পণ্য। ফ্রেশ ও হাইজেনিক প্যাকেজিং।`;
+            const code = getProdCode(p);
 
             document.getElementById('quickViewContent').innerHTML = `
                 <div class="qv-img">${p.image_url ? `<img src="${p.image_url}">` : (p.icon || '📦')}</div>
                 <span class="stock-badge">✓ স্টকে আছে</span>
                 <h3>${p.name}</h3>
+                <p style="font-size:0.78rem; color:var(--primary-orange); font-weight:bold; margin:4px 0;">কোড: ${code}</p>
                 <div class="price-line" style="margin:8px 0;">
                     <span class="current-price">৳${toBn(p.price)}</span>
                     ${p.old_price ? `<span class="old-price">৳${toBn(p.old_price)}</span>` : ''}
@@ -596,8 +604,9 @@
             if (!topProducts.length) { list.innerHTML = ''; return; }
             list.innerHTML = topProducts.map(p => {
                 const discount = p.old_price ? (p.old_price - p.price) : 0;
+                const code = getProdCode(p);
                 return `
-                <div class="top-card">
+                <div class="top-card" data-code="${code.toLowerCase()}">
                     <span class="best-selling-tag"><i class="fa-solid fa-fire"></i> বেস্ট সেলার</span>
                     <div class="top-card-img" onclick="openQuickView(${p.id})">
                         ${p.image_url ? `<img src="${p.image_url}">` : (p.icon || '📦')}
@@ -605,6 +614,7 @@
                     </div>
                     <div class="top-card-info">
                         <h3>${p.name}</h3>
+                        <span style="font-size:0.74rem; color:var(--primary-orange); font-weight:bold;">কোড: ${code}</span>
                         <div class="price-line">
                             <span class="current-price">৳${toBn(p.price)}</span>
                             ${p.old_price ? `<span class="old-price">৳${toBn(p.old_price)}</span>` : ''}
@@ -634,18 +644,21 @@
                 container.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:30px; color:var(--text-gray);">কোনো পণ্য পাওয়া যায়নি।</div>`;
                 return;
             }
-            container.innerHTML = filtered.map(p => `
-                <div class="grid-card">
+            container.innerHTML = filtered.map(p => {
+                const code = getProdCode(p);
+                return `
+                <div class="grid-card" data-code="${code.toLowerCase()}">
                     <button class="wish-btn" onclick="toggleWishlist(${p.id})"><i class="${wishlist.includes(p.id) ? 'fa-solid' : 'fa-regular'} fa-heart"></i></button>
                     <div class="grid-img" onclick="openQuickView(${p.id})">${p.image_url ? `<img src="${p.image_url}">` : (p.icon || '📦')}</div>
                     <h4>${p.name}</h4>
+                    <span class="grid-code">কোড: ${code}</span>
                     <div class="grid-price">
                         <span class="now">৳${toBn(p.price)}</span>
                         ${p.old_price ? `<span class="was">৳${toBn(p.old_price)}</span>` : ''}
                     </div>
                     <button class="full-add-btn" onclick="addToCart(${p.id})"><i class="fa-solid fa-cart-shopping"></i> কার্টে যোগ করুন</button>
-                </div>
-            `).join('');
+                </div>`;
+            }).join('');
         }
 
         function filterCat(cat) { showingWishlist = false; currentCategory = cat; renderProducts(); }
@@ -655,7 +668,7 @@
             if (!p) return;
             const existing = cart.find(i => i.id === id);
             if (existing) existing.qty += 1;
-            else cart.push({ id: p.id, name: p.name, price: Number(p.price), qty: 1 });
+            else cart.push({ id: p.id, code: getProdCode(p), name: p.name, price: Number(p.price), qty: 1 });
             saveCart(); updateCartUI();
         }
 
@@ -837,11 +850,13 @@
             alert('✅ লগইন সফল হয়েছে!'); closeModal('authModal');
         }
 
+        /* LIVE SEARCH BY NAME OR CODE */
         function liveSearch() {
-            const q = document.getElementById('searchInput').value.toLowerCase();
+            const q = (document.getElementById('searchInput').value || '').toLowerCase().trim();
             document.querySelectorAll('.grid-card').forEach(card => {
-                const title = card.querySelector('h4').innerText.toLowerCase();
-                card.style.display = title.includes(q) ? 'flex' : 'none';
+                const title = (card.querySelector('h4')?.innerText || '').toLowerCase();
+                const code = (card.getAttribute('data-code') || '').toLowerCase();
+                card.style.display = (title.includes(q) || code.includes(q)) ? 'flex' : 'none';
             });
         }
 
@@ -869,11 +884,11 @@
             if (q.includes('ট্র্যাক') || q.includes('track')) return '📦 উপরের ট্রাক আইকনে ক্লিক করে মোবাইল নম্বর দিন।';
             if (products.length > 0) {
                 const matched = products.filter(p => {
-                    const name = (p.name || '').toLowerCase(), cat = (p.category || '').toLowerCase();
-                    return q.includes(name) || name.includes(q) || q.includes(cat) || cat.includes(q) || q.includes('দাম') || q.includes('price');
+                    const name = (p.name || '').toLowerCase(), cat = (p.category || '').toLowerCase(), code = getProdCode(p).toLowerCase();
+                    return q.includes(name) || name.includes(q) || q.includes(cat) || cat.includes(q) || q.includes(code) || code.includes(q) || q.includes('দাম') || q.includes('price');
                 });
                 if (matched.length > 0) {
-                    const lines = matched.slice(0, 4).map(p => `• ${p.name} — ৳${toBn(p.price)} (${p.category})`).join('\n');
+                    const lines = matched.slice(0, 4).map(p => `• [${getProdCode(p)}] ${p.name} — ৳${toBn(p.price)}`).join('\n');
                     return `🔍 আপনার প্রশ্নের সাথে মিলে যাওয়া পণ্য:\n${lines}`;
                 }
             }
