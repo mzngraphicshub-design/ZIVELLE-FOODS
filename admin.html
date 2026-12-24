@@ -286,7 +286,7 @@
                     <div class="panel"><h3>AI Chat / কাস্টমার মেসেজ</h3><div id="chatListBox" style="margin-top:10px;"></div></div>
                 </div>
 
-                <!-- PRODUCTS (MODERATOR CAN ONLY VIEW/SEARCH, ADMIN CAN ADD/EDIT) -->
+                <!-- PRODUCTS -->
                 <div class="view" id="view-products">
                     <div class="two-col">
                         <div class="panel" id="addProdPanel">
@@ -294,7 +294,7 @@
                             <input type="hidden" id="editProdId">
 
                             <label>প্রোডাক্ট কোড (ইউনিক, ঐচ্ছিক)</label>
-                            <input type="text" id="prodCode" placeholder="যেমন: ZF-001">
+                            <input type="text" id="prodCode" placeholder="যেমন: DF001 / ZF-001">
                             <label>প্রোডাক্টের নাম *</label>
                             <input type="text" id="prodName" placeholder="যেমন: প্রিমিয়াম মেজদুল খেজুর ১ কেজি">
                             <label>ক্যাটাগরি *</label>
@@ -482,7 +482,7 @@
         <div class="modal-box"><button class="modal-close" onclick="closeModal('historyModal')">&times;</button><div id="historyModalContent"></div></div>
     </div>
 
-    <!-- MANUAL ORDER MODAL WITH PRODUCT CODE SEARCH -->
+    <!-- MANUAL ORDER MODAL -->
     <div class="modal-overlay" id="manualOrderModal">
         <div class="modal-box">
             <button class="modal-close" onclick="closeModal('manualOrderModal')">&times;</button>
@@ -492,7 +492,7 @@
             <textarea id="moAddress" class="form-input" rows="2" placeholder="ঠিকানা *"></textarea>
 
             <label style="font-weight:bold; font-size:0.85rem;">প্রোডাক্ট কোড বা নাম দিয়ে খুঁজুন *</label>
-            <input type="text" id="moProdSearch" class="form-input" placeholder="যেমন: ZF-001 বা খেজুর" oninput="filterManualProducts()">
+            <input type="text" id="moProdSearch" class="form-input" placeholder="যেমন: DF001 বা খেজুর" oninput="filterManualProducts()">
             <select id="moProdSelect" class="form-input" onchange="fillManualProduct()">
                 <option value="">-- প্রোডাক্ট সিলেক্ট করুন --</option>
             </select>
@@ -530,7 +530,6 @@
         let bioCredId = localStorage.getItem('zf_bio_cred');
         function b64ToBuf(b64) { const bin = atob(b64.replace(/-/g,'+').replace(/_/g,'/')); const arr = new Uint8Array(bin.length); for (let i=0;i<bin.length;i++) arr[i] = bin.charCodeAt(i); return arr.buffer; }
         function bufToB64(buf) { return btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); }
-
         if (bioCredId) document.getElementById('bioLoginBtn').classList.add('visible');
 
         async function biometricLogin() {
@@ -903,21 +902,30 @@
             const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'zivelle_orders.csv'; a.click();
         }
 
-        /* MANUAL ORDER WITH PRODUCT CODE SEARCH */
+        /* MANUAL ORDER WITH PRODUCT CODE AUTO-CODE */
         function openManualOrderModal() {
             document.getElementById('manualOrderModal').classList.add('active');
+            document.getElementById('moProdSearch').value = '';
             filterManualProducts();
+        }
+
+        function getAutoCode(p) {
+            return (p.code && String(p.code).trim()) ? String(p.code).trim() : ('ZF-' + p.id);
         }
 
         function filterManualProducts() {
             const q = (document.getElementById('moProdSearch').value || '').toLowerCase().trim();
             const sel = document.getElementById('moProdSelect');
             const list = productsData.filter(p => {
-                const txt = `${p.code || ''} ${p.name || ''} ${p.category || ''}`.toLowerCase();
+                const code = getAutoCode(p);
+                const txt = `${code} ${p.name || ''} ${p.category || ''}`.toLowerCase();
                 return txt.includes(q);
             });
             sel.innerHTML = `<option value="">-- প্রোডাক্ট সিলেক্ট করুন (${fmtNum(list.length)}) --</option>` +
-                list.map(p => `<option value="${p.id}">${p.code ? '['+p.code+'] ' : ''}${p.name} — ৳${fmtNum(p.price)} (স্টক: ${fmtNum(p.stock||0)})</option>`).join('');
+                list.map(p => {
+                    const code = getAutoCode(p);
+                    return `<option value="${p.id}">[${code}] ${p.name} — ৳${fmtNum(p.price)} (স্টক: ${fmtNum(p.stock||0)})</option>`;
+                }).join('');
             document.getElementById('moProdInfo').style.display = 'none';
         }
 
@@ -927,8 +935,9 @@
             if (!id) { box.style.display = 'none'; return; }
             const p = productsData.find(x => x.id === id);
             if (!p) return;
+            const code = getAutoCode(p);
             box.style.display = 'block';
-            box.innerHTML = `<strong>${p.name}</strong><br>কোড: ${p.code || '—'} | দাম: ৳${fmtNum(p.price)} | স্টক: ${fmtNum(p.stock||0)} | ওজন: ${p.weight || p.size || '—'}`;
+            box.innerHTML = `<strong>${p.name}</strong><br>কোড: ${code} | দাম: ৳${fmtNum(p.price)} | স্টক: ${fmtNum(p.stock||0)} | ওজন: ${p.weight || p.size || '—'}`;
             calculateManualTotal();
         }
 
@@ -954,7 +963,7 @@
             let items = [];
             if (prodId) {
                 const p = productsData.find(x => x.id === prodId);
-                if (p) items.push({ id: p.id, name: p.name, code: p.code || '', price: Number(p.price), qty });
+                if (p) items.push({ id: p.id, code: getAutoCode(p), name: p.name, price: Number(p.price), qty });
             } else {
                 items.push({ name: 'ম্যানুয়াল অর্ডার', qty: 1, price: total });
             }
@@ -967,6 +976,12 @@
             if (data && data[0]) sendTelegramAlert(data[0]);
             alert('✅ অর্ডার যোগ হয়েছে!');
             document.getElementById('manualOrderModal').classList.remove('active');
+            document.getElementById('moName').value = '';
+            document.getElementById('moPhone').value = '';
+            document.getElementById('moAddress').value = '';
+            document.getElementById('moProdSelect').value = '';
+            document.getElementById('moQty').value = 1;
+            document.getElementById('moTotal').value = '';
             loadOrders();
         }
 
@@ -1042,7 +1057,7 @@
             box.innerHTML = unique.map(o => `<div style="display:flex; gap:8px; padding:8px; border-bottom:1px solid #eee;"><div style="width:34px;height:34px;border-radius:50%;background:#E2E8F0;display:flex;align-items:center;justify-content:center;">${(o.customer_name||'C')[0]}</div><div><strong>${o.customer_name}</strong><br><span style="font-size:0.78rem;color:gray;">${o.phone}</span></div></div>`).join('');
         }
 
-        /* ===== PRODUCTS: MODERATOR CAN'T ADD, ONLY VIEW/SEARCH ===== */
+        /* ===== PRODUCTS WITH AUTO-CODE & MODERATOR VIEW-ONLY ===== */
         async function loadProducts() {
             try {
                 const { data, error } = await supabaseClient.from('products').select('*').order('id', { ascending: false });
@@ -1055,42 +1070,35 @@
                 renderProductsList();
                 renderLowStock();
                 filterManualProducts();
-            } catch (err) {
-                console.error(err);
-            }
+            } catch (err) { console.error(err); }
         }
 
         function renderProductsList() {
             const box = document.getElementById('prodList'); if (!box) return;
-            // মডারেটর শুধু দেখতে পারবে, অ্যাড/এডিট করতে পারবে না
-            const editAllowed = currentRole === 'admin' || currentRole === 'moderator' && currentPermissions['products']?.edit === true;
-            // কিন্তু আপনি চেয়েছেন মডারেটর যেন প্রোডাক্ট অ্যাড করতে না পারে
             const isAdmin = currentRole === 'admin';
-
             const addPanel = document.getElementById('addProdPanel');
             if (addPanel) addPanel.style.display = isAdmin ? 'block' : 'none';
 
             const q = (document.getElementById('prodSearch')?.value || '').toLowerCase().trim();
             let list = productsData.filter(p => {
-                const txt = `${p.code || ''} ${p.name || ''} ${p.category || ''}`.toLowerCase();
+                const code = getAutoCode(p);
+                const txt = `${code} ${p.name || ''} ${p.category || ''}`.toLowerCase();
                 return txt.includes(q);
             });
 
-            if (!list.length) {
-                box.innerHTML = '<p style="color:gray;">কোনো পণ্য পাওয়া যায়নি।</p>';
-                return;
-            }
+            if (!list.length) { box.innerHTML = '<p style="color:gray;">কোনো পণ্য পাওয়া যায়নি।</p>'; return; }
 
             box.innerHTML = list.map(p => {
                 const cost = Number(p.cost_price || 0), sell = Number(p.price || 0);
                 const profit = sell - cost; const margin = sell ? Math.round((profit/sell)*100) : 0;
+                const code = getAutoCode(p);
                 return `
                 <div style="display:flex; align-items:center; gap:8px; padding:8px; border:1px solid #eee; border-radius:8px; margin-bottom:7px;">
                     <div style="width:44px;height:44px;border-radius:6px;overflow:hidden;background:#f5f5f5;display:flex;align-items:center;justify-content:center;">
                         ${p.image_url ? `<img src="${p.image_url}" style="width:100%;height:100%;object-fit:cover;">` : '📦'}
                     </div>
                     <div style="flex:1;">
-                        <strong>${p.name}</strong> ${p.code ? `<span style="font-size:0.72rem; color:#F58624;">[${p.code}]</span>` : ''}<br>
+                        <strong>${p.name}</strong> <span style="font-size:0.72rem; color:#F58624;">[${code}]</span><br>
                         <span style="font-size:0.78rem;color:gray;">${p.category} | বিক্রয় ৳${fmtNum(sell)} | স্টক: ${fmtNum(p.stock||0)} ${isAdmin ? `| লাভ ৳${fmtNum(profit)} (${margin}%)` : ''}</span>
                     </div>
                     ${isAdmin ? `
@@ -1105,7 +1113,7 @@
             if (currentRole !== 'admin') { alert('শুধু অ্যাডমিন প্রোডাক্ট এডিট করতে পারবে!'); return; }
             const p = productsData.find(x => x.id === id); if (!p) return;
             document.getElementById('editProdId').value = p.id;
-            document.getElementById('prodCode').value = p.code || '';
+            document.getElementById('prodCode').value = getAutoCode(p);
             document.getElementById('prodName').value = p.name || '';
             document.getElementById('prodCategory').value = p.category || '';
             document.getElementById('prodDesc').value = p.description || '';
