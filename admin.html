@@ -393,7 +393,7 @@
                             <div class="stats-grid">
                                 <div class="stat-card"><div class="stat-info"><span>আজকের লাভ</span><strong id="plToday">০৳</strong></div></div>
                                 <div class="stat-card"><div class="stat-info"><span>৭ দিনের লাভ</span><strong id="plWeek">০৳</strong></div></div>
-                                <div class="stat-card"><div class="stat-info"><span>এই মাসের লাভ</span><strong id="plMonth">০৳</strong></div></div>
+                                <div class="stat-card"><div class="stat-info"><span>এই মাসের লাভ</span><strong id="plMonth">৳০</strong></div></div>
                             </div>
                             <div id="expenseList" style="font-size:0.85rem;"></div>
                         </div>
@@ -467,7 +467,7 @@
                             <li>প্রথমে সেটিংসে হটলাইন, ডেলিভারি চার্জ ও API কী বসান।</li>
                             <li>পণ্য যোগ করুন (প্রোডাক্ট কোড, নাম, বিবরণ, বিক্রয় মূল্য, কেনা দাম, স্টক, ওজন)।</li>
                             <li>মডারেটর চাইলে কোড/নাম দিয়ে সার্চ করে স্টক ও দাম দেখতে পারবে, কিন্তু নতুন পণ্য যোগ করতে পারবে না।</li>
-                            <li>হাতে অর্ডার তৈরি করার সময় প্রোডাক্ট কোড লিখলেই দাম ও তথ্য অটো বসবে।</li>
+                            <li>হাতে অর্ডার তৈরি করার সময় প্রোডাক্ট কোড লিখলেই দাম, ডিসকাউন্ট ও ডেলিভারি চার্জসহ মোট টাকা অটো হিসাব হবে।</li>
                             <li>উপরে "বায়োমেট্রিক চালু করুন" চেপে ফিঙ্গারপ্রিন্ট/ফেস সেট করুন।</li>
                         </ol>
                     </div>
@@ -477,16 +477,17 @@
         </div>
     </div>
 
-    <!-- MODALS -->
+    <!-- HISTORY MODAL -->
     <div class="modal-overlay" id="historyModal">
         <div class="modal-box"><button class="modal-close" onclick="closeModal('historyModal')">&times;</button><div id="historyModalContent"></div></div>
     </div>
 
-    <!-- MANUAL ORDER MODAL -->
+    <!-- MANUAL ORDER MODAL WITH DELIVERY & DISCOUNT -->
     <div class="modal-overlay" id="manualOrderModal">
         <div class="modal-box">
             <button class="modal-close" onclick="closeModal('manualOrderModal')">&times;</button>
             <h3 style="color:var(--orange); margin-bottom:8px;">হাতে নতুন অর্ডার (Facebook/ফোন)</h3>
+
             <input type="text" id="moName" class="form-input" placeholder="কাস্টমারের নাম *">
             <input type="tel" id="moPhone" class="form-input" placeholder="মোবাইল নম্বর *">
             <textarea id="moAddress" class="form-input" rows="2" placeholder="ঠিকানা *"></textarea>
@@ -502,8 +503,25 @@
             <label style="font-weight:bold; font-size:0.85rem;">পরিমাণ (Quantity) *</label>
             <input type="number" id="moQty" class="form-input" value="1" min="1" oninput="calculateManualTotal()">
 
-            <label style="font-weight:bold; font-size:0.85rem;">মোট টাকা *</label>
-            <input type="number" id="moTotal" class="form-input" placeholder="মোট টাকা">
+            <label style="font-weight:bold; font-size:0.85rem;">ডিসকাউন্ট (৳) (ঐচ্ছিক)</label>
+            <input type="number" id="moDiscount" class="form-input" value="0" min="0" oninput="calculateManualTotal()">
+
+            <label style="font-weight:bold; font-size:0.85rem;">ডেলিভারি এরিয়া / চার্জ (৳) *</label>
+            <select id="moDeliverySelect" class="form-input" onchange="calculateManualTotal()">
+                <option value="70">ঢাকার ভেতরে (৭০ টাকা)</option>
+                <option value="100">গাজীপুর / সাভার (১০০ টাকা)</option>
+                <option value="120">ঢাকার বাইরে (১২০ টাকা)</option>
+                <option value="0">ফ্রি ডেলিভারি (০ টাকা)</option>
+            </select>
+
+            <div style="background:#FFF6EC; padding:10px; border-radius:8px; margin-bottom:10px; font-size:0.92rem; color:#333;">
+                <div style="display:flex; justify-content:space-between;"><span>প্রোডাক্ট মোট:</span><strong id="moSubtotalShow">৳০</strong></div>
+                <div style="display:flex; justify-content:space-between;"><span>ডিসকাউন্ট:</span><strong id="moDiscountShow">৳০</strong></div>
+                <div style="display:flex; justify-content:space-between;"><span>ডেলিভারি চার্জ:</span><strong id="moDeliveryShow">৳৭০</strong></div>
+                <div style="display:flex; justify-content:space-between; border-top:1px dashed #ddd; padding-top:5px; margin-top:5px; color:var(--orange); font-size:1.05rem;">
+                    <span>সর্বমোট (ডেলিভারিসহ):</span><strong id="moGrandTotalShow">৳০</strong>
+                </div>
+            </div>
 
             <button class="btn" style="width:100%;" onclick="saveManualOrder()">অর্ডার যোগ করুন</button>
         </div>
@@ -835,7 +853,7 @@
                         ${editAllowed ? `<select onchange="updateOrderStatus(${o.id}, this.value)">${['Pending','Confirmed','Ready to ship','Hold','Shipped','Delivered','Cancelled','Returned'].map(s => `<option value="${s}" ${st===s?'selected':''}>${s}</option>`).join('')}</select>` : statusBadge(st)}
                     </div>
                     <p style="font-size:0.85rem; color:#555;">📞 ${o.phone} | 📍 ${o.address}</p>
-                    <p style="font-size:0.85rem;"><strong>মোট: ৳${fmtNum(o.total)}</strong> | ডেলিভারি: ৳${fmtNum(o.delivery_charge||0)}</p>
+                    <p style="font-size:0.85rem;"><strong>মোট: ৳${fmtNum(o.total)}</strong> ${o.delivery_charge ? `| ডেলিভারি: ৳${fmtNum(o.delivery_charge)}` : ''} ${o.discount ? `| ডিসকাউন্ট: ৳${fmtNum(o.discount)}` : ''}</p>
                     <div style="font-size:0.83rem; background:#fff; padding:6px 9px; border-radius:6px; border:1px dashed #ddd; margin:5px 0;">
                         ${Array.isArray(o.items) ? o.items.map(i => `${i.name} × ${fmtNum(i.qty)}`).join(', ') : (o.items_text || '')}
                     </div>
@@ -902,11 +920,17 @@
             const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'zivelle_orders.csv'; a.click();
         }
 
-        /* MANUAL ORDER WITH PRODUCT CODE AUTO-CODE */
+        /* MANUAL ORDER WITH DELIVERY & DISCOUNT */
         function openManualOrderModal() {
             document.getElementById('manualOrderModal').classList.add('active');
             document.getElementById('moProdSearch').value = '';
+            document.getElementById('moQty').value = 1;
+            document.getElementById('moDiscount').value = 0;
+            const defDel = Number(settings.delivery_dhaka || 70);
+            const selDel = document.getElementById('moDeliverySelect');
+            if ([...selDel.options].some(o => Number(o.value) === defDel)) selDel.value = String(defDel);
             filterManualProducts();
+            calculateManualTotal();
         }
 
         function getAutoCode(p) {
@@ -932,7 +956,7 @@
         function fillManualProduct() {
             const id = Number(document.getElementById('moProdSelect').value);
             const box = document.getElementById('moProdInfo');
-            if (!id) { box.style.display = 'none'; return; }
+            if (!id) { box.style.display = 'none'; calculateManualTotal(); return; }
             const p = productsData.find(x => x.id === id);
             if (!p) return;
             const code = getAutoCode(p);
@@ -943,11 +967,20 @@
 
         function calculateManualTotal() {
             const id = Number(document.getElementById('moProdSelect').value);
-            const qty = Number(document.getElementById('moQty').value) || 1;
-            if (!id) return;
-            const p = productsData.find(x => x.id === id);
-            if (!p) return;
-            document.getElementById('moTotal').value = Number(p.price) * qty;
+            const qty = Math.max(1, Number(document.getElementById('moQty').value) || 1);
+            const discount = Math.max(0, Number(document.getElementById('moDiscount').value) || 0);
+            const delivery = Number(document.getElementById('moDeliverySelect').value) || 0;
+            let subtotal = 0;
+            if (id) {
+                const p = productsData.find(x => x.id === id);
+                if (p) subtotal = Number(p.price) * qty;
+            }
+            const grandTotal = Math.max(0, subtotal - discount + delivery);
+            document.getElementById('moSubtotalShow').innerText = '৳' + fmtNum(subtotal);
+            document.getElementById('moDiscountShow').innerText = '৳' + fmtNum(discount);
+            document.getElementById('moDeliveryShow').innerText = '৳' + fmtNum(delivery);
+            document.getElementById('moGrandTotalShow').innerText = '৳' + fmtNum(grandTotal);
+            return { subtotal, discount, delivery, grandTotal };
         }
 
         async function saveManualOrder() {
@@ -955,33 +988,37 @@
             const phone = document.getElementById('moPhone').value.trim();
             const address = document.getElementById('moAddress').value.trim();
             const prodId = Number(document.getElementById('moProdSelect').value);
-            const qty = Number(document.getElementById('moQty').value) || 1;
-            const total = Number(document.getElementById('moTotal').value);
+            const qty = Math.max(1, Number(document.getElementById('moQty').value) || 1);
+            const discount = Math.max(0, Number(document.getElementById('moDiscount').value) || 0);
+            const deliveryCharge = Number(document.getElementById('moDeliverySelect').value) || 0;
 
-            if (!name || !phone || !total) { alert('নাম, ফোন ও মোট টাকা দিন!'); return; }
+            if (!name || !phone) { alert('নাম ও ফোন দিন!'); return; }
+            if (!prodId) { alert('একটি প্রোডাক্ট সিলেক্ট করুন!'); return; }
 
-            let items = [];
-            if (prodId) {
-                const p = productsData.find(x => x.id === prodId);
-                if (p) items.push({ id: p.id, code: getAutoCode(p), name: p.name, price: Number(p.price), qty });
-            } else {
-                items.push({ name: 'ম্যানুয়াল অর্ডার', qty: 1, price: total });
-            }
+            const p = productsData.find(x => x.id === prodId);
+            if (!p) { alert('প্রোডাক্ট পাওয়া যায়নি!'); return; }
+
+            const subtotal = Number(p.price) * qty;
+            const total = Math.max(0, subtotal - discount + deliveryCharge);
+            const items = [{ id: p.id, code: getAutoCode(p), name: p.name, price: Number(p.price), qty }];
 
             const { data, error } = await supabaseClient.from('orders').insert([{
-                customer_name: name, phone, address, items, total, status: 'Pending', source: 'manual'
+                customer_name: name, phone, address, items,
+                subtotal, discount, delivery_charge: deliveryCharge, total,
+                status: 'Pending', source: 'manual'
             }]).select();
 
-            if (error) { alert(error.message); return; }
+            if (error) { alert('সেভ করতে সমস্যা: ' + error.message); return; }
             if (data && data[0]) sendTelegramAlert(data[0]);
-            alert('✅ অর্ডার যোগ হয়েছে!');
+            alert(`✅ অর্ডার যোগ হয়েছে!\nপ্রোডাক্ট মোট: ৳${fmtNum(subtotal)}\nডিসকাউন্ট: ৳${fmtNum(discount)}\nডেলিভারি: ৳${fmtNum(deliveryCharge)}\nসর্বমোট: ৳${fmtNum(total)}`);
+
             document.getElementById('manualOrderModal').classList.remove('active');
             document.getElementById('moName').value = '';
             document.getElementById('moPhone').value = '';
             document.getElementById('moAddress').value = '';
             document.getElementById('moProdSelect').value = '';
             document.getElementById('moQty').value = 1;
-            document.getElementById('moTotal').value = '';
+            document.getElementById('moDiscount').value = 0;
             loadOrders();
         }
 
@@ -1057,12 +1094,11 @@
             box.innerHTML = unique.map(o => `<div style="display:flex; gap:8px; padding:8px; border-bottom:1px solid #eee;"><div style="width:34px;height:34px;border-radius:50%;background:#E2E8F0;display:flex;align-items:center;justify-content:center;">${(o.customer_name||'C')[0]}</div><div><strong>${o.customer_name}</strong><br><span style="font-size:0.78rem;color:gray;">${o.phone}</span></div></div>`).join('');
         }
 
-        /* ===== PRODUCTS WITH AUTO-CODE & MODERATOR VIEW-ONLY ===== */
+        /* PRODUCTS */
         async function loadProducts() {
             try {
                 const { data, error } = await supabaseClient.from('products').select('*').order('id', { ascending: false });
                 if (error) {
-                    console.error('loadProducts error:', error);
                     document.getElementById('prodList').innerHTML = `<p style="color:red; font-size:0.82rem;">প্রোডাক্ট লোড করতে সমস্যা: ${error.message}</p>`;
                     return;
                 }
@@ -1156,7 +1192,7 @@
         async function saveProduct() {
             if (currentRole !== 'admin') { alert('❌ শুধু অ্যাডমিন প্রোডাক্ট যোগ বা এডিট করতে পারবে!'); return; }
             const editId = document.getElementById('editProdId').value;
-            const code = document.getElementById('prodCode').value.trim() || null;
+            let code = document.getElementById('prodCode').value.trim();
             const name = document.getElementById('prodName').value.trim();
             const category = document.getElementById('prodCategory').value;
             const description = document.getElementById('prodDesc').value.trim() || null;
@@ -1164,7 +1200,7 @@
             const cost_price = Number(document.getElementById('prodCost').value) || 0;
             const old_price = Number(document.getElementById('prodOldPrice').value) || null;
             const stock = Number(document.getElementById('prodStock').value) || 50;
-            const weight = Number(document.getElementById('prodWeight').value) || null;
+            const weight = Number(document.getElementById('prodWeight').value) || 0;
             const size = document.getElementById('prodSize').value.trim() || null;
             const seo_title = document.getElementById('prodSeoTitle').value.trim() || null;
             const search_keywords = document.getElementById('prodKeywords').value.trim() || null;
@@ -1181,20 +1217,23 @@
                 image_url = urlData.publicUrl;
             }
 
-            const payload = {
-                code, name, category, description, price, cost_price,
-                old_price, stock, weight, size, seo_title, search_keywords
-            };
-            if (image_url) payload.image_url = image_url;
-
             if (editId) {
-                const { error } = await supabaseClient.from('products').update(payload).eq('id', Number(editId));
+                const idNum = Number(editId);
+                if (!code) code = 'ZF-' + idNum;
+                const payload = { code, name, category, description, price, cost_price, old_price, stock, weight, size, seo_title, search_keywords };
+                if (image_url) payload.image_url = image_url;
+                const { error } = await supabaseClient.from('products').update(payload).eq('id', idNum);
                 if (error) { alert('আপডেটে সমস্যা: ' + error.message); return; }
-                alert('✅ পণ্য আপডেট হয়েছে!');
+                alert('✅ পণ্য আপডেট হয়েছে! কোড: ' + code);
             } else {
-                const { error } = await supabaseClient.from('products').insert([{ ...payload, image_url }]);
-                if (error) { alert(error.message); return; }
-                alert('✅ পণ্য যোগ হয়েছে!');
+                if (!code) {
+                    const maxId = productsData.reduce((m, p) => Math.max(m, Number(p.id) || 0), 0);
+                    code = 'ZF-' + (maxId + 1);
+                }
+                const payload = { code, name, category, description, price, cost_price, old_price, stock, weight, size, seo_title, search_keywords, image_url };
+                const { error } = await supabaseClient.from('products').insert([payload]);
+                if (error) { alert('সেভ করতে সমস্যা: ' + error.message); return; }
+                alert('✅ পণ্য যোগ হয়েছে! কোড: ' + code);
             }
             cancelEditProduct();
             loadProducts();
