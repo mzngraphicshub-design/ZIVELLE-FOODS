@@ -113,6 +113,8 @@
         .modal-box { background: white; width: 100%; max-width: 560px; border-radius: 14px; padding: 18px; max-height: 85vh; overflow-y: auto; position: relative; }
         .modal-close { position: absolute; top: 10px; right: 14px; background: none; border: none; font-size: 1.35rem; cursor: pointer; }
 
+        .form-input { width: 100%; padding: 9px 12px; margin-bottom: 9px; border: 1px solid var(--border); border-radius: 6px; font-family: 'Bornomala', sans-serif; font-size: 0.95rem; }
+
         @media (max-width: 900px) {
             .sidebar { left: -245px; transition: 0.3s; }
             .sidebar.open { left: 0; }
@@ -143,31 +145,31 @@
             <input type="text" class="search-menu" id="menuSearch" placeholder="Search menu..." oninput="filterMenu()">
 
             <div class="nav-section">Overview</div>
-            <div class="nav-item active" data-perm="dashboard" data-view="dashboard" data-keys="dashboard home" onclick="showView('dashboard', this)"><i class="fa-solid fa-gauge"></i> ড্যাশবোর্ড</div>
-            <div class="nav-item" data-perm="orders" data-view="orders" data-keys="orders order অর্ডার" onclick="showView('orders', this)"><i class="fa-solid fa-cart-shopping"></i> অর্ডারসমূহ</div>
+            <div class="nav-item active" data-perm="dashboard" data-view="dashboard" onclick="showView('dashboard', this)"><i class="fa-solid fa-gauge"></i> ড্যাশবোর্ড</div>
+            <div class="nav-item" data-perm="orders" data-view="orders" onclick="showView('orders', this)"><i class="fa-solid fa-cart-shopping"></i> অর্ডারসমূহ</div>
 
             <div class="nav-section">Advanced</div>
-            <div class="nav-item" data-perm="aiChat" data-view="aiChat" data-keys="chat ai" onclick="showView('aiChat', this)"><i class="fa-solid fa-comments"></i> AI Chat</div>
-            <div class="nav-item" data-perm="aiCalling" data-view="aiCalling" data-keys="call calling" onclick="showView('aiCalling', this)"><i class="fa-solid fa-phone-volume"></i> AI Calling</div>
-            <div class="nav-item" data-perm="fraud" data-view="fraud" data-keys="fraud risk" onclick="showView('fraud', this)"><i class="fa-solid fa-shield-halved"></i> ফ্রড চেক</div>
-            <div class="nav-item" data-perm="landing" data-view="landing" data-keys="landing page" onclick="showView('landing', this)"><i class="fa-solid fa-window-restore"></i> ল্যান্ডিং পেজ</div>
+            <div class="nav-item" data-perm="aiChat" data-view="aiChat" onclick="showView('aiChat', this)"><i class="fa-solid fa-comments"></i> AI Chat</div>
+            <div class="nav-item" data-perm="aiCalling" data-view="aiCalling" onclick="showView('aiCalling', this)"><i class="fa-solid fa-phone-volume"></i> AI Calling</div>
+            <div class="nav-item" data-perm="fraud" data-view="fraud" onclick="showView('fraud', this)"><i class="fa-solid fa-shield-halved"></i> ফ্রড চেক</div>
+            <div class="nav-item" data-perm="landing" data-view="landing" onclick="showView('landing', this)"><i class="fa-solid fa-window-restore"></i> ল্যান্ডিং পেজ</div>
 
             <div class="nav-section">Catalog</div>
-            <div class="nav-item" data-perm="products" data-view="products" data-keys="products stock স্টক" onclick="showView('products', this)"><i class="fa-solid fa-box"></i> পণ্য ও স্টক</div>
-            <div class="nav-item" data-perm="categories" data-view="categories" data-keys="categories ক্যাটাগরি" onclick="showView('categories', this)"><i class="fa-solid fa-layer-group"></i> ক্যাটাগরি</div>
-            <div class="nav-item" data-perm="banners" data-view="banners" data-keys="banner ব্যানার" onclick="showView('banners', this)"><i class="fa-solid fa-images"></i> ব্যানার</div>
-            <div class="nav-item" data-perm="coupons" data-view="coupons" data-keys="coupon কুপন" onclick="showView('coupons', this)"><i class="fa-solid fa-tags"></i> কুপন</div>
+            <div class="nav-item" data-perm="products" data-view="products" onclick="showView('products', this)"><i class="fa-solid fa-box"></i> পণ্য ও স্টক</div>
+            <div class="nav-item" data-perm="categories" data-view="categories" onclick="showView('categories', this)"><i class="fa-solid fa-layer-group"></i> ক্যাটাগরি</div>
+            <div class="nav-item" data-perm="banners" data-view="banners" onclick="showView('banners', this)"><i class="fa-solid fa-images"></i> ব্যানার</div>
+            <div class="nav-item" data-perm="coupons" data-view="coupons" onclick="showView('coupons', this)"><i class="fa-solid fa-tags"></i> কুপন</div>
 
             <div class="nav-section">Sales</div>
-            <div class="nav-item" data-perm="customers" data-view="customers" data-keys="customers কাস্টমার" onclick="showView('customers', this)"><i class="fa-solid fa-users"></i> কাস্টমার</div>
-            <div class="nav-item" data-perm="incomplete" data-view="incomplete" data-keys="incomplete ফেলে দেওয়া" onclick="showView('incomplete', this)"><i class="fa-solid fa-hourglass-half"></i> ইনকমপ্লিট অর্ডার</div>
-            <div class="nav-item" data-perm="expenses" data-view="expenses" data-keys="expense খরচ লাভ" onclick="showView('expenses', this)"><i class="fa-solid fa-chart-pie"></i> খরচ ও লাভ-লস</div>
-            <div class="nav-item" data-perm="trash" data-view="trash" data-keys="trash ট্র্যাশ" onclick="showView('trash', this)"><i class="fa-solid fa-trash"></i> ট্র্যাশ (৩০ দিন)</div>
+            <div class="nav-item" data-perm="customers" data-view="customers" onclick="showView('customers', this)"><i class="fa-solid fa-users"></i> কাস্টমার</div>
+            <div class="nav-item" data-perm="incomplete" data-view="incomplete" onclick="showView('incomplete', this)"><i class="fa-solid fa-hourglass-half"></i> ইনকমপ্লিট অর্ডার</div>
+            <div class="nav-item" data-perm="expenses" data-view="expenses" onclick="showView('expenses', this)"><i class="fa-solid fa-chart-pie"></i> খরচ ও লাভ-লস</div>
+            <div class="nav-item" data-perm="trash" data-view="trash" onclick="showView('trash', this)"><i class="fa-solid fa-trash"></i> ট্র্যাশ (৩০ দিন)</div>
 
             <div class="nav-section">Control</div>
-            <div class="nav-item" id="navModerators" data-perm="moderators" data-view="moderators" data-keys="moderator staff স্টাফ" onclick="showView('moderators', this)"><i class="fa-solid fa-user-shield"></i> স্টাফ ও অ্যাক্সেস</div>
-            <div class="nav-item" data-perm="settings" data-view="settings" data-keys="settings সেটিংস" onclick="showView('settings', this)"><i class="fa-solid fa-gear"></i> সেটিংস ও ব্যাকআপ</div>
-            <div class="nav-item" data-perm="guide" data-view="guide" data-keys="guide গাইড" onclick="showView('guide', this)"><i class="fa-solid fa-book"></i> ব্যবহারবিধি</div>
+            <div class="nav-item" id="navModerators" data-perm="moderators" data-view="moderators" onclick="showView('moderators', this)"><i class="fa-solid fa-user-shield"></i> স্টাফ ও অ্যাক্সেস</div>
+            <div class="nav-item" data-perm="settings" data-view="settings" onclick="showView('settings', this)"><i class="fa-solid fa-gear"></i> সেটিংস ও ব্যাকআপ</div>
+            <div class="nav-item" data-perm="guide" data-view="guide" onclick="showView('guide', this)"><i class="fa-solid fa-book"></i> ব্যবহারবিধি</div>
 
             <div style="margin-top:14px; padding:0 6px;">
                 <button class="btn btn-danger" style="width:100%;" onclick="logout()">লগআউট</button>
@@ -284,56 +286,50 @@
                     <div class="panel"><h3>AI Chat / কাস্টমার মেসেজ</h3><div id="chatListBox" style="margin-top:10px;"></div></div>
                 </div>
 
-                <!-- PRODUCTS WITH EDIT OPTION -->
+                <!-- PRODUCTS (MODERATOR CAN ONLY VIEW/SEARCH, ADMIN CAN ADD/EDIT) -->
                 <div class="view" id="view-products">
                     <div class="two-col">
                         <div class="panel" id="addProdPanel">
                             <h3 id="prodFormTitle">➕ নতুন পণ্য</h3>
                             <input type="hidden" id="editProdId">
 
+                            <label>প্রোডাক্ট কোড (ইউনিক, ঐচ্ছিক)</label>
+                            <input type="text" id="prodCode" placeholder="যেমন: ZF-001">
                             <label>প্রোডাক্টের নাম *</label>
                             <input type="text" id="prodName" placeholder="যেমন: প্রিমিয়াম মেজদুল খেজুর ১ কেজি">
-
                             <label>ক্যাটাগরি *</label>
                             <select id="prodCategory"></select>
                             <div style="display:flex; gap:6px; margin-bottom:10px;">
                                 <input type="text" id="newCatQuick" placeholder="নতুন ক্যাটাগরি নাম" style="margin:0;">
                                 <button class="btn btn-sm btn-outline" onclick="quickAddCategory()">+ যোগ</button>
                             </div>
-
                             <label>প্রোডাক্টের বিবরণ (Description)</label>
-                            <textarea id="prodDesc" rows="4" placeholder="পণ্যের গুণাগুণ, উৎস, ব্যবহারের নিয়ম ইত্যাদি লিখুন..."></textarea>
-
+                            <textarea id="prodDesc" rows="4" placeholder="পণ্যের গুণাগুণ, উৎস, ব্যবহারের নিয়ম..."></textarea>
                             <label>বিক্রয় মূল্য (৳) *</label>
                             <input type="number" id="prodPrice" placeholder="1450">
-
                             <label>কেনা দাম (লাভ হিসাবের জন্য)</label>
                             <input type="number" id="prodCost" placeholder="যেমন: 1000">
-
                             <label>আগের মূল্য (ছাড় দেখানোর জন্য)</label>
                             <input type="number" id="prodOldPrice" placeholder="1890">
-
                             <label>স্টক পরিমাণ</label>
                             <input type="number" id="prodStock" placeholder="50">
-
+                            <label>ওজন (কেজি/গ্রাম)</label>
+                            <input type="number" id="prodWeight" placeholder="1">
                             <label>সাইজ / ওজন (ঐচ্ছিক)</label>
                             <input type="text" id="prodSize" placeholder="১ কেজি / ৫০০ গ্রাম">
-
                             <label>SEO টাইটেল (ঐচ্ছিক)</label>
                             <input type="text" id="prodSeoTitle" placeholder="সেরা মেজদুল খেজুর ১ কেজি | Zivelle Foods">
-
                             <label>সার্চ কীওয়ার্ড (ঐচ্ছিক)</label>
                             <input type="text" id="prodKeywords" placeholder="মেজদুল খেজুর, medjool dates">
-
                             <label>ছবি আপলোড (না দিলে আগের ছবি থাকবে)</label>
                             <input type="file" id="prodImageFile" accept="image/*">
-
                             <button class="btn" style="width:100%;" id="prodSaveBtn" onclick="saveProduct()">পণ্য যোগ করুন</button>
                             <button class="btn btn-outline" style="width:100%; margin-top:6px; display:none;" id="cancelEditBtn" onclick="cancelEditProduct()">বাতিল করুন</button>
                         </div>
 
                         <div class="panel">
                             <h3>📋 পণ্য ও স্টক</h3>
+                            <input type="text" id="prodSearch" placeholder="কোড, নাম বা ক্যাটাগরি দিয়ে খুঁজুন..." oninput="renderProductsList()" style="margin-bottom:8px;">
                             <div id="prodList"></div>
                         </div>
                     </div>
@@ -469,9 +465,9 @@
                         <h3>📖 ব্যবহারবিধি</h3>
                         <ol style="line-height:2; font-size:0.9rem; padding-left:18px;">
                             <li>প্রথমে সেটিংসে হটলাইন, ডেলিভারি চার্জ ও API কী বসান।</li>
-                            <li>পণ্য যোগ করুন (নাম, বিবরণ, বিক্রয় মূল্য, কেনা দাম, স্টক দিলে লাভ অটো হিসাব হবে)।</li>
-                            <li>প্রোডাক্টের পাশে "এডিট" চেপে যেকোনো তথ্য পরিবর্তন করুন।</li>
-                            <li>ব্যানার আপলোড করুন (১৬:৯)।</li>
+                            <li>পণ্য যোগ করুন (প্রোডাক্ট কোড, নাম, বিবরণ, বিক্রয় মূল্য, কেনা দাম, স্টক, ওজন)।</li>
+                            <li>মডারেটর চাইলে কোড/নাম দিয়ে সার্চ করে স্টক ও দাম দেখতে পারবে, কিন্তু নতুন পণ্য যোগ করতে পারবে না।</li>
+                            <li>হাতে অর্ডার তৈরি করার সময় প্রোডাক্ট কোড লিখলেই দাম ও তথ্য অটো বসবে।</li>
                             <li>উপরে "বায়োমেট্রিক চালু করুন" চেপে ফিঙ্গারপ্রিন্ট/ফেস সেট করুন।</li>
                         </ol>
                     </div>
@@ -485,15 +481,30 @@
     <div class="modal-overlay" id="historyModal">
         <div class="modal-box"><button class="modal-close" onclick="closeModal('historyModal')">&times;</button><div id="historyModalContent"></div></div>
     </div>
+
+    <!-- MANUAL ORDER MODAL WITH PRODUCT CODE SEARCH -->
     <div class="modal-overlay" id="manualOrderModal">
         <div class="modal-box">
             <button class="modal-close" onclick="closeModal('manualOrderModal')">&times;</button>
-            <h3 style="color:var(--orange); margin-bottom:8px;">হাতে নতুন অর্ডার</h3>
-            <input type="text" id="moName" class="form-input" placeholder="নাম *">
+            <h3 style="color:var(--orange); margin-bottom:8px;">হাতে নতুন অর্ডার (Facebook/ফোন)</h3>
+            <input type="text" id="moName" class="form-input" placeholder="কাস্টমারের নাম *">
             <input type="tel" id="moPhone" class="form-input" placeholder="মোবাইল নম্বর *">
             <textarea id="moAddress" class="form-input" rows="2" placeholder="ঠিকানা *"></textarea>
-            <input type="text" id="moItems" class="form-input" placeholder="পণ্য (যেমন: খেজুর ১কেজি x 2) *">
-            <input type="number" id="moTotal" class="form-input" placeholder="মোট টাকা *">
+
+            <label style="font-weight:bold; font-size:0.85rem;">প্রোডাক্ট কোড বা নাম দিয়ে খুঁজুন *</label>
+            <input type="text" id="moProdSearch" class="form-input" placeholder="যেমন: ZF-001 বা খেজুর" oninput="filterManualProducts()">
+            <select id="moProdSelect" class="form-input" onchange="fillManualProduct()">
+                <option value="">-- প্রোডাক্ট সিলেক্ট করুন --</option>
+            </select>
+
+            <div id="moProdInfo" style="font-size:0.85rem; color:var(--gray); background:#F8FAFC; padding:8px; border-radius:6px; margin-bottom:8px; display:none;"></div>
+
+            <label style="font-weight:bold; font-size:0.85rem;">পরিমাণ (Quantity) *</label>
+            <input type="number" id="moQty" class="form-input" value="1" min="1" oninput="calculateManualTotal()">
+
+            <label style="font-weight:bold; font-size:0.85rem;">মোট টাকা *</label>
+            <input type="number" id="moTotal" class="form-input" placeholder="মোট টাকা">
+
             <button class="btn" style="width:100%;" onclick="saveManualOrder()">অর্ডার যোগ করুন</button>
         </div>
     </div>
@@ -658,6 +669,7 @@
             if (viewId === 'trash') loadTrash();
             if (viewId === 'settings') loadSettingsUI();
             if (['orders','customers','dashboard','aiCalling','aiChat','fraud','landing'].includes(viewId)) loadOrders();
+            if (viewId === 'products') loadProducts();
         }
 
         function filterMenu() {
@@ -676,69 +688,49 @@
             loadOrders();
         }
 
-        /* ===== CATEGORIES ===== */
+        /* CATEGORIES */
         async function loadCategories() {
             const { data, error } = await supabaseClient.from('categories').select('*').order('sort_order', { ascending: true });
-            if (!error && data) categoriesCache = data;
-            else {
-                categoriesCache = [
-                    { id: 1, name: 'খেজুর', icon: '🌴' }, { id: 2, name: 'মধু', icon: '🍯' },
-                    { id: 3, name: 'গুড়', icon: '🧆' }, { id: 4, name: 'বাদাম ও বীজ', icon: '🥜' },
-                    { id: 5, name: 'তেল ও ঘি', icon: '🫗' }
-                ];
-            }
+            if (!error && data && data.length) categoriesCache = data;
+            else categoriesCache = [
+                { id: 1, name: 'খেজুর', icon: '🌴' }, { id: 2, name: 'মধু', icon: '🍯' },
+                { id: 3, name: 'গুড়', icon: '🧆' }, { id: 4, name: 'বাদাম ও বীজ', icon: '🥜' },
+                { id: 5, name: 'তেল ও ঘি', icon: '🫗' }
+            ];
             populateCategoryDropdown();
             renderCategoryList();
         }
-
         function populateCategoryDropdown() {
-            const sel = document.getElementById('prodCategory');
-            if (!sel) return;
+            const sel = document.getElementById('prodCategory'); if (!sel) return;
             sel.innerHTML = categoriesCache.map(c => `<option value="${c.name}">${c.name}</option>`).join('');
         }
-
         function renderCategoryList() {
-            const box = document.getElementById('catList');
-            if (!box) return;
+            const box = document.getElementById('catList'); if (!box) return;
             if (!categoriesCache.length) { box.innerHTML = '<p style="color:gray;">কোনো ক্যাটাগরি নেই।</p>'; return; }
-            box.innerHTML = categoriesCache.map(c => `
-                <div style="display:flex; justify-content:space-between; align-items:center; padding:8px; border:1px solid #eee; border-radius:8px; margin-bottom:6px;">
-                    <div><span style="font-size:1.2rem; margin-right:6px;">${c.icon || '📦'}</span> <strong>${c.name}</strong></div>
-                    <button class="btn btn-sm btn-danger" onclick="deleteCategory(${c.id})">মুছুন</button>
-                </div>
-            `).join('');
+            box.innerHTML = categoriesCache.map(c => `<div style="display:flex;justify-content:space-between;align-items:center;padding:8px;border:1px solid #eee;border-radius:8px;margin-bottom:6px;"><div><span style="font-size:1.2rem;margin-right:6px;">${c.icon || '📦'}</span><strong>${c.name}</strong></div><button class="btn btn-sm btn-danger" onclick="deleteCategory(${c.id})">মুছুন</button></div>`).join('');
         }
-
         async function addCategory() {
             const name = document.getElementById('catName').value.trim();
             const icon = document.getElementById('catIcon').value.trim() || '📦';
             const sort_order = Number(document.getElementById('catOrder').value) || 10;
-            if (!name) { alert('ক্যাটাগরির নাম দিন!'); return; }
+            if (!name) { alert('নাম দিন!'); return; }
             const { error } = await supabaseClient.from('categories').insert([{ name, icon, sort_order }]);
-            if (error) { alert('ক্যাটাগরি সেভে সমস্যা: ' + error.message); return; }
+            if (error) { alert(error.message); return; }
             alert('✅ ক্যাটাগরি যোগ হয়েছে!');
-            document.getElementById('catName').value = '';
-            document.getElementById('catIcon').value = '';
-            document.getElementById('catOrder').value = '';
+            document.getElementById('catName').value = ''; document.getElementById('catIcon').value = ''; document.getElementById('catOrder').value = '';
             await loadCategories();
         }
-
         async function quickAddCategory() {
             const name = document.getElementById('newCatQuick').value.trim();
-            if (!name) { alert('নতুন ক্যাটাগরির নাম লিখুন!'); return; }
+            if (!name) { alert('নাম লিখুন!'); return; }
             const { error } = await supabaseClient.from('categories').insert([{ name, icon: '📦', sort_order: 20 }]);
-            if (error) { alert('সমস্যা: ' + error.message); return; }
+            if (error) { alert(error.message); return; }
             document.getElementById('newCatQuick').value = '';
             await loadCategories();
             document.getElementById('prodCategory').value = name;
-            alert('✅ নতুন ক্যাটাগরি যোগ হয়ে ড্রপডাউনে সিলেক্ট হয়েছে!');
+            alert('✅ নতুন ক্যাটাগরি সিলেক্ট হয়েছে!');
         }
-
-        async function deleteCategory(id) {
-            if (!confirm('ক্যাটাগরি মুছে ফেলবেন?')) return;
-            await supabaseClient.from('categories').delete().eq('id', id);
-            await loadCategories();
-        }
+        async function deleteCategory(id) { if (!confirm('মুছবেন?')) return; await supabaseClient.from('categories').delete().eq('id', id); await loadCategories(); }
 
         /* SETTINGS */
         async function loadSettings() {
@@ -776,7 +768,7 @@
         async function sendTelegramAlert(order) {
             const token = settings.telegram_bot_token, chatId = settings.telegram_chat_id;
             if (!token || !chatId) return;
-            const itemsText = Array.isArray(order.items) ? order.items.map(i => `${i.name} × ${i.qty}`).join(', ') : (order.items_text || '');
+            const itemsText = Array.isArray(order.items) ? order.items.map(i => `${i.name} × ${i.qty}`).join(', ') : '';
             const msg = `🛒 নতুন অর্ডার #ZF${order.id}\n👤 ${order.customer_name}\n📞 ${order.phone}\n📍 ${order.address}\n📦 ${itemsText}\n💰 মোট: ৳${order.total}`;
             try { await fetch(`https://api.telegram.org/bot${token}/sendMessage`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ chat_id: chatId, text: msg }) }); } catch (e) {}
         }
@@ -810,10 +802,7 @@
             for (let i = 6; i >= 0; i--) {
                 const d = new Date(); d.setDate(d.getDate() - i);
                 const label = `${d.getDate()}/${d.getMonth()+1}`;
-                const total = ordersData.filter(o => {
-                    const od = o.created_at ? new Date(o.created_at) : null;
-                    return od && od.toDateString() === d.toDateString() && o.status !== 'Cancelled';
-                }).reduce((s,o) => s + Number(o.total || 0), 0);
+                const total = ordersData.filter(o => { const od = o.created_at ? new Date(o.created_at) : null; return od && od.toDateString() === d.toDateString() && o.status !== 'Cancelled'; }).reduce((s,o) => s + Number(o.total || 0), 0);
                 days.push({ label, total });
             }
             const max = Math.max(...days.map(d => d.total), 1);
@@ -825,16 +814,11 @@
         function renderRecentCalls() {
             const body = document.getElementById('recentCallsBody');
             if (!ordersData.length) { body.innerHTML = `<tr><td colspan="5" style="text-align:center;">কোনো অর্ডার নেই।</td></tr>`; return; }
-            body.innerHTML = ordersData.slice(0, 6).map(o => `
-                <tr><td><strong>#ZF${o.id}</strong></td><td>${o.customer_name}<br><span style="font-size:0.76rem;color:gray;">${o.phone}</span></td>
-                <td>${statusBadge(o.status)}</td><td>৳${fmtNum(o.total)}</td>
-                <td><button class="btn btn-sm btn-outline" onclick="openOrderDetail(${o.id})">বিস্তারিত</button></td></tr>
-            `).join('');
+            body.innerHTML = ordersData.slice(0, 6).map(o => `<tr><td><strong>#ZF${o.id}</strong></td><td>${o.customer_name}<br><span style="font-size:0.76rem;color:gray;">${o.phone}</span></td><td>${statusBadge(o.status)}</td><td>৳${fmtNum(o.total)}</td><td><button class="btn btn-sm btn-outline" onclick="openOrderDetail(${o.id})">বিস্তারিত</button></td></tr>`).join('');
         }
 
         function renderFullOrders() {
-            const box = document.getElementById('fullOrdersList');
-            if (!box) return;
+            const box = document.getElementById('fullOrdersList'); if (!box) return;
             const q = (document.getElementById('orderSearch').value || '').toLowerCase().trim();
             const stFilter = document.getElementById('orderStatusFilter').value;
             let list = ordersData.filter(o => {
@@ -868,36 +852,25 @@
         }
 
         function renderCallingQueue() {
-            const body = document.getElementById('callingTableBody');
-            if (!body) return;
-            body.innerHTML = ordersData.slice(0, 15).map(o => `
-                <tr><td>#ZF${o.id}</td><td>${o.customer_name}<br>${o.phone}</td><td>${statusBadge(o.status)}</td>
-                <td>${Array.isArray(o.items) ? o.items.map(i => i.name).join(', ') : ''}</td>
-                <td><button class="btn btn-sm btn-outline" onclick="openOrderDetail(${o.id})">Update</button></td></tr>
-            `).join('');
+            const body = document.getElementById('callingTableBody'); if (!body) return;
+            body.innerHTML = ordersData.slice(0, 15).map(o => `<tr><td>#ZF${o.id}</td><td>${o.customer_name}<br>${o.phone}</td><td>${statusBadge(o.status)}</td><td>${Array.isArray(o.items) ? o.items.map(i => i.name).join(', ') : ''}</td><td><button class="btn btn-sm btn-outline" onclick="openOrderDetail(${o.id})">Update</button></td></tr>`).join('');
         }
 
         function openOrderDetail(id) {
-            const o = ordersData.find(x => x.id === id);
-            if (!o) return;
+            const o = ordersData.find(x => x.id === id); if (!o) return;
             const history = ordersData.filter(x => x.phone === o.phone && x.id !== o.id).slice(0, 5);
             document.getElementById('historyModalContent').innerHTML = `
                 <h3 style="color:var(--orange);">#ZF${o.id} — ${o.customer_name}</h3>
                 <p style="font-size:0.86rem; color:#555;">📞 ${o.phone} | 📍 ${o.address}</p>
                 <p><strong>মোট: ৳${fmtNum(o.total)}</strong> | স্ট্যাটাস: ${statusBadge(o.status)}</p>
-                <div style="font-size:0.85rem; background:#fff; padding:8px; border-radius:6px; border:1px dashed #ddd; margin:8px 0;">
-                    ${Array.isArray(o.items) ? o.items.map(i => `${i.name} × ${fmtNum(i.qty)}`).join('<br>') : (o.items_text || '')}
-                </div>
+                <div style="font-size:0.85rem; background:#fff; padding:8px; border-radius:6px; border:1px dashed #ddd; margin:8px 0;">${Array.isArray(o.items) ? o.items.map(i => `${i.name} × ${fmtNum(i.qty)}`).join('<br>') : (o.items_text || '')}</div>
                 <label style="font-weight:bold;">টিমের গোপন নোট</label>
                 <textarea id="orderNoteInput" rows="2" style="width:100%; padding:8px; border:1px solid #ddd; border-radius:6px; margin-bottom:8px;">${o.note || ''}</textarea>
                 <button class="btn btn-sm" onclick="saveOrderNote(${o.id})">নোট সেভ করুন</button>
                 <hr style="margin:10px 0; border:none; border-top:1px solid #eee;">
                 <h4 style="margin-bottom:6px;">আগের অর্ডার (${history.length})</h4>
                 ${history.length ? history.map(h => `<div style="font-size:0.82rem; margin-bottom:4px;">• #ZF${h.id} — ৳${fmtNum(h.total)} (${h.status||'Pending'})</div>`).join('') : '<p style="font-size:0.82rem; color:gray;">আগে কোনো অর্ডার নেই।</p>'}
-                <div style="margin-top:10px; display:flex; gap:6px; flex-wrap:wrap;">
-                    <button class="btn btn-sm btn-outline" onclick="bookCourier(${o.id})">🚚 কুরিয়ার বুকিং (Steadfast)</button>
-                </div>
-            `;
+                <div style="margin-top:10px; display:flex; gap:6px; flex-wrap:wrap;"><button class="btn btn-sm btn-outline" onclick="bookCourier(${o.id})">🚚 কুরিয়ার বুকিং (Steadfast)</button></div>`;
             document.getElementById('historyModal').classList.add('active');
         }
 
@@ -930,16 +903,71 @@
             const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'zivelle_orders.csv'; a.click();
         }
 
-        function openManualOrderModal() { document.getElementById('manualOrderModal').classList.add('active'); }
+        /* MANUAL ORDER WITH PRODUCT CODE SEARCH */
+        function openManualOrderModal() {
+            document.getElementById('manualOrderModal').classList.add('active');
+            filterManualProducts();
+        }
+
+        function filterManualProducts() {
+            const q = (document.getElementById('moProdSearch').value || '').toLowerCase().trim();
+            const sel = document.getElementById('moProdSelect');
+            const list = productsData.filter(p => {
+                const txt = `${p.code || ''} ${p.name || ''} ${p.category || ''}`.toLowerCase();
+                return txt.includes(q);
+            });
+            sel.innerHTML = `<option value="">-- প্রোডাক্ট সিলেক্ট করুন (${fmtNum(list.length)}) --</option>` +
+                list.map(p => `<option value="${p.id}">${p.code ? '['+p.code+'] ' : ''}${p.name} — ৳${fmtNum(p.price)} (স্টক: ${fmtNum(p.stock||0)})</option>`).join('');
+            document.getElementById('moProdInfo').style.display = 'none';
+        }
+
+        function fillManualProduct() {
+            const id = Number(document.getElementById('moProdSelect').value);
+            const box = document.getElementById('moProdInfo');
+            if (!id) { box.style.display = 'none'; return; }
+            const p = productsData.find(x => x.id === id);
+            if (!p) return;
+            box.style.display = 'block';
+            box.innerHTML = `<strong>${p.name}</strong><br>কোড: ${p.code || '—'} | দাম: ৳${fmtNum(p.price)} | স্টক: ${fmtNum(p.stock||0)} | ওজন: ${p.weight || p.size || '—'}`;
+            calculateManualTotal();
+        }
+
+        function calculateManualTotal() {
+            const id = Number(document.getElementById('moProdSelect').value);
+            const qty = Number(document.getElementById('moQty').value) || 1;
+            if (!id) return;
+            const p = productsData.find(x => x.id === id);
+            if (!p) return;
+            document.getElementById('moTotal').value = Number(p.price) * qty;
+        }
+
         async function saveManualOrder() {
-            const name = document.getElementById('moName').value.trim(), phone = document.getElementById('moPhone').value.trim();
-            const address = document.getElementById('moAddress').value.trim(), itemsText = document.getElementById('moItems').value.trim();
+            const name = document.getElementById('moName').value.trim();
+            const phone = document.getElementById('moPhone').value.trim();
+            const address = document.getElementById('moAddress').value.trim();
+            const prodId = Number(document.getElementById('moProdSelect').value);
+            const qty = Number(document.getElementById('moQty').value) || 1;
             const total = Number(document.getElementById('moTotal').value);
-            if (!name || !phone || !total) { alert('সব তথ্য দিন!'); return; }
-            const { data, error } = await supabaseClient.from('orders').insert([{ customer_name:name, phone, address, items:[{ name:itemsText, qty:1, price:total }], total, status:'Pending', source:'manual' }]).select();
+
+            if (!name || !phone || !total) { alert('নাম, ফোন ও মোট টাকা দিন!'); return; }
+
+            let items = [];
+            if (prodId) {
+                const p = productsData.find(x => x.id === prodId);
+                if (p) items.push({ id: p.id, name: p.name, code: p.code || '', price: Number(p.price), qty });
+            } else {
+                items.push({ name: 'ম্যানুয়াল অর্ডার', qty: 1, price: total });
+            }
+
+            const { data, error } = await supabaseClient.from('orders').insert([{
+                customer_name: name, phone, address, items, total, status: 'Pending', source: 'manual'
+            }]).select();
+
             if (error) { alert(error.message); return; }
             if (data && data[0]) sendTelegramAlert(data[0]);
-            alert('✅ অর্ডার যোগ হয়েছে!'); document.getElementById('manualOrderModal').classList.remove('active'); loadOrders();
+            alert('✅ অর্ডার যোগ হয়েছে!');
+            document.getElementById('manualOrderModal').classList.remove('active');
+            loadOrders();
         }
 
         function renderFraudChecker() {
@@ -1014,16 +1042,46 @@
             box.innerHTML = unique.map(o => `<div style="display:flex; gap:8px; padding:8px; border-bottom:1px solid #eee;"><div style="width:34px;height:34px;border-radius:50%;background:#E2E8F0;display:flex;align-items:center;justify-content:center;">${(o.customer_name||'C')[0]}</div><div><strong>${o.customer_name}</strong><br><span style="font-size:0.78rem;color:gray;">${o.phone}</span></div></div>`).join('');
         }
 
-        /* ===== PRODUCTS WITH EDIT ===== */
+        /* ===== PRODUCTS: MODERATOR CAN'T ADD, ONLY VIEW/SEARCH ===== */
         async function loadProducts() {
-            const { data, error } = await supabaseClient.from('products').select('*').order('id', { ascending: false });
-            if (error) return;
-            productsData = data || [];
+            try {
+                const { data, error } = await supabaseClient.from('products').select('*').order('id', { ascending: false });
+                if (error) {
+                    console.error('loadProducts error:', error);
+                    document.getElementById('prodList').innerHTML = `<p style="color:red; font-size:0.82rem;">প্রোডাক্ট লোড করতে সমস্যা: ${error.message}</p>`;
+                    return;
+                }
+                productsData = data || [];
+                renderProductsList();
+                renderLowStock();
+                filterManualProducts();
+            } catch (err) {
+                console.error(err);
+            }
+        }
+
+        function renderProductsList() {
             const box = document.getElementById('prodList'); if (!box) return;
-            const editAllowed = canEdit('products');
-            document.getElementById('addProdPanel').style.display = editAllowed ? 'block' : 'none';
-            if (!productsData.length) { box.innerHTML = '<p style="color:gray;">কোনো পণ্য নেই।</p>'; renderLowStock(); return; }
-            box.innerHTML = productsData.map(p => {
+            // মডারেটর শুধু দেখতে পারবে, অ্যাড/এডিট করতে পারবে না
+            const editAllowed = currentRole === 'admin' || currentRole === 'moderator' && currentPermissions['products']?.edit === true;
+            // কিন্তু আপনি চেয়েছেন মডারেটর যেন প্রোডাক্ট অ্যাড করতে না পারে
+            const isAdmin = currentRole === 'admin';
+
+            const addPanel = document.getElementById('addProdPanel');
+            if (addPanel) addPanel.style.display = isAdmin ? 'block' : 'none';
+
+            const q = (document.getElementById('prodSearch')?.value || '').toLowerCase().trim();
+            let list = productsData.filter(p => {
+                const txt = `${p.code || ''} ${p.name || ''} ${p.category || ''}`.toLowerCase();
+                return txt.includes(q);
+            });
+
+            if (!list.length) {
+                box.innerHTML = '<p style="color:gray;">কোনো পণ্য পাওয়া যায়নি।</p>';
+                return;
+            }
+
+            box.innerHTML = list.map(p => {
                 const cost = Number(p.cost_price || 0), sell = Number(p.price || 0);
                 const profit = sell - cost; const margin = sell ? Math.round((profit/sell)*100) : 0;
                 return `
@@ -1031,21 +1089,23 @@
                     <div style="width:44px;height:44px;border-radius:6px;overflow:hidden;background:#f5f5f5;display:flex;align-items:center;justify-content:center;">
                         ${p.image_url ? `<img src="${p.image_url}" style="width:100%;height:100%;object-fit:cover;">` : '📦'}
                     </div>
-                    <div style="flex:1;"><strong>${p.name}</strong><br>
-                        <span style="font-size:0.78rem;color:gray;">${p.category} | বিক্রয় ৳${fmtNum(sell)} | স্টক: ${fmtNum(p.stock||0)} | লাভ ৳${fmtNum(profit)} (${margin}%)</span>
+                    <div style="flex:1;">
+                        <strong>${p.name}</strong> ${p.code ? `<span style="font-size:0.72rem; color:#F58624;">[${p.code}]</span>` : ''}<br>
+                        <span style="font-size:0.78rem;color:gray;">${p.category} | বিক্রয় ৳${fmtNum(sell)} | স্টক: ${fmtNum(p.stock||0)} ${isAdmin ? `| লাভ ৳${fmtNum(profit)} (${margin}%)` : ''}</span>
                     </div>
-                    ${editAllowed ? `
-                    <button class="btn btn-sm btn-blue" onclick="editProduct(${p.id})">✏️ এডিট</button>
-                    <button class="btn btn-sm btn-danger" onclick="deleteProduct(${p.id})">মুছুন</button>` : ''}
+                    ${isAdmin ? `
+                        <button class="btn btn-sm btn-blue" onclick="editProduct(${p.id})">✏️ এডিট</button>
+                        <button class="btn btn-sm btn-danger" onclick="deleteProduct(${p.id})">মুছুন</button>
+                    ` : ''}
                 </div>`;
             }).join('');
-            renderLowStock();
         }
 
         function editProduct(id) {
-            const p = productsData.find(x => x.id === id);
-            if (!p) return;
+            if (currentRole !== 'admin') { alert('শুধু অ্যাডমিন প্রোডাক্ট এডিট করতে পারবে!'); return; }
+            const p = productsData.find(x => x.id === id); if (!p) return;
             document.getElementById('editProdId').value = p.id;
+            document.getElementById('prodCode').value = p.code || '';
             document.getElementById('prodName').value = p.name || '';
             document.getElementById('prodCategory').value = p.category || '';
             document.getElementById('prodDesc').value = p.description || '';
@@ -1053,6 +1113,7 @@
             document.getElementById('prodCost').value = p.cost_price || '';
             document.getElementById('prodOldPrice').value = p.old_price || '';
             document.getElementById('prodStock').value = p.stock || '';
+            document.getElementById('prodWeight').value = p.weight || '';
             document.getElementById('prodSize').value = p.size || '';
             document.getElementById('prodSeoTitle').value = p.seo_title || '';
             document.getElementById('prodKeywords').value = p.search_keywords || '';
@@ -1066,12 +1127,14 @@
 
         function cancelEditProduct() {
             document.getElementById('editProdId').value = '';
+            document.getElementById('prodCode').value = '';
             document.getElementById('prodName').value = '';
             document.getElementById('prodDesc').value = '';
             document.getElementById('prodPrice').value = '';
             document.getElementById('prodCost').value = '';
             document.getElementById('prodOldPrice').value = '';
             document.getElementById('prodStock').value = '';
+            document.getElementById('prodWeight').value = '';
             document.getElementById('prodSize').value = '';
             document.getElementById('prodSeoTitle').value = '';
             document.getElementById('prodKeywords').value = '';
@@ -1083,8 +1146,9 @@
         }
 
         async function saveProduct() {
-            if (!canEdit('products')) { alert('❌ অনুমতি নেই!'); return; }
+            if (currentRole !== 'admin') { alert('❌ শুধু অ্যাডমিন প্রোডাক্ট যোগ বা এডিট করতে পারবে!'); return; }
             const editId = document.getElementById('editProdId').value;
+            const code = document.getElementById('prodCode').value.trim() || null;
             const name = document.getElementById('prodName').value.trim();
             const category = document.getElementById('prodCategory').value;
             const description = document.getElementById('prodDesc').value.trim() || null;
@@ -1092,6 +1156,7 @@
             const cost_price = Number(document.getElementById('prodCost').value) || 0;
             const old_price = Number(document.getElementById('prodOldPrice').value) || null;
             const stock = Number(document.getElementById('prodStock').value) || 50;
+            const weight = Number(document.getElementById('prodWeight').value) || null;
             const size = document.getElementById('prodSize').value.trim() || null;
             const seo_title = document.getElementById('prodSeoTitle').value.trim() || null;
             const search_keywords = document.getElementById('prodKeywords').value.trim() || null;
@@ -1109,29 +1174,26 @@
             }
 
             const payload = {
-                name, category, description, price, cost_price,
-                old_price, stock, size, seo_title, search_keywords
+                code, name, category, description, price, cost_price,
+                old_price, stock, weight, size, seo_title, search_keywords
             };
             if (image_url) payload.image_url = image_url;
 
             if (editId) {
-                // Update existing product
                 const { error } = await supabaseClient.from('products').update(payload).eq('id', Number(editId));
                 if (error) { alert('আপডেটে সমস্যা: ' + error.message); return; }
                 alert('✅ পণ্য আপডেট হয়েছে!');
-                cancelEditProduct();
             } else {
-                // Insert new product
                 const { error } = await supabaseClient.from('products').insert([{ ...payload, image_url }]);
                 if (error) { alert(error.message); return; }
                 alert('✅ পণ্য যোগ হয়েছে!');
-                cancelEditProduct();
             }
+            cancelEditProduct();
             loadProducts();
         }
 
         async function deleteProduct(id) {
-            if (!canEdit('products')) { alert('❌ অনুমতি নেই!'); return; }
+            if (currentRole !== 'admin') { alert('❌ শুধু অ্যাডমিন মুছতে পারবে!'); return; }
             if (!confirm('মুছে ফেলবেন?')) return;
             await supabaseClient.from('products').delete().eq('id', id);
             loadProducts();
@@ -1150,17 +1212,8 @@
             const box = document.getElementById('bannerList'); if (!box) return;
             if (!data || !data.length) { box.innerHTML = '<p style="color:gray;">কোনো ব্যানার নেই।</p>'; return; }
             const editAllowed = canEdit('banners');
-            box.innerHTML = data.map(b => `
-                <div style="display:flex;align-items:center;gap:8px;margin-bottom:7px;border:1px solid #eee;padding:5px;border-radius:7px;">
-                    <div style="width:68px;height:40px;overflow:hidden;border-radius:4px;background:#eee;">
-                        ${b.image_url ? `<img src="${b.image_url}" style="width:100%;height:100%;object-fit:cover;">` : '🖼️'}
-                    </div>
-                    <strong style="flex:1;">ব্যানার #${b.id}</strong>
-                    ${editAllowed ? `<button class="btn btn-sm btn-danger" onclick="deleteBanner(${b.id})">মুছুন</button>` : ''}
-                </div>
-            `).join('');
+            box.innerHTML = data.map(b => `<div style="display:flex;align-items:center;gap:8px;margin-bottom:7px;border:1px solid #eee;padding:5px;border-radius:7px;"><div style="width:68px;height:40px;overflow:hidden;border-radius:4px;background:#eee;">${b.image_url ? `<img src="${b.image_url}" style="width:100%;height:100%;object-fit:cover;">` : '🖼️'}</div><strong style="flex:1;">ব্যানার #${b.id}</strong>${editAllowed ? `<button class="btn btn-sm btn-danger" onclick="deleteBanner(${b.id})">মুছুন</button>` : ''}</div>`).join('');
         }
-
         async function addBanner() {
             if (!canEdit('banners')) { alert('❌ অনুমতি নেই!'); return; }
             const fileInput = document.getElementById('banImageFile');
@@ -1174,12 +1227,7 @@
             if (error) { alert(error.message); return; }
             alert('✅ ব্যানার যোগ হয়েছে!'); loadBanners();
         }
-
-        async function deleteBanner(id) {
-            if (!canEdit('banners')) { alert('❌ অনুমতি নেই!'); return; }
-            if (!confirm('মুছে ফেলবেন?')) return;
-            await supabaseClient.from('banners').delete().eq('id', id); loadBanners();
-        }
+        async function deleteBanner(id) { if (!canEdit('banners')) { alert('❌ অনুমতি নেই!'); return; } if (!confirm('মুছে ফেলবেন?')) return; await supabaseClient.from('banners').delete().eq('id', id); loadBanners(); }
 
         function renderCustomers() {
             const body = document.getElementById('customerTableBody'); if (!body) return;
@@ -1193,10 +1241,7 @@
                 map[key].totalSpent += Number(o.total || 0);
             });
             const list = Object.values(map);
-            body.innerHTML = list.length === 0 ? '<tr><td colspan="8" style="text-align:center;">কোনো কাস্টমার নেই।</td></tr>' : list.map(c => `
-                <tr><td><strong>${c.name}</strong></td><td>${c.phone}</td><td>${fmtNum(c.count)}</td><td>${fmtNum(c.delivered)}</td><td>${fmtNum(c.returned)}</td>
-                <td><strong>৳${fmtNum(c.totalSpent)}</strong></td><td>${c.last ? new Date(c.last).toLocaleDateString('bn-BD') : '-'}</td>
-                <td><button class="btn btn-sm btn-outline" onclick="openCustomerHistory('${c.phone}')">History</button></td></tr>`).join('');
+            body.innerHTML = list.length === 0 ? '<tr><td colspan="8" style="text-align:center;">কোনো কাস্টমার নেই।</td></tr>' : list.map(c => `<tr><td><strong>${c.name}</strong></td><td>${c.phone}</td><td>${fmtNum(c.count)}</td><td>${fmtNum(c.delivered)}</td><td>${fmtNum(c.returned)}</td><td><strong>৳${fmtNum(c.totalSpent)}</strong></td><td>${c.last ? new Date(c.last).toLocaleDateString('bn-BD') : '-'}</td><td><button class="btn btn-sm btn-outline" onclick="openCustomerHistory('${c.phone}')">History</button></td></tr>`).join('');
         }
 
         function openCustomerHistory(phone) {
@@ -1206,8 +1251,7 @@
             document.getElementById('historyModalContent').innerHTML = `
                 <h3 style="color:var(--orange);">${history[0].customer_name} — অর্ডার হিস্ট্রি</h3>
                 <p style="font-size:0.85rem;color:var(--gray);">📞 ${phone} | মোট অর্ডার: ${fmtNum(history.length)} | মোট খরচ: ৳${fmtNum(totalSpent)}</p>
-                ${history.map(o => `<div class="order-item-card"><div class="order-head"><strong>#ZF${o.id}</strong> ${statusBadge(o.status)}</div><p style="font-size:0.84rem;color:#555;">📍 ${o.address}</p><div style="font-size:0.84rem;">${Array.isArray(o.items) ? o.items.map(i => `• ${i.name} × ${fmtNum(i.qty)}`).join('<br>') : ''}</div><p style="font-size:0.86rem;font-weight:bold;">মোট: ৳${fmtNum(o.total)}</p></div>`).join('')}
-            `;
+                ${history.map(o => `<div class="order-item-card"><div class="order-head"><strong>#ZF${o.id}</strong> ${statusBadge(o.status)}</div><p style="font-size:0.84rem;color:#555;">📍 ${o.address}</p><div style="font-size:0.84rem;">${Array.isArray(o.items) ? o.items.map(i => `• ${i.name} × ${fmtNum(i.qty)}`).join('<br>') : ''}</div><p style="font-size:0.86rem;font-weight:bold;">মোট: ৳${fmtNum(o.total)}</p></div>`).join('')}`;
             document.getElementById('historyModal').classList.add('active');
         }
 
@@ -1215,18 +1259,7 @@
             const { data } = await supabaseClient.from('incomplete_orders').select('*').order('id', { ascending: false });
             const box = document.getElementById('incompleteList');
             if (!data || !data.length) { box.innerHTML = '<p style="color:gray;">কোনো ইনকমপ্লিট অর্ডার নেই।</p>'; return; }
-            box.innerHTML = data.map(inc => `
-                <div class="order-item-card">
-                    <strong>📞 ${inc.phone}</strong> ${inc.contacted ? '<span class="badge badge-Delivered">Contacted</span>' : '<span class="badge badge-Pending">New</span>'}
-                    <div style="font-size:0.84rem;color:#555;">কার্ট: ${Array.isArray(inc.cart) ? inc.cart.map(i => `${i.name} × ${i.qty}`).join(', ') : ''}</div>
-                    <div style="display:flex; gap:6px; margin-top:6px; flex-wrap:wrap;">
-                        <a class="btn btn-sm btn-outline" href="tel:${inc.phone}">📞 কল</a>
-                        <a class="btn btn-sm btn-outline" target="_blank" href="https://wa.me/88${inc.phone}">💬 WhatsApp</a>
-                        <button class="btn btn-sm" onclick="markContacted(${inc.id})">✓ Contacted</button>
-                        <button class="btn btn-sm btn-danger" onclick="deleteIncomplete(${inc.id})">মুছুন</button>
-                    </div>
-                </div>
-            `).join('');
+            box.innerHTML = data.map(inc => `<div class="order-item-card"><strong>📞 ${inc.phone}</strong> ${inc.contacted ? '<span class="badge badge-Delivered">Contacted</span>' : '<span class="badge badge-Pending">New</span>'}<div style="font-size:0.84rem;color:#555;">কার্ট: ${Array.isArray(inc.cart) ? inc.cart.map(i => `${i.name} × ${i.qty}`).join(', ') : ''}</div><div style="display:flex; gap:6px; margin-top:6px; flex-wrap:wrap;"><a class="btn btn-sm btn-outline" href="tel:${inc.phone}">📞 কল</a><a class="btn btn-sm btn-outline" target="_blank" href="https://wa.me/88${inc.phone}">💬 WhatsApp</a><button class="btn btn-sm" onclick="markContacted(${inc.id})">✓ Contacted</button><button class="btn btn-sm btn-danger" onclick="deleteIncomplete(${inc.id})">মুছুন</button></div></div>`).join('');
         }
         async function markContacted(id) { await supabaseClient.from('incomplete_orders').update({ contacted: true }).eq('id', id); loadIncomplete(); }
         async function deleteIncomplete(id) { await supabaseClient.from('incomplete_orders').delete().eq('id', id); loadIncomplete(); }
@@ -1274,16 +1307,7 @@
             const { data } = await supabaseClient.from('orders').select('*').not('deleted_at', 'is', null).order('id', { ascending: false });
             const box = document.getElementById('trashList');
             if (!data || !data.length) { box.innerHTML = '<p style="color:gray;">ট্র্যাশ খালি।</p>'; return; }
-            box.innerHTML = data.map(o => `
-                <div class="order-item-card">
-                    <strong>#ZF${o.id} - ${o.customer_name}</strong> (৳${fmtNum(o.total)})<br>
-                    <span style="font-size:0.8rem;color:gray;">মুছে ফেলা: ${o.deleted_at ? new Date(o.deleted_at).toLocaleDateString() : ''}</span>
-                    <div style="margin-top:6px;">
-                        <button class="btn btn-sm" onclick="restoreOrder(${o.id})">♻️ রিস্টোর</button>
-                        <button class="btn btn-sm btn-danger" onclick="permanentDeleteOrder(${o.id})">স্থায়ীভাবে মুছুন</button>
-                    </div>
-                </div>
-            `).join('');
+            box.innerHTML = data.map(o => `<div class="order-item-card"><strong>#ZF${o.id} - ${o.customer_name}</strong> (৳${fmtNum(o.total)})<br><span style="font-size:0.8rem;color:gray;">মুছে ফেলা: ${o.deleted_at ? new Date(o.deleted_at).toLocaleDateString() : ''}</span><div style="margin-top:6px;"><button class="btn btn-sm" onclick="restoreOrder(${o.id})">♻️ রিস্টোর</button><button class="btn btn-sm btn-danger" onclick="permanentDeleteOrder(${o.id})">স্থায়ীভাবে মুছুন</button></div></div>`).join('');
         }
         async function restoreOrder(id) { await supabaseClient.from('orders').update({ deleted_at: null }).eq('id', id); loadTrash(); loadOrders(); }
         async function permanentDeleteOrder(id) { if (!confirm('স্থায়ীভাবে মুছে ফেলবেন?')) return; await supabaseClient.from('orders').delete().eq('id', id); loadTrash(); }
