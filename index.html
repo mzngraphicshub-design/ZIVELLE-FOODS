@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="bn" data-lang="bn">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,26 +8,45 @@
     <meta name="theme-color" content="#F58624">
     <link rel="manifest" href="manifest.json">
 
+    <!-- Google Fonts Fallback -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@400;500;600;700;800&family=Hind+Siliguri:wght@300;400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link href="https://fonts.maateen.me/bornomala/font.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@400;500;600;700;800&family=Hind+Siliguri:wght@300;400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <style>
-        * {
-            margin: 0; padding: 0; box-sizing: border-box;
-            font-family: 'Bornomala', 'Hind Siliguri', 'Baloo Da 2', 'Noto Sans Bengali', 'Segoe UI', sans-serif;
+        /* ==== LOCAL BORNOMALA FONT ==== */
+        @font-face {
+            font-family: 'BornomalaLocal';
+            src: url('fonts/Bornomala.ttf') format('truetype');
+            font-weight: normal;
+            font-style: normal;
+            font-display: swap;
         }
-        button, input, select, textarea {
-            font-family: 'Bornomala', 'Hind Siliguri', 'Baloo Da 2', 'Noto Sans Bengali', sans-serif !important;
-        }
+
         :root {
             --bg-page: #F9F8F6; --white: #FFFFFF; --primary-orange: #F58624;
             --dark-orange: #E06D10; --text-dark: #222222; --text-gray: #777777;
             --border-light: #E8E6E1; --save-green: #6BBE45; --badge-red: #D92600;
             --card-bg: #FFFFFF; --header-bg: #FFFFFF; --footer-bg: #FFFFFF;
+            --font-bn: 'BornomalaLocal', 'Bornomala', 'Hind Siliguri', 'Noto Sans Bengali', sans-serif;
+            --font-en: 'Hind Siliguri', 'Segoe UI', Arial, sans-serif;
+            --font-ar: 'Noto Naskh Arabic', 'Traditional Arabic', serif;
+            --active-font: var(--font-bn);
         }
+
+        html[data-lang="bn"] { --active-font: var(--font-bn); }
+        html[data-lang="en"] { --active-font: var(--font-en); }
+        html[data-lang="ar"] { --active-font: var(--font-ar); direction: rtl; }
+
+        * {
+            margin: 0; padding: 0; box-sizing: border-box;
+            font-family: var(--active-font);
+        }
+        button, input, select, textarea {
+            font-family: var(--active-font) !important;
+        }
+
         body.dark-mode {
             --bg-page: #121212; --white: #1E1E1E; --text-dark: #F1F5F9; --text-gray: #94A3B8;
             --border-light: #2D3748; --card-bg: #1E1E1E; --header-bg: #181818; --footer-bg: #181818;
@@ -37,18 +56,18 @@
             overflow-x: hidden; transition: background 0.3s, color 0.3s; padding-bottom: 65px;
         }
 
+        /* HEADER */
         header {
             background: var(--header-bg); padding: 8px 3%;
             display: flex; align-items: center; justify-content: space-between;
             gap: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.06);
             position: sticky; top: 0; z-index: 100; border-bottom: 1px solid var(--border-light);
         }
-        .menu-icon { font-size: 1.35rem; cursor: pointer; flex-shrink: 0; }
+        .menu-icon { font-size: 1.4rem; cursor: pointer; flex-shrink: 0; }
         .brand-logo { display: flex; align-items: center; gap: 8px; text-decoration: none; flex-shrink: 0; }
 
-        /* Logo: border ছাড়া শুধু লোগো */
         .logo-circle {
-            width: 44px; height: 44px;
+            width: 58px; height: 58px;
             border-radius: 50%;
             background: transparent;
             overflow: hidden;
@@ -58,19 +77,43 @@
         .logo-circle img {
             width: 100%; height: 100%;
             object-fit: contain;
-            border-radius: 50%;
-            border: none;
-            box-shadow: none;
+            border: none; box-shadow: none;
         }
 
-        .brand-logo-text { display: flex; flex-direction: column; line-height: 1.05; color: var(--primary-orange); font-weight: 900; font-size: 1.05rem; letter-spacing: 0.3px; white-space: nowrap; }
+        .brand-logo-text { display: flex; flex-direction: column; line-height: 1.05; color: var(--primary-orange); font-weight: 900; font-size: 1.08rem; letter-spacing: 0.3px; white-space: nowrap; }
         .brand-logo-text small { font-size: 0.62rem; color: var(--text-gray); font-weight: normal; letter-spacing: 1px; }
-        .search-bar { flex: 1; max-width: 320px; display: flex; background: #F4F4F4; border-radius: 8px; overflow: hidden; border: 1px solid var(--border-light); }
+
+        .search-bar { flex: 1; max-width: 300px; display: flex; background: #F4F4F4; border-radius: 8px; overflow: hidden; border: 1px solid var(--border-light); }
         body.dark-mode .search-bar { background: #2A2A2A; }
         .search-bar input { flex: 1; padding: 7px 10px; border: none; background: transparent; outline: none; font-size: 0.85rem; color: var(--text-dark); }
         .search-bar button { background: transparent; border: none; padding: 0 10px; color: var(--text-gray); cursor: pointer; }
-        .header-actions { display: flex; align-items: center; gap: 10px; font-size: 1rem; flex-shrink: 0; }
+
+        .header-actions { display: flex; align-items: center; gap: 9px; font-size: 1rem; flex-shrink: 0; }
         .header-actions i { cursor: pointer; position: relative; }
+
+        /* LANGUAGE SWITCHER */
+        .lang-wrap { position: relative; }
+        .lang-btn {
+            background: #F1F5F9; border: 1px solid var(--border-light);
+            border-radius: 20px; padding: 5px 10px; font-size: 0.78rem;
+            font-weight: bold; cursor: pointer; display: flex; align-items: center; gap: 5px;
+            color: var(--text-dark);
+        }
+        .lang-menu {
+            position: absolute; right: 0; top: 38px;
+            background: var(--card-bg); border: 1px solid var(--border-light);
+            border-radius: 10px; box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            display: none; flex-direction: column; min-width: 140px; z-index: 300;
+            overflow: hidden;
+        }
+        .lang-menu.active { display: flex; }
+        .lang-menu button {
+            background: transparent; border: none; text-align: left;
+            padding: 9px 12px; cursor: pointer; font-size: 0.88rem;
+            color: var(--text-dark); display: flex; align-items: center; gap: 8px;
+        }
+        .lang-menu button:hover, .lang-menu button.active { background: #FFF3E6; color: var(--primary-orange); font-weight: bold; }
+
         .cart-badge-top { position: absolute; top: -6px; right: -8px; background: var(--primary-orange); color: white; font-size: 0.62rem; padding: 1px 5px; border-radius: 50%; }
         .container { max-width: 1100px; margin: 0 auto; padding: 12px 4%; }
 
@@ -212,32 +255,18 @@
         .auth-tab button { flex: 1; padding: 8px; border: 1px solid var(--border-light); background: var(--bg-page); color: var(--text-dark); border-radius: 6px; cursor: pointer; font-weight: bold; }
         .auth-tab button.active { background: var(--primary-orange); color: white; border-color: var(--primary-orange); }
 
-        /* QUICK VIEW WITH ZOOM GALLERY */
         .qv-gallery { margin-bottom: 12px; }
-        .qv-img-zoom {
-            width: 100%; height: 240px; background: #FAFAFA; border-radius: 10px;
-            display: flex; align-items: center; justify-content: center;
-            overflow: hidden; position: relative; cursor: zoom-in;
-            border: 1px solid var(--border-light);
-        }
+        .qv-img-zoom { width: 100%; height: 240px; background: #FAFAFA; border-radius: 10px; display: flex; align-items: center; justify-content: center; overflow: hidden; position: relative; cursor: zoom-in; border: 1px solid var(--border-light); }
         body.dark-mode .qv-img-zoom { background: #2A2A2A; }
-        .qv-img-zoom img {
-            width: 100%; height: 100%; object-fit: contain;
-            transition: transform 0.15s ease;
-            transform-origin: center center;
-        }
+        .qv-img-zoom img { width: 100%; height: 100%; object-fit: contain; transition: transform 0.15s ease; transform-origin: center center; }
         .qv-thumbs { display: flex; gap: 8px; margin-top: 8px; overflow-x: auto; }
-        .qv-thumb {
-            width: 58px; height: 58px; border-radius: 8px; overflow: hidden;
-            border: 2px solid transparent; cursor: pointer; flex-shrink: 0; background: #FAFAFA;
-        }
+        .qv-thumb { width: 58px; height: 58px; border-radius: 8px; overflow: hidden; border: 2px solid transparent; cursor: pointer; flex-shrink: 0; background: #FAFAFA; }
         .qv-thumb.active { border-color: var(--primary-orange); }
         .qv-thumb img { width: 100%; height: 100%; object-fit: cover; }
         .qv-hint { font-size: 0.74rem; color: var(--text-gray); text-align: center; margin-top: 4px; }
         .stock-badge { display: inline-block; background: #D1FAE5; color: #047857; padding: 3px 10px; border-radius: 20px; font-size: 0.78rem; font-weight: bold; margin-bottom: 6px; }
         .qv-desc { font-size: 0.9rem; color: var(--text-gray); line-height: 1.6; margin-bottom: 12px; white-space: pre-line; }
 
-        /* FOOTER + PAY LOGOS */
         footer { background: var(--footer-bg); border-top: 1px solid var(--border-light); padding: 35px 4% 20px; }
         .footer-inner { max-width: 1100px; margin: 0 auto; }
         .footer-brand-desc { color: var(--text-gray); font-size: 0.92rem; margin: 10px 0 14px; }
@@ -249,24 +278,10 @@
         .footer-col h4 { font-size: 0.96rem; margin-bottom: 8px; }
         .footer-col ul { list-style: none; }
         .footer-col ul li { color: var(--text-gray); font-size: 0.86rem; margin-bottom: 5px; }
-        .pay-with-row {
-            display: flex; align-items: center; flex-wrap: wrap; gap: 10px;
-            padding: 12px 0; border-top: 1px solid var(--border-light);
-            border-bottom: 1px solid var(--border-light); font-size: 0.85rem;
-        }
-        .pay-badge {
-            background: #ffffff; border: 1px solid #e5e5e5; border-radius: 6px;
-            padding: 5px 10px; display: inline-flex; align-items: center; justify-content: center;
-            height: 34px; min-width: 62px;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.06);
-            font-weight: bold; font-size: 0.75rem; color: #333;
-        }
-        .pay-badge img {
-            max-height: 22px; max-width: 60px; object-fit: contain; display: block;
-        }
-        body.dark-mode .pay-badge {
-            background: #ffffff; border-color: #d4d4d4; color: #222;
-        }
+        .pay-with-row { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; padding: 12px 0; border-top: 1px solid var(--border-light); border-bottom: 1px solid var(--border-light); font-size: 0.85rem; }
+        .pay-badge { background: #ffffff; border: 1px solid #e5e5e5; border-radius: 6px; padding: 5px 10px; display: inline-flex; align-items: center; justify-content: center; height: 34px; min-width: 62px; box-shadow: 0 1px 3px rgba(0,0,0,0.06); font-weight: bold; font-size: 0.75rem; color: #333; }
+        .pay-badge img { max-height: 22px; max-width: 60px; object-fit: contain; display: block; }
+        body.dark-mode .pay-badge { background: #ffffff; border-color: #d4d4d4; color: #222; }
         .copyright { text-align: center; padding-top: 14px; font-size: 0.82rem; color: var(--text-gray); }
 
         @keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
@@ -275,6 +290,7 @@
         @media (max-width: 768px) {
             .brand-logo-text { font-size: 0.92rem; }
             .brand-logo-text small { display: none; }
+            .logo-circle { width: 50px; height: 50px; }
             .top-card { padding: 12px; gap: 12px; }
             .top-card-img { width: 100px; height: 100px; }
             .product-grid-3 { grid-template-columns: repeat(2, 1fr); }
@@ -290,7 +306,7 @@
     <aside class="side-drawer" id="sideDrawer">
         <div class="drawer-user">
             <div class="drawer-avatar"><i class="fa-solid fa-user"></i></div>
-            <div><h4>স্বাগতম!</h4><p>Zivelle Foods</p></div>
+            <div><h4 id="welcomeText">স্বাগতম!</h4><p>Zivelle Foods</p></div>
         </div>
         <div class="drawer-menu" id="drawerMenuCats">
             <a href="#" onclick="filterCat('all'); closeDrawer();">সব পণ্য <i class="fa-solid fa-chevron-right"></i></a>
@@ -316,6 +332,19 @@
             <button onclick="liveSearch()"><i class="fa-solid fa-magnifying-glass"></i></button>
         </div>
         <div class="header-actions">
+            <!-- LANGUAGE SWITCHER -->
+            <div class="lang-wrap">
+                <button class="lang-btn" onclick="toggleLangMenu()">
+                    <i class="fa-solid fa-globe"></i>
+                    <span id="currentLangLabel">বাংলা</span>
+                </button>
+                <div class="lang-menu" id="langMenu">
+                    <button onclick="setLanguage('bn')" id="langOptBn">🇧🇩 বাংলা</button>
+                    <button onclick="setLanguage('en')" id="langOptEn">🇬🇧 English</button>
+                    <button onclick="setLanguage('ar')" id="langOptAr">🇸🇦 العربية</button>
+                </div>
+            </div>
+
             <i class="fa-solid fa-moon" id="darkToggle" onclick="toggleDarkMode()" title="ডার্ক মোড"></i>
             <i class="fa-regular fa-heart" onclick="filterWishlist()" title="উইশলিস্ট"></i>
             <i class="fa-solid fa-truck-fast" onclick="openTrackModal()" title="অর্ডার ট্র্যাকিং"></i>
@@ -329,9 +358,9 @@
 
     <div class="container">
         <div class="trust-strip">
-            <div class="trust-item"><i class="fa-solid fa-leaf"></i> ১০০% অর্গানিক</div>
-            <div class="trust-item"><i class="fa-solid fa-money-bill-wave"></i> ক্যাশ অন ডেলিভারি</div>
-            <div class="trust-item"><i class="fa-solid fa-rotate-left"></i> ৭ দিনের রিটার্ন পলিসি</div>
+            <div class="trust-item"><i class="fa-solid fa-leaf"></i> <span id="trust1">১০০% অর্গানিক</span></div>
+            <div class="trust-item"><i class="fa-solid fa-money-bill-wave"></i> <span id="trust2">ক্যাশ অন ডেলিভারি</span></div>
+            <div class="trust-item"><i class="fa-solid fa-rotate-left"></i> <span id="trust3">৭ দিনের রিটার্ন পলিসি</span></div>
         </div>
 
         <div class="hero-wrapper" id="heroSlider">
@@ -339,10 +368,10 @@
             <div class="slider-dots" id="sliderDots"></div>
         </div>
 
-        <h2 class="section-title-center">ফিচার্ড ক্যাটাগরি</h2>
+        <h2 class="section-title-center" id="featuredCatTitle">ফিচার্ড ক্যাটাগরি</h2>
         <div class="categories-wrapper" id="homeCategories"></div>
 
-        <h2 class="section-title-center">জনপ্রিয় পণ্য</h2>
+        <h2 class="section-title-center" id="popularTitle">জনপ্রিয় পণ্য</h2>
         <div class="top-selling-list" id="topSellingList"></div>
 
         <div class="filter-sort-bar">
@@ -358,7 +387,7 @@
             <p style="grid-column:1/-1; text-align:center; color:#888; padding:30px;">লোড হচ্ছে...</p>
         </div>
 
-        <div class="section-bar"><h3>আমাদের ব্র্যান্ডসমূহ</h3><a href="#" class="see-all">সব দেখুন →</a></div>
+        <div class="section-bar"><h3 id="ourBrandsTitle">আমাদের ব্র্যান্ডসমূহ</h3><a href="#" class="see-all" id="seeAllBrands">সব দেখুন →</a></div>
         <div class="brands-grid">
             <div class="brand-box">🌴 Zivelle Dates</div>
             <div class="brand-box">🍯 Zivelle Honey</div>
@@ -369,9 +398,9 @@
             <div class="combo-header">
                 <div class="combo-title-box">
                     <div class="gift-icon"><i class="fa-solid fa-gift"></i></div>
-                    <h3>এক্সক্লুসিভ কম্বো ডিল</h3>
+                    <h3 id="comboTitle">এক্সক্লুসিভ কম্বো ডিল</h3>
                 </div>
-                <a href="#" class="see-all">সব কম্বো →</a>
+                <a href="#" class="see-all" id="allCombo">সব কম্বো →</a>
             </div>
             <div class="product-grid-3">
                 <div class="grid-card"><div class="grid-img">🎁</div><h4>খেজুর + মধু স্পেশাল কম্বো</h4><div class="grid-price"><span class="now">৳১,৪৫০</span><span class="was">৳১,৬৫০</span></div><button class="full-add-btn" onclick="alert('শীঘ্রই যোগ হবে!')">বিস্তারিত দেখুন</button></div>
@@ -380,7 +409,7 @@
             </div>
         </div>
 
-        <div class="section-bar"><h3>কাস্টমার রিভিউ</h3></div>
+        <div class="section-bar"><h3 id="reviewsTitle">কাস্টমার রিভিউ</h3></div>
         <div class="review-form-box">
             <h4 style="margin-bottom:8px; color:var(--primary-orange);">✍️ আপনার মতামত দিন</h4>
             <input type="text" id="revName" placeholder="আপনার নাম *">
@@ -534,7 +563,6 @@
                 <div class="footer-col"><h4>Consumer Policy</h4><ul><li>Happy Return</li><li>Refund Policy</li><li>Exchange</li><li>Cancellation</li></ul></div>
             </div>
 
-            <!-- PAY WITH LOGOS -->
             <div class="pay-with-row">
                 <strong>Pay With</strong>
 
@@ -549,17 +577,17 @@
                 </span>
 
                 <span class="pay-badge pay-logo">
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/8/85/Bkash_logo.svg" alt="bKash"
+                    <img src="https://raw.githubusercontent.com/mdmubarokhosin/Bd-MFS-Logo/refs/heads/main/logos/png/bkash.png" alt="bKash"
                          onerror="this.style.display='none'; this.parentElement.innerText='bKash';">
                 </span>
 
                 <span class="pay-badge pay-logo">
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/a/a2/Nagad-Logo.png" alt="Nagad"
+                    <img src="https://raw.githubusercontent.com/helloanaroul/bd-mfs-logos/refs/heads/main/logos/png/nagad.png" alt="Nagad"
                          onerror="this.style.display='none'; this.parentElement.innerText='Nagad';">
                 </span>
 
                 <span class="pay-badge pay-logo">
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/1/17/Dutch-Bangla_Rocket_Logo.svg" alt="Rocket"
+                    <img src="https://raw.githubusercontent.com/helloanaroul/bd-mfs-logos/refs/heads/main/logos/png/rocket.png" alt="Rocket"
                          onerror="this.style.display='none'; this.parentElement.innerText='Rocket';">
                 </span>
 
@@ -581,6 +609,43 @@
 
         const bnDigits = ['০','১','২','৩','৪','৫','৬','৭','৮','৯'];
         function toBn(num) { return Math.round(num).toString().replace(/\d/g, d => bnDigits[d]); }
+
+        /* ===== LANGUAGE SYSTEM ===== */
+        let currentLanguage = localStorage.getItem('zf_lang_ui') || 'bn';
+
+        function setLanguage(lang) {
+            currentLanguage = lang;
+            localStorage.setItem('zf_lang_ui', lang);
+            document.documentElement.setAttribute('data-lang', lang);
+            document.documentElement.setAttribute('lang', lang);
+
+            const label = document.getElementById('currentLangLabel');
+            if (label) label.innerText = lang === 'bn' ? 'বাংলা' : lang === 'en' ? 'English' : 'العربية';
+
+            const menu = document.getElementById('langMenu');
+            if (menu) menu.classList.remove('active');
+
+            // Basic static translations
+            const map = {
+                bn: { welcomeText:'স্বাগতম!', trust1:'১০০% অর্গানিক', trust2:'ক্যাশ অন ডেলিভারি', trust3:'৭ দিনের রিটার্ন পলিসি', featuredCatTitle:'ফিচার্ড ক্যাটাগরি', popularTitle:'জনপ্রিয় পণ্য', ourBrandsTitle:'আমাদের ব্র্যান্ডসমূহ', seeAllBrands:'সব দেখুন →', comboTitle:'এক্সক্লুসিভ কম্বো ডিল', allCombo:'সব কম্বো →', reviewsTitle:'কাস্টমার রিভিউ' },
+                en: { welcomeText:'Welcome!', trust1:'100% Organic', trust2:'Cash on Delivery', trust3:'7-Day Return Policy', featuredCatTitle:'Featured Categories', popularTitle:'Popular Products', ourBrandsTitle:'Our Brands', seeAllBrands:'See All →', comboTitle:'Exclusive Combo Deals', allCombo:'All Combos →', reviewsTitle:'Customer Reviews' },
+                ar: { welcomeText:'مرحباً!', trust1:'100% عضوي', trust2:'الدفع عند الاستلام', trust3:'سياسة الإرجاع 7 أيام', featuredCatTitle:'الفئات المميزة', popularTitle:'المنتجات الشعبية', ourBrandsTitle:'علاماتنا التجارية', seeAllBrands:'عرض الكل →', comboTitle:'عروض مجمعة حصرية', allCombo:'كل العروض →', reviewsTitle:'تقييمات العملاء' }
+            };
+            Object.entries(map[lang]).forEach(([id, val]) => {
+                const el = document.getElementById(id);
+                if (el) el.innerText = val;
+            });
+        }
+
+        function toggleLangMenu() {
+            document.getElementById('langMenu').classList.toggle('active');
+        }
+        document.addEventListener('click', e => {
+            const wrap = document.querySelector('.lang-wrap');
+            if (wrap && !wrap.contains(e.target)) {
+                document.getElementById('langMenu').classList.remove('active');
+            }
+        });
 
         if (localStorage.getItem('zf_dark') === '1') {
             document.body.classList.add('dark-mode');
@@ -620,33 +685,6 @@
         function goToSlide(index) { currentSlide = index; updateSlider(); resetSliderTimer(); }
         function nextSlide() { if (banners.length <= 1) return; currentSlide = (currentSlide + 1) % banners.length; updateSlider(); }
         function resetSliderTimer() { clearInterval(slideInterval); if (banners.length > 1) slideInterval = setInterval(nextSlide, 3000); }
-
-        let homeCategoriesList = [];
-        async function loadHomeCategories() {
-            let cats = [];
-            const { data, error } = await supabaseClient.from('categories').select('*').order('sort_order', { ascending: true });
-            if (!error && data && data.length) cats = data;
-            else cats = [
-                { name: 'খেজুর', icon: '🌴' }, { name: 'মধু', icon: '🍯' },
-                { name: 'গুড়', icon: '🧆' }, { name: 'বাদাম ও বীজ', icon: '🥜' },
-                { name: 'তেল ও ঘি', icon: '🫗' }
-            ];
-            homeCategoriesList = cats;
-
-            const box = document.getElementById('homeCategories');
-            box.innerHTML = cats.map(c => `
-                <div class="cat-item ${currentCategory === c.name ? 'active' : ''}" onclick="filterCat('${c.name}')">
-                    <div class="cat-icon-wrap">${c.icon || '📦'}</div>
-                    <div class="cat-name">${c.name}</div>
-                </div>
-            `).join('') + `<div class="cat-item ${currentCategory === 'all' ? 'active' : ''}" onclick="filterCat('all')"><div class="cat-icon-wrap">✨</div><div class="cat-name">সব পণ্য</div></div>`;
-
-            const dm = document.getElementById('drawerMenuCats');
-            dm.innerHTML = `<a href="#" onclick="filterCat('all'); closeDrawer();">সব পণ্য <i class="fa-solid fa-chevron-right"></i></a>` +
-                cats.map(c => `<a href="#" onclick="filterCat('${c.name}'); closeDrawer();">${c.name} <i class="fa-solid fa-chevron-right"></i></a>`).join('') +
-                `<a href="#" onclick="openTrackModal(); closeDrawer();">অর্ডার ট্র্যাকিং <i class="fa-solid fa-truck-fast"></i></a>
-                 <a href="admin.html">Admin Login <i class="fa-solid fa-user-shield"></i></a>`;
-        }
 
         let products = [], currentCategory = 'all', showingWishlist = false, sortMode = 'default';
         let searchQuery = '';
@@ -729,7 +767,6 @@
                 </div>
             `;
             document.getElementById('quickViewModal').classList.add('active');
-
             setupZoomBox();
             window._qvImages = imgs;
         }
@@ -863,7 +900,6 @@
             searchQuery = '';
             const si = document.getElementById('searchInput');
             if (si) si.value = '';
-            loadHomeCategories();
             renderProducts();
         }
 
@@ -1165,8 +1201,9 @@
             }, 4000);
         }
 
+        setLanguage(currentLanguage);
+
         loadBanners();
-        loadHomeCategories();
         loadProducts();
         loadReviews();
         updateCartUI();
