@@ -5,33 +5,30 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin Dashboard | Zivelle Foods</title>
 
-    <!-- বাংলা ফন্ট লোড -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@400;500;600;700;800&family=Hind+Siliguri:wght@300;400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link href="https://fonts.maateen.me/bornomala/font.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Bornomala', 'Hind Siliguri', 'Baloo Da 2', 'Noto Sans Bengali', 'Segoe UI', sans-serif;
+        @font-face {
+            font-family: 'BornomalaLocal';
+            src: url('fonts/Bornomala.ttf') format('truetype');
+            font-weight: normal; font-style: normal; font-display: swap;
         }
-        body {
-            background: var(--bg);
-            color: var(--text);
-            font-family: 'Bornomala', 'Hind Siliguri', 'Baloo Da 2', 'Noto Sans Bengali', sans-serif;
+        * {
+            margin: 0; padding: 0; box-sizing: border-box;
+            font-family: 'BornomalaLocal', 'Bornomala', 'Hind Siliguri', 'Noto Sans Bengali', 'Segoe UI', sans-serif;
         }
         button, input, select, textarea {
-            font-family: 'Bornomala', 'Hind Siliguri', 'Baloo Da 2', 'Noto Sans Bengali', sans-serif !important;
+            font-family: 'BornomalaLocal', 'Bornomala', 'Hind Siliguri', 'Noto Sans Bengali', sans-serif !important;
         }
         :root {
             --bg: #F7F8FA; --white: #FFFFFF; --orange: #F58624;
             --orange-light: #FFF3E6; --text: #1E293B; --gray: #64748B;
             --border: #E2E8F0; --green: #10B981; --red: #EF4444; --blue: #3B82F6;
         }
+        body { background: var(--bg); color: var(--text); }
 
         .login-wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
         .login-box { background: var(--white); padding: 32px; border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.08); width: 100%; max-width: 390px; text-align: center; }
@@ -144,6 +141,7 @@
 </head>
 <body>
 
+    <!-- LOGIN -->
     <div class="login-wrap" id="loginScreen">
         <div class="login-box">
             <h2>🔐 Admin Login</h2>
@@ -158,6 +156,7 @@
         </div>
     </div>
 
+    <!-- APP -->
     <div class="app" id="appPanel">
         <aside class="sidebar" id="sidebar">
             <div class="logo-area"><h4>জিভেল ফুডস</h4></div>
@@ -224,11 +223,15 @@
                         <button class="btn btn-sm" onclick="openManualOrderModal()">+ হাতে নতুন অর্ডার</button>
                     </div>
                     <div class="stats-grid">
-                        <div class="stat-card"><div class="stat-icon bg-orange"><i class="fa-solid fa-coins"></i></div><div class="stat-info"><span>এই মাসের বিক্রি</span><strong id="stMonthSales">০৳</strong></div></div>
-                        <div class="stat-card"><div class="stat-icon bg-green"><i class="fa-solid fa-sack-dollar"></i></div><div class="stat-info"><span>নিট লাভ (আনুমানিক)</span><strong id="stMonthProfit">০৳</strong></div></div>
+                        <div class="stat-card"><div class="stat-icon bg-orange"><i class="fa-solid fa-coins"></i></div><div class="stat-info"><span>আজকের অর্ডার</span><strong id="stTodayOrders">০</strong></div></div>
+                        <div class="stat-card"><div class="stat-icon bg-green"><i class="fa-solid fa-sack-dollar"></i></div><div class="stat-info"><span>আজকের বিক্রি</span><strong id="stTodaySales">৳০</strong></div></div>
+                        <div class="stat-card"><div class="stat-icon bg-purple"><i class="fa-solid fa-chart-line"></i></div><div class="stat-info"><span>মাসের বিক্রি</span><strong id="stMonthSales">৳০</strong></div></div>
+                        <div class="stat-card"><div class="stat-icon bg-blue"><i class="fa-solid fa-boxes-stacked"></i></div><div class="stat-info"><span>মাসের নিট লাভ</span><strong id="stMonthProfit">৳০</strong></div></div>
                         <div class="stat-card"><div class="stat-icon bg-yellow"><i class="fa-solid fa-clock"></i></div><div class="stat-info"><span>কনফার্ম বাকি</span><strong id="stPending">০</strong></div></div>
-                        <div class="stat-card"><div class="stat-icon bg-blue"><i class="fa-solid fa-boxes-stacked"></i></div><div class="stat-info"><span>কম স্টক পণ্য</span><strong id="stLowStock">০</strong></div></div>
+                        <div class="stat-card"><div class="stat-icon bg-orange"><i class="fa-solid fa-truck-fast"></i></div><div class="stat-info"><span>শিপ বাকি</span><strong id="stToShip">০</strong></div></div>
+                        <div class="stat-card"><div class="stat-icon bg-red"><i class="fa-solid fa-triangle-exclamation"></i></div><div class="stat-info"><span>কম স্টক পণ্য</span><strong id="stLowStock">০</strong></div></div>
                     </div>
+
                     <div class="two-col">
                         <div class="panel"><h3>গত ৭ দিনের বিক্রি (গ্রাফ)</h3><div class="bars" id="chartBars"></div></div>
                         <div class="panel"><h3>⚠️ কম স্টকের পণ্য</h3><div id="lowStockList" style="font-size:0.85rem; color:var(--gray);">লোড হচ্ছে...</div></div>
@@ -311,7 +314,6 @@
                         <div class="panel" id="addProdPanel">
                             <h3 id="prodFormTitle">➕ নতুন পণ্য</h3>
                             <input type="hidden" id="editProdId">
-
                             <label>প্রোডাক্ট কোড (ইউনিক, ঐচ্ছিক)</label>
                             <input type="text" id="prodCode" placeholder="যেমন: DF001 / ZF-001">
                             <label>প্রোডাক্টের নাম *</label>
@@ -410,8 +412,8 @@
                         <div class="panel">
                             <h3>📊 আসল লাভ-লস</h3>
                             <div class="stats-grid">
-                                <div class="stat-card"><div class="stat-info"><span>আজকের লাভ</span><strong id="plToday">০৳</strong></div></div>
-                                <div class="stat-card"><div class="stat-info"><span>৭ দিনের লাভ</span><strong id="plWeek">০৳</strong></div></div>
+                                <div class="stat-card"><div class="stat-info"><span>আজকের লাভ</span><strong id="plToday">৳০</strong></div></div>
+                                <div class="stat-card"><div class="stat-info"><span>৭ দিনের লাভ</span><strong id="plWeek">৳০</strong></div></div>
                                 <div class="stat-card"><div class="stat-info"><span>এই মাসের লাভ</span><strong id="plMonth">৳০</strong></div></div>
                             </div>
                             <div id="expenseList" style="font-size:0.85rem;"></div>
@@ -501,7 +503,7 @@
         <div class="modal-box"><button class="modal-close" onclick="closeModal('historyModal')">&times;</button><div id="historyModalContent"></div></div>
     </div>
 
-    <!-- MANUAL ORDER MODAL WITH DELIVERY & DISCOUNT -->
+    <!-- MANUAL ORDER MODAL -->
     <div class="modal-overlay" id="manualOrderModal">
         <div class="modal-box">
             <button class="modal-close" onclick="closeModal('manualOrderModal')">&times;</button>
@@ -818,15 +820,23 @@
             ordersData = data || [];
 
             const now = new Date();
+            const todayStr = now.toISOString().slice(0,10);
+            const todayOrders = ordersData.filter(o => o.created_at && new Date(o.created_at).toISOString().slice(0,10) === todayStr);
+            const todaySales = todayOrders.filter(o => o.status !== 'Cancelled' && o.status !== 'Returned').reduce((s,o) => s + Number(o.total || 0), 0);
+
             const monthOrders = ordersData.filter(o => {
                 const d = o.created_at ? new Date(o.created_at) : new Date();
                 return d.getMonth() === now.getMonth() && d.getFullYear() === now.getFullYear() && o.status !== 'Cancelled' && o.status !== 'Returned';
             });
             const monthSales = monthOrders.reduce((s,o) => s + Number(o.total || 0), 0);
             const monthCost = monthOrders.reduce((s,o) => s + Number(o.cost_price || 0) + Number(o.courier_cost || settings.courier_cost || 60) + Number(o.packaging_cost || settings.packaging_cost || 10) + Number(o.cod_charge || settings.cod_charge || 15), 0);
+
+            document.getElementById('stTodayOrders').innerText = fmtNum(todayOrders.length);
+            document.getElementById('stTodaySales').innerText = '৳' + fmtNum(todaySales);
             document.getElementById('stMonthSales').innerText = '৳' + fmtNum(monthSales);
             document.getElementById('stMonthProfit').innerText = '৳' + fmtNum(monthSales - monthCost);
             document.getElementById('stPending').innerText = fmtNum(ordersData.filter(o => !o.status || o.status === 'Pending').length);
+            document.getElementById('stToShip').innerText = fmtNum(ordersData.filter(o => ['Confirmed','Ready to ship','Hold'].includes(o.status)).length);
 
             renderChart(); renderRecentCalls(); renderFullOrders(); renderCallingQueue();
             renderCustomers(); renderChatList(); renderFraudChecker(); renderLandingPages(); renderLowStock(); renderTrash();
@@ -939,7 +949,7 @@
             const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'zivelle_orders.csv'; a.click();
         }
 
-        /* MANUAL ORDER WITH DELIVERY & DISCOUNT */
+        /* MANUAL ORDER */
         function openManualOrderModal() {
             document.getElementById('manualOrderModal').classList.add('active');
             document.getElementById('moProdSearch').value = '';
@@ -952,9 +962,7 @@
             calculateManualTotal();
         }
 
-        function getAutoCode(p) {
-            return (p.code && String(p.code).trim()) ? String(p.code).trim() : ('ZF-' + p.id);
-        }
+        function getAutoCode(p) { return (p.code && String(p.code).trim()) ? String(p.code).trim() : ('ZF-' + p.id); }
 
         function filterManualProducts() {
             const q = (document.getElementById('moProdSearch').value || '').toLowerCase().trim();
@@ -976,8 +984,7 @@
             const id = Number(document.getElementById('moProdSelect').value);
             const box = document.getElementById('moProdInfo');
             if (!id) { box.style.display = 'none'; calculateManualTotal(); return; }
-            const p = productsData.find(x => x.id === id);
-            if (!p) return;
+            const p = productsData.find(x => x.id === id); if (!p) return;
             const code = getAutoCode(p);
             box.style.display = 'block';
             box.innerHTML = `<strong>${p.name}</strong><br>কোড: ${code} | দাম: ৳${fmtNum(p.price)} | স্টক: ${fmtNum(p.stock||0)} | ওজন: ${p.weight || p.size || '—'}`;
@@ -990,16 +997,12 @@
             const discount = Math.max(0, Number(document.getElementById('moDiscount').value) || 0);
             const delivery = Number(document.getElementById('moDeliverySelect').value) || 0;
             let subtotal = 0;
-            if (id) {
-                const p = productsData.find(x => x.id === id);
-                if (p) subtotal = Number(p.price) * qty;
-            }
+            if (id) { const p = productsData.find(x => x.id === id); if (p) subtotal = Number(p.price) * qty; }
             const grandTotal = Math.max(0, subtotal - discount + delivery);
             document.getElementById('moSubtotalShow').innerText = '৳' + fmtNum(subtotal);
             document.getElementById('moDiscountShow').innerText = '৳' + fmtNum(discount);
             document.getElementById('moDeliveryShow').innerText = '৳' + fmtNum(delivery);
             document.getElementById('moGrandTotalShow').innerText = '৳' + fmtNum(grandTotal);
-            return { subtotal, discount, delivery, grandTotal };
         }
 
         async function saveManualOrder() {
@@ -1013,9 +1016,7 @@
 
             if (!name || !phone) { alert('নাম ও ফোন দিন!'); return; }
             if (!prodId) { alert('একটি প্রোডাক্ট সিলেক্ট করুন!'); return; }
-
-            const p = productsData.find(x => x.id === prodId);
-            if (!p) { alert('প্রোডাক্ট পাওয়া যায়নি!'); return; }
+            const p = productsData.find(x => x.id === prodId); if (!p) { alert('প্রোডাক্ট পাওয়া যায়নি!'); return; }
 
             const subtotal = Number(p.price) * qty;
             const total = Math.max(0, subtotal - discount + deliveryCharge);
@@ -1076,9 +1077,11 @@
             if (!matched.length) { box.innerHTML = `<div class="panel" style="border-left:4px solid var(--red);"><strong>⚠️ ঝুঁকিপূর্ণ/নতুন:</strong> এই নম্বরে কোনো অর্ডার নেই।</div>`; return; }
             const del = matched.filter(o => o.status === 'Delivered').length;
             const can = matched.filter(o => o.status === 'Cancelled' || o.status === 'Returned').length;
-            const color = can > del ? 'var(--red)' : (del > 0 ? 'var(--green)' : 'var(--yellow)');
-            const label = can > del ? 'ঝুঁকিপূর্ণ' : (del > 0 ? 'নিরাপদ' : 'সাবধান');
-            box.innerHTML = `<div class="panel" style="border-left:4px solid ${color};"><strong>${label}</strong> — মোট ${fmtNum(matched.length)} অর্ডার | ডেলিভারি: ${fmtNum(del)} | ফেরত: ${fmtNum(can)}</div>`;
+            const total = matched.length;
+            const rate = Math.round((del/total)*100);
+            const color = rate >= 80 ? 'var(--green)' : (rate >= 50 ? 'var(--yellow)' : 'var(--red)');
+            const label = rate >= 80 ? 'নিরাপদ' : (rate >= 50 ? 'সাবধান' : 'ঝুঁকিপূর্ণ');
+            box.innerHTML = `<div class="panel" style="border-left:4px solid ${color};"><strong>${label}</strong> — মোট ${fmtNum(total)} অর্ডার | ডেলিভারি: ${fmtNum(del)} | ফেরত: ${fmtNum(can)} | রেট: ${fmtNum(rate)}%</div>`;
         }
 
         async function bookCourier(orderId) {
@@ -1117,10 +1120,7 @@
         async function loadProducts() {
             try {
                 const { data, error } = await supabaseClient.from('products').select('*').order('id', { ascending: false });
-                if (error) {
-                    document.getElementById('prodList').innerHTML = `<p style="color:red; font-size:0.82rem;">প্রোডাক্ট লোড করতে সমস্যা: ${error.message}</p>`;
-                    return;
-                }
+                if (error) { document.getElementById('prodList').innerHTML = `<p style="color:red; font-size:0.82rem;">প্রোডাক্ট লোড করতে সমস্যা: ${error.message}</p>`; return; }
                 productsData = data || [];
                 renderProductsList();
                 renderLowStock();
@@ -1156,10 +1156,7 @@
                         <strong>${p.name}</strong> <span style="font-size:0.72rem; color:#F58624;">[${code}]</span><br>
                         <span style="font-size:0.78rem;color:gray;">${p.category} | বিক্রয় ৳${fmtNum(sell)} | স্টক: ${fmtNum(p.stock||0)} ${isAdmin ? `| লাভ ৳${fmtNum(profit)} (${margin}%)` : ''}</span>
                     </div>
-                    ${isAdmin ? `
-                        <button class="btn btn-sm btn-blue" onclick="editProduct(${p.id})">✏️ এডিট</button>
-                        <button class="btn btn-sm btn-danger" onclick="deleteProduct(${p.id})">মুছুন</button>
-                    ` : ''}
+                    ${isAdmin ? `<button class="btn btn-sm btn-blue" onclick="editProduct(${p.id})">✏️ এডিট</button><button class="btn btn-sm btn-danger" onclick="deleteProduct(${p.id})">মুছুন</button>` : ''}
                 </div>`;
             }).join('');
         }
@@ -1181,7 +1178,6 @@
             document.getElementById('prodSeoTitle').value = p.seo_title || '';
             document.getElementById('prodKeywords').value = p.search_keywords || '';
             document.getElementById('prodImageFile').value = '';
-
             document.getElementById('prodFormTitle').innerText = '✏️ পণ্য এডিট করুন';
             document.getElementById('prodSaveBtn').innerText = 'পণ্য আপডেট করুন';
             document.getElementById('cancelEditBtn').style.display = 'block';
@@ -1202,7 +1198,6 @@
             document.getElementById('prodSeoTitle').value = '';
             document.getElementById('prodKeywords').value = '';
             document.getElementById('prodImageFile').value = '';
-
             document.getElementById('prodFormTitle').innerText = '➕ নতুন পণ্য';
             document.getElementById('prodSaveBtn').innerText = 'পণ্য যোগ করুন';
             document.getElementById('cancelEditBtn').style.display = 'none';
@@ -1245,10 +1240,7 @@
                 if (error) { alert('আপডেটে সমস্যা: ' + error.message); return; }
                 alert('✅ পণ্য আপডেট হয়েছে! কোড: ' + code);
             } else {
-                if (!code) {
-                    const maxId = productsData.reduce((m, p) => Math.max(m, Number(p.id) || 0), 0);
-                    code = 'ZF-' + (maxId + 1);
-                }
+                if (!code) { const maxId = productsData.reduce((m, p) => Math.max(m, Number(p.id) || 0), 0); code = 'ZF-' + (maxId + 1); }
                 const payload = { code, name, category, description, price, cost_price, old_price, stock, weight, size, seo_title, search_keywords, image_url };
                 const { error } = await supabaseClient.from('products').insert([payload]);
                 if (error) { alert('সেভ করতে সমস্যা: ' + error.message); return; }
