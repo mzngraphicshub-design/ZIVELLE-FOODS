@@ -4,16 +4,35 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin Dashboard | Zivelle Foods</title>
+
+    <!-- বাংলা ফন্ট লোড -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@400;500;600;700;800&family=Hind+Siliguri:wght@300;400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link href="https://fonts.maateen.me/bornomala/font.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Bornomala', 'Segoe UI', sans-serif; }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Bornomala', 'Hind Siliguri', 'Baloo Da 2', 'Noto Sans Bengali', 'Segoe UI', sans-serif;
+        }
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Bornomala', 'Hind Siliguri', 'Baloo Da 2', 'Noto Sans Bengali', sans-serif;
+        }
+        button, input, select, textarea {
+            font-family: 'Bornomala', 'Hind Siliguri', 'Baloo Da 2', 'Noto Sans Bengali', sans-serif !important;
+        }
         :root {
             --bg: #F7F8FA; --white: #FFFFFF; --orange: #F58624;
             --orange-light: #FFF3E6; --text: #1E293B; --gray: #64748B;
             --border: #E2E8F0; --green: #10B981; --red: #EF4444; --blue: #3B82F6;
         }
-        body { background: var(--bg); color: var(--text); }
+
         .login-wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
         .login-box { background: var(--white); padding: 32px; border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.08); width: 100%; max-width: 390px; text-align: center; }
         .login-box h2 { color: var(--orange); margin-bottom: 6px; }
@@ -92,7 +111,7 @@
         .btn-blue { background: var(--blue); color: white; }
         input[type=text], input[type=number], input[type=email], input[type=password], input[type=date], select, textarea {
             width: 100%; padding: 8px 11px; border: 1px solid var(--border); border-radius: 8px;
-            font-family: 'Bornomala', sans-serif; font-size: 0.88rem; margin-bottom: 8px;
+            font-size: 0.88rem; margin-bottom: 8px;
         }
         label { font-size: 0.82rem; font-weight: bold; display: block; margin-bottom: 3px; }
 
@@ -113,7 +132,7 @@
         .modal-box { background: white; width: 100%; max-width: 560px; border-radius: 14px; padding: 18px; max-height: 85vh; overflow-y: auto; position: relative; }
         .modal-close { position: absolute; top: 10px; right: 14px; background: none; border: none; font-size: 1.35rem; cursor: pointer; }
 
-        .form-input { width: 100%; padding: 9px 12px; margin-bottom: 9px; border: 1px solid var(--border); border-radius: 6px; font-family: 'Bornomala', sans-serif; font-size: 0.95rem; }
+        .form-input { width: 100%; padding: 9px 12px; margin-bottom: 9px; border: 1px solid var(--border); border-radius: 6px; font-size: 0.95rem; }
 
         @media (max-width: 900px) {
             .sidebar { left: -245px; transition: 0.3s; }
